@@ -43,6 +43,13 @@ button.full{width:100%;margin-top:12px}
     <input type="password" id="password" placeholder="Password">
     <button class="full" id="loginBtn">🔐 Admin Login</button>
     <button class="full secondary" id="signupBtn">Pehli Baar? Admin Account Banao</button>
+    <hr style="border-color:#1f3a66;margin:22px 0">
+    <p style="text-align:center;color:#b9c8e2">📱 Password bhool gaye? Mobile OTP se login karo</p>
+    <input type="tel" id="phone" placeholder="Mobile number (sirf admin number chalega)">
+    <div id="recaptcha"></div>
+    <button class="full" id="otpBtn">OTP Bhejo</button>
+    <input type="text" id="otp" placeholder="OTP daalo" style="display:none">
+    <button class="full" id="verifyBtn" style="display:none">✅ OTP Verify Karke Login Karo</button>
     <div class="msg" id="msg"></div>
   </div>
 
@@ -64,7 +71,7 @@ button.full{width:100%;margin-top:12px}
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
@@ -91,6 +98,23 @@ document.getElementById('signupBtn').onclick = async () => {
   catch(e){ show('Account nahi bana — shayad pehle se hai, login karo.', false); }
 };
 document.getElementById('logoutBtn').onclick = () => signOut(auth);
+let confirmationResult = null;
+document.getElementById('otpBtn').onclick = async () => {
+  const raw = document.getElementById('phone').value.replace(/\D/g, '').slice(-10);
+  if(raw !== '7988084581') return show('Ye admin number nahi hai. OTP sirf admin ke number par jayega.', false);
+  try {
+    if(!window.recaptchaVerifier) window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', { size: 'invisible' });
+    confirmationResult = await signInWithPhoneNumber(auth, '+91' + raw, window.recaptchaVerifier);
+    document.getElementById('otp').style.display = 'block';
+    document.getElementById('verifyBtn').style.display = 'block';
+    show('OTP bhej diya hai 📱 SMS check karo.', true);
+  } catch(e){ show('OTP nahi gaya — thodi der baad dobara try karo.', false); }
+};
+document.getElementById('verifyBtn').onclick = async () => {
+  if(!confirmationResult) return show('Pehle OTP bhejo.', false);
+  try { await confirmationResult.confirm(document.getElementById('otp').value.trim()); show('Login ho gaya! 🎉', true); }
+  catch(e){ show('OTP galat hai — SMS wala sahi OTP daalo.', false); }
+};
 document.getElementById('changeBtn').onclick = async () => {
   const np = document.getElementById('newPassword').value;
   const m2 = document.getElementById('msg2');
@@ -143,7 +167,7 @@ async function loadStudents(){
   }
 }
 onAuthStateChanged(auth, user => {
-  const isAdmin = user && ADMINS.includes(user.email.toLowerCase());
+  const isAdmin = user && ((user.email && ADMINS.includes(user.email.toLowerCase())) || user.phoneNumber === '+917988084581');
   document.getElementById('loginCard').style.display = isAdmin ? 'none' : 'block';
   document.getElementById('panel').style.display = isAdmin ? 'block' : 'none';
   if(user && !isAdmin) show('Ye admin email nahi hai. teamalfatihah@gmail.com se login karo.', false);
