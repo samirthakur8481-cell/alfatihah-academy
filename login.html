@@ -71,6 +71,7 @@ button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decora
       <p>ne Alfatihah Academy ke courses safaltapurvak poore kiye.<br><b>Samir Thakur</b> • Founder, Alfatihah Academy</p>
     </div>
     <button id="certBtn" class="secondary">🏆 Mera Certificate Dekho</button>
+    <button id="certDownloadBtn">⬇️ Certificate Download Karo</button>
     <button id="logoutBtn" class="secondary">Logout</button>
   </div>
 </div>
@@ -125,6 +126,46 @@ document.getElementById('certBtn').onclick = () => {
   const box = document.getElementById('certBox');
   document.getElementById('certName').textContent = currentUser ? currentUser.email.split('@')[0] : '';
   box.style.display = box.style.display === 'block' ? 'none' : 'block';
+};
+document.getElementById('certDownloadBtn').onclick = () => {
+  const saved = JSON.parse(localStorage.getItem(progressKey()) || '[]');
+  const pct = Math.round(saved.filter(Boolean).length / COURSES.length * 100);
+  if(pct < 100){
+    alert('Certificate 100% course poora karne ke baad hi download hoga. Abhi tumhara progress ' + pct + '% hai — baaki courses bhi dekh lo! 💪');
+    return;
+  }
+  const name = currentUser ? currentUser.email.split('@')[0] : 'Student';
+  const c = document.createElement('canvas');
+  c.width = 1600; c.height = 1131;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0,0,1600,1131);
+  g.addColorStop(0,'#fff8e6'); g.addColorStop(1,'#f3e2ae');
+  x.fillStyle = g; x.fillRect(0,0,1600,1131);
+  x.strokeStyle = '#b8860b'; x.lineWidth = 10; x.strokeRect(40,40,1520,1051);
+  x.lineWidth = 3; x.strokeRect(70,70,1460,991);
+  x.textAlign = 'center'; x.fillStyle = '#0a1628';
+  x.font = '90px Arial'; x.fillText('🏆', 800, 230);
+  x.font = 'bold 72px Georgia'; x.fillText('Certificate of Completion', 800, 350);
+  x.font = '36px Arial'; x.fillStyle = '#444';
+  x.fillText('Alfatihah Academy ki taraf se garv ke saath pramanit kiya jata hai ki', 800, 440);
+  x.font = 'bold 84px Georgia'; x.fillStyle = '#8a6508';
+  x.fillText(name, 800, 580);
+  x.font = '36px Arial'; x.fillStyle = '#444';
+  x.fillText('ne Alfatihah Academy ke courses safaltapurvak poore kiye.', 800, 670);
+  x.font = 'italic bold 64px Georgia'; x.fillStyle = '#1a2f5a';
+  x.fillText('Samir Thakur', 800, 880);
+  x.strokeStyle = '#b8860b'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(560, 905); x.lineTo(1040, 905); x.stroke();
+  x.font = 'bold 40px Arial'; x.fillStyle = '#0a1628';
+  x.fillText('Samir Thakur', 800, 950);
+  x.font = '32px Arial'; x.fillStyle = '#555';
+  x.fillText('Founder, Alfatihah Academy • Sirsa, Haryana', 800, 955);
+  x.font = '28px Arial';
+  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN'), 800, 1020);
+  const a = document.createElement('a');
+  a.download = 'Alfatihah-Academy-Certificate.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
 };
 function progressKey(){ return 'aa-progress-' + (currentUser ? currentUser.uid : 'guest'); }
 function renderLessons(){
