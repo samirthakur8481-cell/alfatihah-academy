@@ -164,8 +164,8 @@ document.getElementById('certDownloadBtn').onclick = () => {
   function drawSig(){
     const sigImg = new Image();
     sigImg.onload = () => {
-      const sw = 560, sh = sw * sigImg.height / sigImg.width;
-      x.drawImage(sigImg, 800 - sw/2, 740, sw, sh);
+      const sw = 480, sh = sw * sigImg.height / sigImg.width;
+      x.drawImage(sigImg, 980, 740, sw, sh);
       finishCert(c, x);
     };
     sigImg.onerror = () => finishCert(c, x);
@@ -174,13 +174,16 @@ document.getElementById('certDownloadBtn').onclick = () => {
   return;
 }
 function finishCert(c, x){
+  x.strokeStyle = '#b8860b'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(980, 905); x.lineTo(1420, 905); x.stroke();
   x.textAlign = 'center';
-  x.font = 'bold 40px Arial'; x.fillStyle = '#0a1628';
-  x.fillText('Samir Thakur', 800, 950);
-  x.font = '32px Arial'; x.fillStyle = '#555';
-  x.fillText('Founder, Alfatihah Academy • Sirsa, Haryana', 800, 955);
-  x.font = '28px Arial';
-  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN'), 800, 1020);
+  x.font = 'bold 38px Arial'; x.fillStyle = '#0a1628';
+  x.fillText('Samir Thakur', 1200, 950);
+  x.font = '28px Arial'; x.fillStyle = '#555';
+  x.fillText('Founder, Alfatihah Academy', 1200, 995);
+  x.textAlign = 'left';
+  x.font = '30px Arial';
+  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN'), 220, 890);
   const a = document.createElement('a');
   a.download = 'Alfatihah-Academy-Certificate.png';
   a.href = c.toDataURL('image/png');
