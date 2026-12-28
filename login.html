@@ -7,55 +7,76 @@
 <meta name="description" content="Alfatihah Academy student login. Ek baar ₹999, saare courses lifetime free.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#0a1628;color:#eef2f8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
-.card{background:#10203c;border:1px solid #d4af37;border-radius:22px;padding:40px 34px;max-width:430px;width:100%;text-align:center;box-shadow:0 14px 50px rgba(0,0,0,.45)}
-.card h1{font-size:30px;margin-bottom:6px}
+body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at top,#173a6e 0%,#0a1628 72%);color:#eef2f8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.card{background:#10203c;border:1px solid #d4af37;border-radius:24px;padding:42px 34px;max-width:560px;width:100%;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.badge{display:inline-block;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-weight:bold;padding:7px 20px;border-radius:30px;font-size:14px;margin-bottom:18px}
+.card h1{font-size:34px;margin-bottom:6px}
 .card h1 span{color:#d4af37}
-.card .tag{color:#b9c8e2;font-size:15px;line-height:1.6;margin-bottom:26px}
+.card .tag{color:#b9c8e2;font-size:16px;line-height:1.65;margin-bottom:26px}
 input{width:100%;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1f3a66;background:#0a1628;color:#eef2f8;font-size:16px}
 input:focus{outline:none;border-color:#d4af37}
 button{width:100%;padding:16px;margin-top:14px;border:none;border-radius:40px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-size:17px;font-weight:bold;cursor:pointer}
 button.secondary{background:transparent;border:2px solid #d4af37;color:#d4af37}
+button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decoration:underline}
 .msg{margin-top:16px;font-size:15px;line-height:1.6;min-height:24px}
 .msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
 .small{margin-top:20px;color:#7d90b3;font-size:14px;line-height:1.8}
 .small a{color:#d4af37;text-decoration:none}
 #dashboard{display:none;text-align:left}
-#dashboard h2{color:#d4af37;font-size:24px;margin-bottom:6px;text-align:center}
-#dashboard .welcome{text-align:center;color:#b9c8e2;margin-bottom:22px}
+#dashboard h2{color:#d4af37;font-size:26px;margin-bottom:6px;text-align:center}
+#dashboard .welcome{text-align:center;color:#b9c8e2;margin-bottom:8px}
+.overall{background:#0a1628;border:1px solid #d4af37;border-radius:16px;padding:20px;margin:18px 0;text-align:center}
+.overall .pct{font-size:38px;font-weight:bold;color:#d4af37}
+.bar{background:#1f3a66;border-radius:20px;height:14px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#3ddc84);width:0%;transition:width .5s}
 .lesson{background:#0a1628;border:1px solid #1f3a66;border-radius:14px;padding:18px;margin:12px 0}
 .lesson h3{font-size:17px;margin-bottom:5px}
 .lesson p{color:#b9c8e2;font-size:14px;line-height:1.6}
+.lesson .bar{height:9px;margin-top:10px}
+.lesson label{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;color:#dbe6f6;cursor:pointer}
+.lesson input[type=checkbox]{width:18px;height:18px;accent-color:#d4af37}
+#certBox{display:none;background:linear-gradient(135deg,#fff8e6,#f3e2ae);color:#0a1628;border-radius:18px;padding:30px;margin:20px 0;text-align:center;border:3px double #b8860b}
+#certBox h3{font-size:26px;margin-bottom:8px}
+#certBox .name{font-size:30px;font-weight:bold;color:#8a6508;margin:12px 0}
 </style>
 </head>
 <body>
 <div class="card">
   <div id="authBox">
+    <div class="badge">🎓 LIFETIME ACCESS • ₹999 ONLY</div>
     <h1>Alfatihah <span>Academy</span></h1>
-    <p class="tag">🎓 Student Login<br>Ek baar ₹999 — saare courses lifetime free</p>
+    <p class="tag">Welcome back, future marketer! 🚀<br>Login karo aur apni learning wahi se shuru karo jahan chhodi thi.</p>
     <input type="email" id="email" placeholder="Email address" autocomplete="email">
     <input type="password" id="password" placeholder="Password" autocomplete="current-password">
-    <button id="loginBtn">Login Karo</button>
+    <button id="loginBtn">🔐 Login Karo</button>
     <button id="signupBtn" class="secondary">Naya Account Banao</button>
+    <button id="forgotBtn" class="link">Password bhool gaye? Gmail par reset link bhejo</button>
     <div class="msg" id="msg"></div>
     <p class="small">Access lene ke liye WhatsApp karo:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20mujhe%20Alfatihah%20Academy%20join%20karni%20hai" target="_blank">+91 91380 06121</a> • <a href="index.html">Website par wapas</a></p>
   </div>
   <div id="dashboard">
     <h2>🎓 Mere Courses</h2>
     <p class="welcome" id="welcome"></p>
-    <div class="lesson"><h3>📈 Meta Ads Mastery — Beginner to Client</h3><p>Lesson 1 jald aa raha hai. Baaki lessons ek-ek karke yahin milenge.</p></div>
-    <div class="lesson"><h3>📸 Instagram Mastery</h3><p>Jald aa raha hai — aapke lifetime access mein shamil hai.</p></div>
-    <div class="lesson"><h3>🌐 Social Media Marketing</h3><p>Jald aa raha hai — aapke lifetime access mein shamil hai.</p></div>
-    <div class="lesson"><h3>🛒 Dropshipping</h3><p>Jald aa raha hai — aapke lifetime access mein shamil hai.</p></div>
-    <div class="lesson"><h3>👍 Facebook Ads</h3><p>Jald aa raha hai — aapke lifetime access mein shamil hai.</p></div>
-    <div class="lesson"><h3>🤝 Network Marketing Like A Pro</h3><p>Jald aa raha hai — aapke lifetime access mein shamil hai.</p></div>
-    <div class="lesson"><h3>🔮 Future Courses</h3><p>Jo bhi naya course launch hoga, wo bhi yahin free milega.</p></div>
+    <div class="overall">
+      <div class="pct" id="overallPct">0%</div>
+      <div>Course Progress — kitna dekha, kitna baaki</div>
+      <div class="bar"><i id="overallBar"></i></div>
+    </div>
+    <div id="lessons"></div>
+    <div id="certBox">
+      <div style="font-size:44px">🏆</div>
+      <h3>Certificate of Completion</h3>
+      <p>Alfatihah Academy ki taraf se garv ke saath pramanit kiya jata hai ki</p>
+      <div class="name" id="certName"></div>
+      <p>ne Alfatihah Academy ke courses safaltapurvak poore kiye.<br><b>Samir Thakur</b> • Founder, Alfatihah Academy</p>
+    </div>
+    <button id="certBtn" class="secondary">🏆 Mera Certificate Dekho</button>
     <button id="logoutBtn" class="secondary">Logout</button>
   </div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
   authDomain: "alfatihah-academy-1c760.firebaseapp.com",
@@ -66,7 +87,17 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const COURSES = [
+  ["📈 Meta Ads Mastery — Beginner to Client","Lesson 1 jald aa raha hai. Baaki lessons ek-ek karke yahin milenge."],
+  ["📸 Instagram Mastery","Jald aa raha hai — aapke lifetime access mein shamil hai."],
+  ["🌐 Social Media Marketing","Jald aa raha hai — aapke lifetime access mein shamil hai."],
+  ["🛒 Dropshipping","Jald aa raha hai — aapke lifetime access mein shamil hai."],
+  ["👍 Facebook Ads","Jald aa raha hai — aapke lifetime access mein shamil hai."],
+  ["🤝 Network Marketing Like A Pro","Jald aa raha hai — aapke lifetime access mein shamil hai."],
+  ["🔮 Future Courses","Jo bhi naya course launch hoga, wo bhi yahin free milega."]
+];
 const msg = document.getElementById('msg');
+let currentUser = null;
 function show(text, ok){ msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
 function creds(){ return [document.getElementById('email').value.trim(), document.getElementById('password').value]; }
 document.getElementById('loginBtn').onclick = async () => {
@@ -78,14 +109,53 @@ document.getElementById('loginBtn').onclick = async () => {
 document.getElementById('signupBtn').onclick = async () => {
   const [email, password] = creds();
   if(!email || password.length < 6) return show('Sahi email aur kam se kam 6 character ka password daalo.', false);
-  try { await createUserWithEmailAndPassword(auth, email, password); show('Account ban gaya! 🎉 Access ke liye WhatsApp par confirm karo.', true); }
+  try { await createUserWithEmailAndPassword(auth, email, password); show('Account ban gaya! 🎉 Access confirm karne ke liye WhatsApp karo.', true); }
   catch(e){ show('Account nahi bana — shayad ye email pehle se hai, login karke dekho.', false); }
 };
+document.getElementById('forgotBtn').onclick = async () => {
+  const [email] = creds();
+  if(!email) return show('Pehle apna email daalo, phir reset link bhejenge.', false);
+  try { await sendPasswordResetEmail(auth, email); show('Password reset link tumhare Gmail par bhej diya hai 📧 Inbox check karo.', true); }
+  catch(e){ show('Reset link nahi gaya — email sahi daala hai check karo.', false); }
+};
 document.getElementById('logoutBtn').onclick = () => signOut(auth);
+document.getElementById('certBtn').onclick = () => {
+  const box = document.getElementById('certBox');
+  document.getElementById('certName').textContent = currentUser ? currentUser.email.split('@')[0] : '';
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+};
+function progressKey(){ return 'aa-progress-' + (currentUser ? currentUser.uid : 'guest'); }
+function renderLessons(){
+  const saved = JSON.parse(localStorage.getItem(progressKey()) || '[]');
+  const wrap = document.getElementById('lessons');
+  wrap.innerHTML = '';
+  COURSES.forEach((c, i) => {
+    const done = !!saved[i];
+    const div = document.createElement('div');
+    div.className = 'lesson';
+    div.innerHTML = '<h3>' + c[0] + '</h3><p>' + c[1] + '</p><div class="bar"><i style="width:' + (done ? 100 : 0) + '%"></i></div>' +
+      '<label><input type="checkbox" ' + (done ? 'checked' : '') + '> Maine ye course dekh liya (' + (done ? '100%' : '0%') + ')</label>';
+    div.querySelector('input').onchange = e => {
+      const s = JSON.parse(localStorage.getItem(progressKey()) || '[]');
+      s[i] = e.target.checked;
+      localStorage.setItem(progressKey(), JSON.stringify(s));
+      renderLessons();
+    };
+    wrap.appendChild(div);
+  });
+  const doneCount = saved.filter(Boolean).length;
+  const pct = Math.round(doneCount / COURSES.length * 100);
+  document.getElementById('overallPct').textContent = pct + '%';
+  document.getElementById('overallBar').style.width = pct + '%';
+}
 onAuthStateChanged(auth, user => {
+  currentUser = user;
   document.getElementById('authBox').style.display = user ? 'none' : 'block';
   document.getElementById('dashboard').style.display = user ? 'block' : 'none';
-  if(user) document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
+  if(user){
+    document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
+    renderLessons();
+  }
 });
 </script>
 </body>
