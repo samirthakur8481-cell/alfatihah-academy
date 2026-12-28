@@ -67,9 +67,9 @@ button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decora
     <div id="certBox">
       <div style="font-size:44px">🏆</div>
       <h3>Certificate of Completion</h3>
-      <p>Alfatihah Academy ki taraf se garv ke saath pramanit kiya jata hai ki</p>
+      <p>This is to proudly certify that</p>
       <div class="name" id="certName"></div>
-      <p>ne Alfatihah Academy ke courses safaltapurvak poore kiye.<br><b>Samir Thakur</b> • Founder, Alfatihah Academy</p>
+      <p>has successfully completed the courses at Alfatihah Academy.<br><b>Samir Thakur</b> • Founder, Alfatihah Academy</p>
     </div>
     <button id="certBtn" class="secondary">🏆 Mera Certificate Dekho</button>
     <button id="certDownloadBtn">⬇️ Certificate Download Karo</button>
@@ -144,22 +144,37 @@ document.getElementById('certDownloadBtn').onclick = () => {
   x.fillStyle = g; x.fillRect(0,0,1600,1131);
   x.strokeStyle = '#b8860b'; x.lineWidth = 10; x.strokeRect(40,40,1520,1051);
   x.lineWidth = 3; x.strokeRect(70,70,1460,991);
-  x.textAlign = 'center'; x.fillStyle = '#0a1628';
-  x.font = '90px Arial'; x.fillText('🏆', 800, 230);
-  x.font = 'bold 72px Georgia'; x.fillText('Certificate of Completion', 800, 350);
+  x.textAlign = 'center'; x.fillStyle = '#b8860b';
+  x.font = 'bold 42px Georgia'; x.fillText('ALFATIHAH ACADEMY', 800, 345);
+  x.fillStyle = '#0a1628';
+  x.font = 'bold 70px Georgia'; x.fillText('Certificate of Completion', 800, 445);
   x.font = '36px Arial'; x.fillStyle = '#444';
-  x.fillText('Alfatihah Academy ki taraf se garv ke saath pramanit kiya jata hai ki', 800, 440);
+  x.fillText('This is to proudly certify that', 800, 525);
   x.font = 'bold 84px Georgia'; x.fillStyle = '#8a6508';
-  x.fillText(name, 800, 580);
+  x.fillText(name, 800, 635);
   x.font = '36px Arial'; x.fillStyle = '#444';
-  x.fillText('ne Alfatihah Academy ke courses safaltapurvak poore kiye.', 800, 670);
-  x.save();
-  x.translate(800, 880); x.rotate(-0.045);
-  x.font = '110px "Great Vibes", cursive'; x.fillStyle = '#142350';
-  x.fillText('Samir Thakur', 0, 0);
-  x.restore();
-  x.strokeStyle = '#b8860b'; x.lineWidth = 2;
-  x.beginPath(); x.moveTo(560, 905); x.lineTo(1040, 905); x.stroke();
+  x.fillText('has successfully completed the courses at Alfatihah Academy.', 800, 715);
+  const logoImg = new Image();
+  logoImg.onload = () => {
+    x.drawImage(logoImg, 800 - 95, 95, 190, 190);
+    drawSig();
+  };
+  logoImg.onerror = () => drawSig();
+  logoImg.src = 'images/logo.png';
+  function drawSig(){
+    const sigImg = new Image();
+    sigImg.onload = () => {
+      const sw = 560, sh = sw * sigImg.height / sigImg.width;
+      x.drawImage(sigImg, 800 - sw/2, 740, sw, sh);
+      finishCert(c, x);
+    };
+    sigImg.onerror = () => finishCert(c, x);
+    sigImg.src = 'images/signature.png';
+  }
+  return;
+}
+function finishCert(c, x){
+  x.textAlign = 'center';
   x.font = 'bold 40px Arial'; x.fillStyle = '#0a1628';
   x.fillText('Samir Thakur', 800, 950);
   x.font = '32px Arial'; x.fillStyle = '#555';
