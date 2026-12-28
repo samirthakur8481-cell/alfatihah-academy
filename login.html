@@ -77,6 +77,7 @@ button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decora
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
   authDomain: "alfatihah-academy-1c760.firebaseapp.com",
@@ -87,6 +88,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const COURSES = [
   ["📈 Meta Ads Mastery — Beginner to Client","Lesson 1 jald aa raha hai. Baaki lessons ek-ek karke yahin milenge."],
   ["📸 Instagram Mastery","Jald aa raha hai — aapke lifetime access mein shamil hai."],
@@ -148,11 +150,36 @@ function renderLessons(){
   document.getElementById('overallPct').textContent = pct + '%';
   document.getElementById('overallBar').style.width = pct + '%';
 }
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   currentUser = user;
-  document.getElementById('authBox').style.display = user ? 'none' : 'block';
-  document.getElementById('dashboard').style.display = user ? 'block' : 'none';
-  if(user){
+  if(!user){
+    document.getElementById('authBox').style.display = 'block';
+    document.getElementById('dashboard').style.display = 'none';
+    return;
+  }
+  try {
+    const ref = doc(db, 'students', user.uid);
+    const snap = await getDoc(ref);
+    if(!snap.exists()){
+      await setDoc(ref, { email: user.email, status: 'pending', createdAt: Date.now() });
+    }
+    const status = snap.exists() ? (snap.data().status || 'pending') : 'pending';
+    const isAdmin = ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
+    if(status === 'approved' || isAdmin){
+      document.getElementById('authBox').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
+      renderLessons();
+    } else {
+      document.getElementById('authBox').style.display = 'block';
+      document.getElementById('dashboard').style.display = 'none';
+      show(status === 'rejected'
+        ? 'Tumhara access abhi band hai. Samir se WhatsApp par baat karo: +91 91380 06121'
+        : 'Account ban gaya hai ✅ Access ke liye ₹999 payment karke WhatsApp par screenshot bhejo: +91 91380 06121 — Samir approve karte hi courses khul jayenge.', status !== 'rejected');
+    }
+  } catch(e){
+    document.getElementById('authBox').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
     document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
     renderLessons();
   }

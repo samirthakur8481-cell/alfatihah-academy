@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Alfatihah Academy</title>
+<meta name="robots" content="noindex">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0a1628;color:#eef2f8;min-height:100vh;padding:26px 18px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:30px;text-align:center;margin-bottom:6px}
+h1 span{color:#d4af37}
+.sub{text-align:center;color:#b9c8e2;margin-bottom:26px;line-height:1.6}
+.card{background:#10203c;border:1px solid #d4af37;border-radius:20px;padding:30px;margin-bottom:20px}
+input{width:100%;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1f3a66;background:#0a1628;color:#eef2f8;font-size:16px}
+button{padding:13px 24px;border:none;border-radius:40px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 4px}
+button.reject{background:transparent;border:2px solid #ff7b7b;color:#ff7b7b}
+button.secondary{background:transparent;border:2px solid #d4af37;color:#d4af37}
+button.full{width:100%;margin-top:12px}
+.msg{text-align:center;margin-top:14px;min-height:24px}
+.msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
+.student{background:#0a1628;border:1px solid #1f3a66;border-radius:16px;padding:20px;margin:14px 0}
+.student .email{font-size:18px;font-weight:bold;word-break:break-all}
+.student .meta{color:#b9c8e2;font-size:14px;margin:6px 0 12px;line-height:1.6}
+.status{display:inline-block;padding:5px 16px;border-radius:20px;font-size:14px;font-weight:bold}
+.status.pending{background:#5a4a12;color:#ffd75e}
+.status.approved{background:#123f28;color:#3ddc84}
+.status.rejected{background:#4a1616;color:#ff9b9b}
+.counts{display:flex;gap:12px;text-align:center;margin-bottom:8px}
+.counts div{flex:1;background:#0a1628;border:1px solid #1f3a66;border-radius:14px;padding:16px}
+.counts b{font-size:26px;color:#d4af37;display:block}
+#panel{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>👑 Admin <span>Panel</span></h1>
+  <p class="sub">Alfatihah Academy — yahan se students ko access do ya roko.<br>Payment milne ke baad hi <b>Approve</b> dabana.</p>
+
+  <div class="card" id="loginCard">
+    <input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)">
+    <input type="password" id="password" placeholder="Password">
+    <button class="full" id="loginBtn">🔐 Admin Login</button>
+    <button class="full secondary" id="signupBtn">Pehli Baar? Admin Account Banao</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div id="panel">
+    <div class="card">
+      <div class="counts">
+        <div><b id="cTotal">0</b>Total Students</div>
+        <div><b id="cPending">0</b>Pending</div>
+        <div><b id="cApproved">0</b>Approved</div>
+      </div>
+      <button class="full secondary" id="refreshBtn">🔄 List Refresh Karo</button>
+      <div id="list"></div>
+      <button class="full secondary" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
+  authDomain: "alfatihah-academy-1c760.firebaseapp.com",
+  projectId: "alfatihah-academy-1c760",
+  storageBucket: "alfatihah-academy-1c760.firebasestorage.app",
+  messagingSenderId: "261099316317",
+  appId: "1:261099316317:web:db7d115f7e2d1bf0cb99b4"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ADMINS = ["teamalfatihah@gmail.com", "samirthakur8481@gmail.com"];
+const msg = document.getElementById('msg');
+function show(t, ok){ msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
+document.getElementById('loginBtn').onclick = async () => {
+  try { await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('password').value); }
+  catch(e){ show('Login nahi hua — email/password check karo.', false); }
+};
+document.getElementById('signupBtn').onclick = async () => {
+  const email = document.getElementById('email').value.trim();
+  if(!ADMINS.includes(email.toLowerCase())) return show('Sirf admin email se account banega: teamalfatihah@gmail.com', false);
+  try { await createUserWithEmailAndPassword(auth, email, document.getElementById('password').value); show('Admin account ban gaya! 🎉', true); }
+  catch(e){ show('Account nahi bana — shayad pehle se hai, login karo.', false); }
+};
+document.getElementById('logoutBtn').onclick = () => signOut(auth);
+document.getElementById('refreshBtn').onclick = loadStudents;
+async function loadStudents(){
+  const list = document.getElementById('list');
+  list.innerHTML = '<p style="text-align:center;color:#b9c8e2">Loading...</p>';
+  try {
+    const snap = await getDocs(collection(db, 'students'));
+    let total = 0, pending = 0, approved = 0;
+    list.innerHTML = '';
+    snap.forEach(d => {
+      const s = d.data();
+      if(ADMINS.includes((s.email || '').toLowerCase())) return;
+      total++;
+      if(s.status === 'approved') approved++; else if(s.status !== 'rejected') pending++;
+      const div = document.createElement('div');
+      div.className = 'student';
+      const statusText = s.status === 'approved' ? '✅ Approved — Access Hai' : s.status === 'rejected' ? '❌ Rejected — Access Nahi' : '⏳ Pending — Payment Check Karo';
+      div.innerHTML = '<div class="email">' + (s.email || '') + '</div>' +
+        '<div class="meta">Account banaya: ' + (s.createdAt ? new Date(s.createdAt).toLocaleString('en-IN') : '-') + '</div>' +
+        '<span class="status ' + (s.status || 'pending') + '">' + statusText + '</span><br>';
+      const okBtn = document.createElement('button');
+      okBtn.textContent = '✅ Approve — Access Do';
+      okBtn.onclick = async () => { await updateDoc(doc(db, 'students', d.id), { status: 'approved' }); loadStudents(); };
+      const noBtn = document.createElement('button');
+      noBtn.className = 'reject';
+      noBtn.textContent = '❌ Reject — Access Roko';
+      noBtn.onclick = async () => { await updateDoc(doc(db, 'students', d.id), { status: 'rejected' }); loadStudents(); };
+      div.appendChild(okBtn); div.appendChild(noBtn);
+      list.appendChild(div);
+    });
+    if(total === 0) list.innerHTML = '<p style="text-align:center;color:#b9c8e2">Abhi koi student nahi hai. Jab koi account banayega, yahan dikhega.</p>';
+    document.getElementById('cTotal').textContent = total;
+    document.getElementById('cPending').textContent = pending;
+    document.getElementById('cApproved').textContent = approved;
+  } catch(e){
+    list.innerHTML = '<p style="text-align:center;color:#ff7b7b">List load nahi hui — thodi der mein refresh karo.</p>';
+  }
+}
+onAuthStateChanged(auth, user => {
+  const isAdmin = user && ADMINS.includes(user.email.toLowerCase());
+  document.getElementById('loginCard').style.display = isAdmin ? 'none' : 'block';
+  document.getElementById('panel').style.display = isAdmin ? 'block' : 'none';
+  if(user && !isAdmin) show('Ye admin email nahi hai. teamalfatihah@gmail.com se login karo.', false);
+  if(isAdmin) loadStudents();
+});
+</script>
+</body>
+</html>
