@@ -55,13 +55,16 @@ button.full{width:100%;margin-top:12px}
       </div>
       <button class="full secondary" id="refreshBtn">🔄 List Refresh Karo</button>
       <div id="list"></div>
+      <input type="password" id="newPassword" placeholder="Naya password (lamba aur mushkil rakho)">
+      <button class="full" id="changeBtn">🔑 Password Change Karo</button>
+      <div class="msg" id="msg2"></div>
       <button class="full secondary" id="logoutBtn">Logout</button>
     </div>
   </div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
@@ -88,6 +91,20 @@ document.getElementById('signupBtn').onclick = async () => {
   catch(e){ show('Account nahi bana — shayad pehle se hai, login karo.', false); }
 };
 document.getElementById('logoutBtn').onclick = () => signOut(auth);
+document.getElementById('changeBtn').onclick = async () => {
+  const np = document.getElementById('newPassword').value;
+  const m2 = document.getElementById('msg2');
+  if(np.length < 8){ m2.textContent = 'Password kam se kam 8 character ka rakho.'; m2.className = 'msg err'; return; }
+  try {
+    await updatePassword(auth.currentUser, np);
+    m2.textContent = 'Password change ho gaya ✅ Naya password yaad rakhna, kisi ko mat batana.';
+    m2.className = 'msg ok';
+    document.getElementById('newPassword').value = '';
+  } catch(e){
+    m2.textContent = 'Change nahi hua — logout karke dobara login karo, phir try karo.';
+    m2.className = 'msg err';
+  }
+};
 document.getElementById('refreshBtn').onclick = loadStudents;
 async function loadStudents(){
   const list = document.getElementById('list');
