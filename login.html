@@ -154,6 +154,9 @@ document.getElementById('certDownloadBtn').onclick = () => {
   x.fillText(name, 800, 635);
   x.font = '36px Arial'; x.fillStyle = '#444';
   x.fillText('has successfully completed the courses at Alfatihah Academy.', 800, 715);
+  x.font = '30px Arial'; x.fillStyle = '#555';
+  x.fillText('Meta Ads • Instagram Mastery • Social Media Marketing', 800, 765);
+  x.fillText('Dropshipping • Facebook Ads • Network Marketing', 800, 805);
   const logoImg = new Image();
   logoImg.onload = () => {
     x.drawImage(logoImg, 800 - 95, 95, 190, 190);
@@ -164,8 +167,8 @@ document.getElementById('certDownloadBtn').onclick = () => {
   function drawSig(){
     const sigImg = new Image();
     sigImg.onload = () => {
-      const sw = 480, sh = sw * sigImg.height / sigImg.width;
-      x.drawImage(sigImg, 980, 740, sw, sh);
+      const sw = 460, sh = sw * sigImg.height / sigImg.width;
+      x.drawImage(sigImg, 990, 835, sw, sh);
       finishCert(c, x);
     };
     sigImg.onerror = () => finishCert(c, x);
@@ -175,15 +178,15 @@ document.getElementById('certDownloadBtn').onclick = () => {
 }
 function finishCert(c, x){
   x.strokeStyle = '#b8860b'; x.lineWidth = 2;
-  x.beginPath(); x.moveTo(980, 905); x.lineTo(1420, 905); x.stroke();
+  x.beginPath(); x.moveTo(980, 945); x.lineTo(1420, 945); x.stroke();
   x.textAlign = 'center';
   x.font = 'bold 38px Arial'; x.fillStyle = '#0a1628';
-  x.fillText('Samir Thakur', 1200, 950);
+  x.fillText('Samir Thakur', 1200, 985);
   x.font = '28px Arial'; x.fillStyle = '#555';
-  x.fillText('Founder, Alfatihah Academy', 1200, 995);
+  x.fillText('Founder, Alfatihah Academy', 1200, 1025);
   x.textAlign = 'left';
   x.font = '30px Arial';
-  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN'), 220, 890);
+  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN'), 220, 930);
   const a = document.createElement('a');
   a.download = 'Alfatihah-Academy-Certificate.png';
   a.href = c.toDataURL('image/png');
