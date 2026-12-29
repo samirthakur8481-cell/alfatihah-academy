@@ -63,6 +63,8 @@ button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decora
       <div>Course Progress — kitna dekha, kitna baaki</div>
       <div class="bar"><i id="overallBar"></i></div>
     </div>
+    <div class="lesson"><h3>🎬 Academy Introduction</h3><p>Samir Thakur ke saath academy ki shuruaat — pehle ye video dekho.</p><video controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;background:#000" src="videos/intro-web.mp4"></video></div>
+    <div class="overall"><div style="font-size:22px;font-weight:bold;color:#d4af37">💰 Earn ₹300 Per Sale</div><p style="color:#b9c8e2;margin-top:8px;line-height:1.6">Apna referral link doston ko bhejo. Tumhare link se koi join karega to tumhe ₹300 commission milega.</p><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary">🔗 Mera Referral Link Copy Karo</button></div>
     <div id="lessons"></div>
     <div id="certBox">
       <div style="font-size:44px">🏆</div>
@@ -100,6 +102,7 @@ const COURSES = [
   ["🤝 Network Marketing Like A Pro","Jald aa raha hai — aapke lifetime access mein shamil hai."],
   ["🔮 Future Courses","Jo bhi naya course launch hoga, wo bhi yahin free milega."]
 ];
+const _ref=new URLSearchParams(location.search).get('ref'); if(_ref) localStorage.setItem('aa-ref',_ref);
 const msg = document.getElementById('msg');
 let currentUser = null;
 function show(text, ok){ msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
@@ -192,6 +195,8 @@ function finishCert(c, x){
   a.href = c.toDataURL('image/png');
   a.click();
 };
+function setRef(){ const el=document.getElementById('refLink'); if(el&&currentUser) el.value=location.origin+location.pathname.replace('login.html','index.html')+'?ref='+currentUser.uid.slice(0,8); }
+document.getElementById('copyRef').onclick=()=>{const el=document.getElementById('refLink');el.select();navigator.clipboard&&navigator.clipboard.writeText(el.value);alert('Referral link copy ho gaya! Doston ko bhejo, har sale par ₹300 milega 💰');};
 function progressKey(){ return 'aa-progress-' + (currentUser ? currentUser.uid : 'guest'); }
 function renderLessons(){
   const saved = JSON.parse(localStorage.getItem(progressKey()) || '[]');
@@ -227,7 +232,7 @@ onAuthStateChanged(auth, async user => {
     const ref = doc(db, 'students', user.uid);
     const snap = await getDoc(ref);
     if(!snap.exists()){
-      await setDoc(ref, { email: user.email, status: 'pending', createdAt: Date.now() });
+      await setDoc(ref, { email: user.email, status: 'pending', createdAt: Date.now(), referredBy: localStorage.getItem('aa-ref') || '' });
     }
     const status = snap.exists() ? (snap.data().status || 'pending') : 'pending';
     const isAdmin = ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
@@ -235,7 +240,7 @@ onAuthStateChanged(auth, async user => {
       document.getElementById('authBox').style.display = 'none';
       document.getElementById('dashboard').style.display = 'block';
       document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
-      renderLessons();
+      renderLessons(); setRef();
     } else {
       document.getElementById('authBox').style.display = 'block';
       document.getElementById('dashboard').style.display = 'none';
@@ -247,7 +252,7 @@ onAuthStateChanged(auth, async user => {
     document.getElementById('authBox').style.display = 'none';
     document.getElementById('dashboard').style.display = 'block';
     document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
-    renderLessons();
+    renderLessons(); setRef();
   }
 });
 </script>
