@@ -60,6 +60,13 @@ button.full{width:100%;margin-top:12px}
         <div><b id="cPending">0</b>Pending</div>
         <div><b id="cApproved">0</b>Approved</div>
       </div>
+      <h2 style="text-align:center;margin:18px 0 10px">💰 Commission Hisaab</h2>
+      <div class="counts">
+        <div><b id="cCommDue">₹0</b>Commission Dena Hai</div>
+        <div><b id="cCommPaid">₹0</b>Commission De Diya</div>
+        <div><b id="cCollection">₹0</b>Total Collection</div>
+      </div>
+      <p style="text-align:center;color:#b9c8e2;font-size:14px">Har approved student par refer karne wale ko ₹300. Student card par "Commission De Diya" dabate hi hisaab update hoga.</p>
       <button class="full secondary" id="refreshBtn">🔄 List Refresh Karo</button>
       <div id="list"></div>
       <input type="password" id="newPassword" placeholder="Naya password (lamba aur mushkil rakho)">
@@ -135,7 +142,8 @@ async function loadStudents(){
   list.innerHTML = '<p style="text-align:center;color:#b9c8e2">Loading...</p>';
   try {
     const snap = await getDocs(collection(db, 'students'));
-    let total = 0, pending = 0, approved = 0;
+    let total = 0, pending = 0, approved = 0, commDue = 0, commPaid = 0;
+    const byCode = {}; snap.forEach(d2 => { byCode[d2.id.slice(0,8)] = (d2.data().email || d2.id.slice(0,8)); });
     list.innerHTML = '';
     snap.forEach(d => {
       const s = d.data();
@@ -145,8 +153,12 @@ async function loadStudents(){
       const div = document.createElement('div');
       div.className = 'student';
       const statusText = s.status === 'approved' ? '✅ Approved — Access Hai' : s.status === 'rejected' ? '❌ Rejected — Access Nahi' : '⏳ Pending — Payment Check Karo';
+      const refEmail = s.referredBy ? (byCode[s.referredBy] || s.referredBy) : '';
+      const hasComm = s.status === 'approved' && !!s.referredBy;
+      if(hasComm && s.commissionPaid) commPaid += 300; else if(hasComm) commDue += 300;
       div.innerHTML = '<div class="email">' + (s.email || '') + '</div>' +
-        '<div class="meta">Account banaya: ' + (s.createdAt ? new Date(s.createdAt).toLocaleString('en-IN') : '-') + '</div>' +
+        '<div class="meta">Account banaya: ' + (s.createdAt ? new Date(s.createdAt).toLocaleString('en-IN') : '-') +
+        (refEmail ? '<br>💰 Refer kiya: <b>' + refEmail + '</b>' + (hasComm ? (s.commissionPaid ? ' — ₹300 commission de diya ✅' : ' — ₹300 commission dena hai ⏳') : ' — approve hone par ₹300 banege') : '<br>Referral: direct join') + '</div>' +
         '<span class="status ' + (s.status || 'pending') + '">' + statusText + '</span><br>';
       const okBtn = document.createElement('button');
       okBtn.textContent = '✅ Approve — Access Do';
@@ -156,12 +168,22 @@ async function loadStudents(){
       noBtn.textContent = '❌ Reject — Access Roko';
       noBtn.onclick = async () => { await updateDoc(doc(db, 'students', d.id), { status: 'rejected' }); loadStudents(); };
       div.appendChild(okBtn); div.appendChild(noBtn);
+      if(hasComm){
+        const payBtn = document.createElement('button');
+        payBtn.className = s.commissionPaid ? 'reject' : 'secondary';
+        payBtn.textContent = s.commissionPaid ? '↩️ Commission Wapas Dena Hai Karo' : '💸 Commission De Diya — Mark Karo';
+        payBtn.onclick = async () => { await updateDoc(doc(db, 'students', d.id), { commissionPaid: !s.commissionPaid }); loadStudents(); };
+        div.appendChild(payBtn);
+      }
       list.appendChild(div);
     });
     if(total === 0) list.innerHTML = '<p style="text-align:center;color:#b9c8e2">Abhi koi student nahi hai. Jab koi account banayega, yahan dikhega.</p>';
     document.getElementById('cTotal').textContent = total;
     document.getElementById('cPending').textContent = pending;
     document.getElementById('cApproved').textContent = approved;
+    document.getElementById('cCommDue').textContent = '₹' + commDue;
+    document.getElementById('cCommPaid').textContent = '₹' + commPaid;
+    document.getElementById('cCollection').textContent = '₹' + (approved * 999);
   } catch(e){
     list.innerHTML = '<p style="text-align:center;color:#ff7b7b">List load nahi hui — thodi der mein refresh karo.</p>';
   }
