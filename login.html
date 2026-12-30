@@ -1,83 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Login — Samisha Skills Academy</title>
 <meta name="description" content="Samisha Skills Academy student login. Ek baar ₹999, saare courses lifetime free.">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at top,#173a6e 0%,#0a1628 72%);color:#eef2f8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
-.card{background:#10203c;border:1px solid #d4af37;border-radius:24px;padding:42px 34px;max-width:560px;width:100%;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.5)}
-.badge{display:inline-block;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-weight:bold;padding:7px 20px;border-radius:30px;font-size:14px;margin-bottom:18px}
-.card h1{font-size:34px;margin-bottom:6px}
-.card h1 span{color:#d4af37}
-.card .tag{color:#b9c8e2;font-size:16px;line-height:1.65;margin-bottom:26px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#070f1e;color:#eef2f8;min-height:100vh}
+a{color:#d4af37;text-decoration:none}
+#authBox{display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh}
+.left{background:radial-gradient(ellipse at top left,#1d447c,#0a1628 70%);padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.left img.logo{width:110px;height:110px;border-radius:50%;box-shadow:0 10px 40px rgba(212,175,55,.4)}
+.left h1{font-size:46px;line-height:1.15;margin:26px 0 14px}.left h1 span{color:#d4af37}
+.left .sub{color:#c9d6ec;font-size:18px;line-height:1.7;max-width:520px}
+.feats{margin-top:34px;display:grid;gap:16px}
+.feat{display:flex;gap:14px;align-items:flex-start;background:rgba(16,32,60,.75);border:1px solid #1f3a66;border-radius:16px;padding:16px 18px;max-width:540px}
+.feat .ic{font-size:26px}.feat b{display:block;font-size:17px;margin-bottom:3px}.feat p{color:#b9c8e2;font-size:14px;line-height:1.55}
+.right{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:#0a1628}
+.formcard{width:100%;max-width:440px;background:#10203c;border:1px solid #d4af37;border-radius:24px;padding:38px 32px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.badge{display:inline-block;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-weight:bold;padding:7px 18px;border-radius:30px;font-size:13px;margin-bottom:18px}
+.formcard h2{font-size:30px;margin-bottom:6px}.formcard .tag{color:#b9c8e2;line-height:1.65;margin-bottom:20px}
 input{width:100%;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1f3a66;background:#0a1628;color:#eef2f8;font-size:16px}
 input:focus{outline:none;border-color:#d4af37}
-button{width:100%;padding:16px;margin-top:14px;border:none;border-radius:40px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-size:17px;font-weight:bold;cursor:pointer}
+button{width:100%;padding:15px;margin-top:13px;border:none;border-radius:40px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-size:16px;font-weight:bold;cursor:pointer}
 button.secondary{background:transparent;border:2px solid #d4af37;color:#d4af37}
 button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decoration:underline}
-.msg{margin-top:16px;font-size:15px;line-height:1.6;min-height:24px}
-.msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
-.small{margin-top:20px;color:#7d90b3;font-size:14px;line-height:1.8}
-.small a{color:#d4af37;text-decoration:none}
-#dashboard{display:none;text-align:left}
-#dashboard h2{color:#d4af37;font-size:26px;margin-bottom:6px;text-align:center}
-#dashboard .welcome{text-align:center;color:#b9c8e2;margin-bottom:8px}
-.overall{background:#0a1628;border:1px solid #d4af37;border-radius:16px;padding:20px;margin:18px 0;text-align:center}
-.overall .pct{font-size:38px;font-weight:bold;color:#d4af37}
-.bar{background:#1f3a66;border-radius:20px;height:14px;overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#3ddc84);width:0%;transition:width .5s}
-.lesson{background:#0a1628;border:1px solid #1f3a66;border-radius:14px;padding:18px;margin:12px 0}
-.lesson h3{font-size:17px;margin-bottom:5px}
-.lesson p{color:#b9c8e2;font-size:14px;line-height:1.6}
-.lesson .bar{height:9px;margin-top:10px}
-.lesson label{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;color:#dbe6f6;cursor:pointer}
-.lesson input[type=checkbox]{width:18px;height:18px;accent-color:#d4af37}
+.msg{margin-top:14px;font-size:15px;line-height:1.6;min-height:22px}.msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
+.small{margin-top:18px;color:#7d90b3;font-size:14px;line-height:1.8;text-align:center}
+#dashboard{display:none;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:#0a1628;border-right:1px solid #1f3a66;padding:28px 18px;position:sticky;top:0;height:100vh}
+.side img{width:72px;height:72px;border-radius:50%}.side h3{margin:12px 0 4px;font-size:19px}.side h3 span{color:#d4af37}
+.side .wel{color:#7d90b3;font-size:13px;word-break:break-all;margin-bottom:22px}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;color:#dbe6f6;border:1px solid transparent;padding:13px 15px;border-radius:12px;margin:5px 0;font-size:15px}
+.navbtn.active{background:#10203c;border-color:#d4af37;color:#d4af37}
+.main{padding:34px 30px;max-width:980px;width:100%;margin:0 auto}
+.main h2{color:#d4af37;font-size:29px;margin-bottom:8px}.main .lead{color:#b9c8e2;line-height:1.65;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:20px 0}
+.stat{background:#10203c;border:1px solid #1f3a66;border-radius:18px;padding:24px;text-align:center}
+.stat .num{font-size:36px;font-weight:bold;color:#d4af37}.stat p{color:#b9c8e2;margin-top:6px;font-size:14px;line-height:1.5}
+.bar{background:#1f3a66;border-radius:20px;height:14px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#3ddc84);width:0%;transition:width .5s}
+.lesson{background:#10203c;border:1px solid #1f3a66;border-radius:16px;padding:20px;margin:14px 0}
+.lesson h3{font-size:18px;margin-bottom:5px}.lesson p{color:#b9c8e2;font-size:14px;line-height:1.6}
+.lesson video{width:100%;border-radius:12px;margin-top:12px;background:#000}
+.part{margin-top:16px;color:#d4af37;font-weight:bold}
+.lesson .bar{height:9px}.lesson label{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;cursor:pointer}
+.lesson input[type=checkbox]{width:auto;width:18px;height:18px;accent-color:#d4af37;margin:0}
+.sec{display:none}.sec.active{display:block}
 #certBox{display:none;background:linear-gradient(135deg,#fff8e6,#f3e2ae);color:#0a1628;border-radius:18px;padding:30px;margin:20px 0;text-align:center;border:3px double #b8860b}
-#certBox h3{font-size:26px;margin-bottom:8px}
-#certBox .name{font-size:30px;font-weight:bold;color:#8a6508;margin:12px 0}
-</style>
-</head>
-<body>
-<div class="card">
-  <div id="authBox">
-    <div class="badge">🎓 LIFETIME ACCESS • ₹999 ONLY</div>
-    <h1>Samisha <span>Skills Academy</span></h1>
-    <p class="tag">Welcome back, future marketer! 🚀<br>Login karo aur apni learning wahi se shuru karo jahan chhodi thi.</p>
-    <input type="email" id="email" placeholder="Email address" autocomplete="email">
-    <input type="password" id="password" placeholder="Password" autocomplete="current-password">
-    <button id="loginBtn">🔐 Login Karo</button>
-    <button id="signupBtn" class="secondary">Naya Account Banao</button>
-    <button id="forgotBtn" class="link">Password bhool gaye? Gmail par reset link bhejo</button>
-    <div class="msg" id="msg"></div>
-    <p class="small">Access lene ke liye WhatsApp karo:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20mujhe%20Samisha%20Skills%20Academy%20join%20karni%20hai" target="_blank">+91 91380 06121</a> • <a href="index.html">Website par wapas</a></p>
+#certBox h3{font-size:26px}#certBox .name{font-size:30px;font-weight:bold;color:#8a6508;margin:12px 0}
+.support a.btn{display:inline-block;padding:14px 28px;border-radius:40px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-weight:bold;margin:8px 8px 8px 0}
+@media(max-width:820px){#authBox{grid-template-columns:1fr}.left{padding:38px 24px}.left h1{font-size:34px}#dashboard{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:24px 18px}}
+</style></head><body>
+<div id="authBox">
+ <div class="left">
+  <img class="logo" src="images/logo.png" alt="Samisha Skills Academy Logo">
+  <h1>Seekho. Badho.<br><span>Apna business banao.</span></h1>
+  <p class="sub">Samisha Skills Academy — practical digital marketing courses, ek hi lifetime access mein. Zero se pehle client tak, step-by-step.</p>
+  <div class="feats">
+   <div class="feat"><div class="ic">🎓</div><div><b>Practical Courses</b><p>Meta Ads, Instagram, Retailing Products aur Network Marketing — real kaam par based lessons.</p></div></div>
+   <div class="feat"><div class="ic">📊</div><div><b>Progress Track Karo</b><p>Dashboard mein dekho kitna course poora hua, kitna baaki hai.</p></div></div>
+   <div class="feat"><div class="ic">💰</div><div><b>Referral Earning</b><p>Apne referral link se har sale par ₹300 commission kamao.</p></div></div>
+   <div class="feat"><div class="ic">🏆</div><div><b>Certificate</b><p>100% course poora karne par apna certificate khud download karo.</p></div></div>
   </div>
-  <div id="dashboard">
-    <h2>🎓 Mere Courses</h2>
-    <p class="welcome" id="welcome"></p>
-    <div class="overall">
-      <div class="pct" id="overallPct">0%</div>
-      <div>Course Progress — kitna dekha, kitna baaki</div>
-      <div class="bar"><i id="overallBar"></i></div>
-    </div>
-    <div class="lesson"><h3>🎬 Academy Introduction</h3><p>Samir Thakur ke saath academy ki shuruaat — pehle ye video dekho.</p><video controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:12px;background:#000" src="videos/intro-web.mp4"></video></div>
-    <div class="overall"><div style="font-size:22px;font-weight:bold;color:#d4af37">💰 Earn ₹300 Per Sale</div><p style="color:#b9c8e2;margin-top:8px;line-height:1.6">Apna referral link doston ko bhejo. Tumhare link se koi join karega to tumhe ₹300 commission milega.</p><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary">🔗 Mera Referral Link Copy Karo</button></div>
-    <div id="lessons"></div>
-    <div id="certBox">
-      <div style="font-size:44px">🏆</div>
-      <h3>Certificate of Completion</h3>
-      <p>This is to proudly certify that</p>
-      <div class="name" id="certName"></div>
-      <p>has successfully completed the courses at Samisha Skills Academy.<br><b>Samir Thakur</b> • Founder, Samisha Skills Academy</p>
-    </div>
-    <button id="certBtn" class="secondary">🏆 Mera Certificate Dekho</button>
-    <button id="certDownloadBtn">⬇️ Certificate Download Karo</button>
-    <button id="logoutBtn" class="secondary">Logout</button>
-  </div>
+ </div>
+ <div class="right"><div class="formcard">
+  <div class="badge">🎓 LIFETIME ACCESS • ₹999 ONLY</div>
+  <h2>Welcome back 👋</h2>
+  <p class="tag">Student login karo aur learning wahi se shuru karo jahan chhodi thi.</p>
+  <input type="email" id="email" placeholder="Email address" autocomplete="email">
+  <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn">🔐 Login Karo</button>
+  <button id="signupBtn" class="secondary">Naya Account Banao</button>
+  <button id="forgotBtn" class="link">Password bhool gaye? Gmail par reset link bhejo</button>
+  <div class="msg" id="msg"></div>
+  <p class="small">Access lene ke liye WhatsApp karo:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20mujhe%20Samisha%20Skills%20Academy%20join%20karni%20hai" target="_blank">+91 91380 06121</a> • <a href="index.html">Website par wapas</a></p>
+ </div></div>
 </div>
+<div id="dashboard">
+ <aside class="side">
+  <img src="images/logo.png" alt="Logo"><h3>Samisha <span>Skills Academy</span></h3>
+  <p class="wel" id="welcome"></p>
+  <button class="navbtn active" data-sec="secDash">🏠 Dashboard</button>
+  <button class="navbtn" data-sec="secCourses">🎓 My Courses</button>
+  <button class="navbtn" data-sec="secFLP">🌐 Network Marketing (FLP)</button>
+  <button class="navbtn" data-sec="secEarn">💰 Earn / Referral</button>
+  <button class="navbtn" data-sec="secCert">🏆 Certificate</button>
+  <button class="navbtn" data-sec="secSupport">📞 Support</button>
+  <button id="logoutBtn" class="secondary">Logout</button>
+ </aside>
+ <main class="main">
+  <section class="sec active" id="secDash">
+   <h2>🏠 Dashboard</h2><p class="lead">Welcome back! Yahan tumhari learning, progress aur earning ka poora hisaab hai.</p>
+   <div class="stats">
+    <div class="stat"><div class="num" id="dashPct">0%</div><p>Course Progress</p></div>
+    <div class="stat"><div class="num" id="dashDone">0 / 7</div><p>Courses Poore Kiye</p></div>
+    <div class="stat"><div class="num">₹300</div><p>Har Referral Sale Par Commission</p></div>
+    <div class="stat"><div class="num">Lifetime</div><p>Ek Baar ₹999 — Future Courses Bhi Free</p></div>
+   </div>
+   <div class="lesson"><h3>📊 Overall Progress</h3><p>Kitna dekha, kitna baaki — My Courses mein har course ko tick karte jao.</p>
+   <div style="font-size:34px;font-weight:bold;color:#d4af37;margin-top:10px" id="overallPct">0%</div><div class="bar"><i id="overallBar"></i></div></div>
+  </section>
+  <section class="sec" id="secCourses">
+   <h2>🎓 My Courses</h2><p class="lead">Saare courses tumhare lifetime access mein shamil hain.</p>
+   <div class="lesson"><h3>🎬 Academy Introduction</h3><p>Samir Thakur ke saath academy ki shuruaat — pehle ye video dekho.</p><video controls playsinline preload="metadata" src="videos/intro-web.mp4"></video></div>
+   <div class="lesson"><h3>🛍️ Retailing Products Course</h3><p>Retailing products ka poora course — products ko sahi tareeke se bechna aur retail business badhana seekho. 4 parts mein hai, ek-ek karke dekho.</p>
+    <p class="part">Part 1</p><video controls playsinline preload="metadata" src="videos/retailing-products-part1.mp4"></video>
+    <p class="part">Part 2</p><video controls playsinline preload="metadata" src="videos/retailing-products-part2.mp4"></video>
+    <p class="part">Part 3</p><video controls playsinline preload="metadata" src="videos/retailing-products-part3.mp4"></video>
+    <p class="part">Part 4</p><video controls playsinline preload="metadata" src="videos/retailing-products-part4.mp4"></video></div>
+   <div id="lessons"></div>
+  </section>
+  <section class="sec" id="secFLP">
+   <h2>🌐 Network Marketing (FLP)</h2><p class="lead">Forever Living Products network marketing ki khaas trainings yahan milengi.</p>
+   <div class="lesson"><h3>🎯 Closing Recording</h3><p>FLP network marketing ki closing — prospect ko confidently close karna seekho.</p><video controls playsinline preload="metadata" src="videos/closing-recording.mp4"></video></div>
+  </section>
+  <section class="sec" id="secEarn">
+   <h2>💰 Earn / Referral</h2><p class="lead">Seekho bhi, kamao bhi. Apna referral link doston ko bhejo — tumhare link se jo bhi ₹999 mein join karega, har sale par tumhe <b>₹300 commission</b> milega.</p>
+   <div class="lesson"><h3>🔗 Mera Referral Link</h3><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary">🔗 Referral Link Copy Karo</button>
+   <p style="margin-top:14px">Commission ka hisaab Samir ke admin panel mein rehta hai. Payment ke liye WhatsApp par apna referral email bata kar commission maango — koi jhanjhat nahi.</p></div>
+  </section>
+  <section class="sec" id="secCert">
+   <h2>🏆 Certificate</h2><p class="lead">Saare courses 100% poore karne ke baad tumhara certificate yahan se download hoga, usi din ki date ke saath.</p>
+   <div id="certBox"><div style="font-size:44px">🏆</div><h3>Certificate of Completion</h3><p>This is to proudly certify that</p><div class="name" id="certName"></div><p>has successfully completed the courses at Samisha Skills Academy.<br><b>Samir Thakur</b> • Founder, Samisha Skills Academy</p></div>
+   <button id="certBtn" class="secondary">🏆 Mera Certificate Dekho</button>
+   <button id="certDownloadBtn">⬇️ Certificate Download Karo</button>
+  </section>
+  <section class="sec support" id="secSupport">
+   <h2>📞 Support</h2><p class="lead">Koi bhi dikkat ho — access, payment ya course samajh na aaye — seedha baat karo.</p>
+   <a class="btn" href="https://wa.me/919138006121" target="_blank">💬 WhatsApp: +91 91380 06121</a>
+   <a class="btn" href="mailto:teamalfatihah@gmail.com">📧 teamalfatihah@gmail.com</a>
+   <p class="lead" style="margin-top:18px">Instagram: <a href="https://www.instagram.com/beyondlagacy/" target="_blank">@beyondlagacy</a></p>
+  </section>
+ </main>
+</div>
+<script>
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.getElementById(b.dataset.sec).classList.add('active');window.scrollTo(0,0);});
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -219,12 +274,12 @@ function renderLessons(){
   const doneCount = saved.filter(Boolean).length;
   const pct = Math.round(doneCount / COURSES.length * 100);
   document.getElementById('overallPct').textContent = pct + '%';
-  document.getElementById('overallBar').style.width = pct + '%';
+  document.getElementById('overallBar').style.width = pct + '%'; const dp=document.getElementById('dashPct'); if(dp) dp.textContent=pct+'%'; const dc=document.getElementById('dashDone'); if(dc) dc.textContent=doneCount+' / '+COURSES.length;
 }
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   if(!user){
-    document.getElementById('authBox').style.display = 'block';
+    document.getElementById('authBox').style.display = 'grid';
     document.getElementById('dashboard').style.display = 'none';
     return;
   }
@@ -238,11 +293,11 @@ onAuthStateChanged(auth, async user => {
     const isAdmin = ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
     if(status === 'approved' || isAdmin){
       document.getElementById('authBox').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
+      document.getElementById('dashboard').style.display = 'grid';
       document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
       renderLessons(); setRef();
     } else {
-      document.getElementById('authBox').style.display = 'block';
+      document.getElementById('authBox').style.display = 'grid';
       document.getElementById('dashboard').style.display = 'none';
       show(status === 'rejected'
         ? 'Tumhara access abhi band hai. Samir se WhatsApp par baat karo: +91 91380 06121'
@@ -250,7 +305,7 @@ onAuthStateChanged(auth, async user => {
     }
   } catch(e){
     document.getElementById('authBox').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
+    document.getElementById('dashboard').style.display = 'grid';
     document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
     renderLessons(); setRef();
   }
