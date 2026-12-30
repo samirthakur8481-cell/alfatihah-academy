@@ -48,7 +48,7 @@ document.getElementById('signupBtn').onclick = async () =>{
  const email = document.getElementById('email').value.trim();
  if(!ADMINS.includes(email.toLowerCase())) return show('Only the admin email can create an account: teamalfatihah@gmail.com', false);
  try { await createUserWithEmailAndPassword(auth, email, document.getElementById('password').value); show('Admin account created.', true); }
- catch(e){ show('Account could not be created. It may already exist. Please login.', false); }
+ catch(e){ show('Account could not be created. It may already exist. Please log in.', false); }
 };
 document.getElementById('logoutBtn').onclick = () =>signOut(auth);
 let confirmationResult = null;
@@ -78,7 +78,7 @@ document.getElementById('changeBtn').onclick = async () =>{
   m2.className = 'msg ok';
   document.getElementById('newPassword').value = '';
  } catch(e){
-  m2.textContent = 'Password could not be changed. Please logout, login again, and try again.';
+  m2.textContent = 'Password could not be changed. Please log out, log in again, and try again.';
   m2.className = 'msg err';
  }
 };
@@ -110,7 +110,7 @@ async function loadStudents(){
     (s.address? ' ' + s.address + '<br>' : '') +
     'Course progress: <b>' + pct + '%</b><br>' +
     'Account created: ' + (s.createdAt? new Date(s.createdAt).toLocaleString('en-IN') : '-') +
-    (refEmail? '<br>Referred by: <b>' + refEmail + '</b>' + (hasComm? (s.commissionPaid? '. ₹300 commission paid.' : '. ₹300 commission to pay.') : '. ₹300 will be earned after approval.') : '<br>Referral: Direct joining') + '</div>' +
+    (refEmail? '<br>Referred by: <b>' + refEmail + '</b>' + (hasComm? (s.commissionPaid? '. ₹300 commission paid.' : '. ₹300 commission to pay.') : '. ₹300 will be earned after approval.') : '<br>Referral: Direct admission') + '</div>' +
     '<span class="status ' + (s.status || 'pending') + '">' + statusText + '</span><br>';
    const okBtn = document.createElement('button');
    okBtn.textContent = 'Approve and Open Access';
@@ -128,9 +128,9 @@ async function loadStudents(){
      resetBtn.disabled = true;
      try {
       await sendPasswordResetEmail(auth, s.email);
-      resetBtn.textContent = 'Reset link sent. Ask the student to check email.';
+      resetBtn.textContent = 'The reset link has been sent. Please ask the student to check the email inbox and spam folder.';
      } catch(e) {
-      resetBtn.textContent = 'Link not sent. Please try again.';
+      resetBtn.textContent = 'The link could not be sent. Please try again.';
       resetBtn.disabled = false;
      }
     };
@@ -153,7 +153,7 @@ async function loadStudents(){
   document.getElementById('cCommPaid').textContent = '₹' + commPaid;
   document.getElementById('cCollection').textContent = '₹' + (approved * 999);
  } catch(e){
-  list.innerHTML = '<p style="text-align:center;color:#ff7b7b">List could not load. Please refresh after some time.</p>';
+  list.innerHTML = '<p style="text-align:center;color:#ff7b7b">The list could not be loaded. Please refresh the page after some time.</p>';
  }
 }
 
@@ -180,7 +180,7 @@ async function loadWithdrawals(){
    }
    box.appendChild(div);
   });
- }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Withdrawal list could not load. Please check Firestore rules.</p>'; }
+ }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The withdrawal list could not be loaded. Please check the Firestore rules.</p>'; }
 }
 async function loadSupport(){
  const box=document.getElementById('supList'); if(!box) return;
@@ -200,7 +200,7 @@ async function loadSupport(){
    }
    box.appendChild(div);
   });
- }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Support list could not load. Please check Firestore rules.</p>'; }
+ }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The support list could not be loaded. Please check the Firestore rules.</p>'; }
 }
 async function loadReviews(){
  const box=document.getElementById('revList'); if(!box) return;
@@ -212,14 +212,14 @@ async function loadReviews(){
   box.innerHTML='';
   rows.forEach(w=>{
    const div=document.createElement('div'); div.className='student';
-   div.innerHTML='<div class="email">'+'★'.repeat(Math.max(1,Math.min(5,+w.rating||5)))+', '+escA(w.name||'Student')+'</div><div class="meta">'+escA(w.text||'')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.hidden?'rejected':'approved')+'">'+(w.hidden?'Hidden. Not showing on homepage.':'Live. Showing on homepage.')+'</span><br>';
+   div.innerHTML='<div class="email">'+'★'.repeat(Math.max(1,Math.min(5,+w.rating||5)))+', '+escA(w.name||'Student')+'</div><div class="meta">'+escA(w.text||'')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.hidden?'rejected':'approved')+'">'+(w.hidden?'Hidden. Not showing on homepage.':'Visible to students.')+'</span><br>';
    const b=document.createElement('button'); b.className=w.hidden?'secondary':'reject';
    b.textContent=w.hidden?'Show Again':'Hide Review';
    b.onclick=async()=>{ await updateDoc(doc(db,'reviews',w.id),{hidden:!w.hidden}); loadReviews(); };
    div.appendChild(b);
    box.appendChild(div);
   });
- }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Reviews could not load. Please check Firestore rules.</p>'; }
+ }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The reviews could not be loaded. Please check the Firestore rules.</p>'; }
 }
 function loadAll(){ loadStudents(); loadWithdrawals(); loadSupport(); loadReviews(); }
 
@@ -227,7 +227,7 @@ onAuthStateChanged(auth, user =>{
  const isAdmin = user && ((user.email && ADMINS.includes(user.email.toLowerCase())) || user.phoneNumber === '+917988084581');
  document.getElementById('loginCard').style.display = isAdmin? 'none' : 'block';
  document.getElementById('panel').style.display = isAdmin? 'block' : 'none';
- if(user &&!isAdmin) show('This is not the admin email. Please login with teamalfatihah@gmail.com.', false);
+ if(user &&!isAdmin) show('This is not the admin email. Please log in with teamalfatihah@gmail.com.', false);
  if(isAdmin) loadAll();
 });
 </script></body></html>
