@@ -3,50 +3,62 @@
 <title>Student Login — Samisha Skills Academy</title>
 <meta name="description" content="Samisha Skills Academy student login. Ek baar ₹999, saare courses lifetime free.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#070f1e;color:#eef2f8;min-height:100vh}
-a{color:#d4af37;text-decoration:none}
-#authBox{display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh}
-.left{background:radial-gradient(ellipse at top left,#1d447c,#0a1628 70%);padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
-.left img.logo{width:110px;height:110px;border-radius:50%;box-shadow:0 10px 40px rgba(212,175,55,.4)}
-.left h1{font-size:46px;line-height:1.15;margin:26px 0 14px}.left h1 span{color:#d4af37}
-.left .sub{color:#c9d6ec;font-size:18px;line-height:1.7;max-width:520px}
-.feats{margin-top:34px;display:grid;gap:16px}
-.feat{display:flex;gap:14px;align-items:flex-start;background:rgba(16,32,60,.75);border:1px solid #1f3a66;border-radius:16px;padding:16px 18px;max-width:540px}
-.feat .ic{font-size:26px}.feat b{display:block;font-size:17px;margin-bottom:3px}.feat p{color:#b9c8e2;font-size:14px;line-height:1.55}
-.right{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:#0a1628}
-.formcard{width:100%;max-width:440px;background:#10203c;border:1px solid #d4af37;border-radius:24px;padding:38px 32px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
-.badge{display:inline-block;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-weight:bold;padding:7px 18px;border-radius:30px;font-size:13px;margin-bottom:18px}
-.formcard h2{font-size:30px;margin-bottom:6px}.formcard .tag{color:#b9c8e2;line-height:1.65;margin-bottom:20px}
-input{width:100%;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1f3a66;background:#0a1628;color:#eef2f8;font-size:16px}
-input:focus{outline:none;border-color:#d4af37}
-button{width:100%;padding:15px;margin-top:13px;border:none;border-radius:40px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-size:16px;font-weight:bold;cursor:pointer}
-button.secondary{background:transparent;border:2px solid #d4af37;color:#d4af37}
-button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decoration:underline}
-.msg{margin-top:14px;font-size:15px;line-height:1.6;min-height:22px}.msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
-.small{margin-top:18px;color:#7d90b3;font-size:14px;line-height:1.8;text-align:center}
-#dashboard{display:none;grid-template-columns:250px 1fr;min-height:100vh}
-.side{background:#0a1628;border-right:1px solid #1f3a66;padding:28px 18px;position:sticky;top:0;height:100vh}
-.side img{width:72px;height:72px;border-radius:50%}.side h3{margin:12px 0 4px;font-size:19px}.side h3 span{color:#d4af37}
-.side .wel{color:#7d90b3;font-size:13px;word-break:break-all;margin-bottom:22px}
-.navbtn{display:block;width:100%;text-align:left;background:transparent;color:#dbe6f6;border:1px solid transparent;padding:13px 15px;border-radius:12px;margin:5px 0;font-size:15px}
-.navbtn.active{background:#10203c;border-color:#d4af37;color:#d4af37}
-.main{padding:34px 30px;max-width:980px;width:100%;margin:0 auto}
-.main h2{color:#d4af37;font-size:29px;margin-bottom:8px}.main .lead{color:#b9c8e2;line-height:1.65;margin-bottom:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:20px 0}
-.stat{background:#10203c;border:1px solid #1f3a66;border-radius:18px;padding:24px;text-align:center}
-.stat .num{font-size:36px;font-weight:bold;color:#d4af37}.stat p{color:#b9c8e2;margin-top:6px;font-size:14px;line-height:1.5}
-.bar{background:#1f3a66;border-radius:20px;height:14px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#3ddc84);width:0%;transition:width .5s}
-.lesson{background:#10203c;border:1px solid #1f3a66;border-radius:16px;padding:20px;margin:14px 0}
-.lesson h3{font-size:18px;margin-bottom:5px}.lesson p{color:#b9c8e2;font-size:14px;line-height:1.6}
+:root{--navy:#12233f;--navy2:#1b3358;--gold:#c39a2b;--gold2:#a9821f;--bg:#f4f6f9;--card:#ffffff;--text:#17233a;--muted:#5b6b82;--line:#dde4ee;--green:#1e8e5a;--red:#c0392b}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--gold2);text-decoration:none}
+#authBox{display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh;background:#fff}
+.left{background:linear-gradient(150deg,var(--navy2),var(--navy) 75%);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.left img.logo{width:104px;height:104px;border-radius:50%;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+.left h1{font-size:44px;line-height:1.15;margin:24px 0 14px}.left h1 span{color:#e3c15c}
+.left .sub{color:#cdd9ec;font-size:17px;line-height:1.7;max-width:520px}
+.feats{margin-top:32px;display:grid;gap:14px}
+.feat{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;max-width:540px}
+.feat .ic{font-size:25px}.feat b{display:block;font-size:16px;margin-bottom:3px}.feat p{color:#b9c8de;font-size:14px;line-height:1.55}
+.right{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:var(--bg)}
+.formcard{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 32px;box-shadow:0 16px 44px rgba(18,35,63,.10)}
+.badge{display:inline-block;background:#f7ecd2;color:#7a5c10;font-weight:bold;padding:7px 16px;border-radius:30px;font-size:13px;margin-bottom:18px}
+.formcard h2{font-size:29px;margin-bottom:6px}.formcard .tag{color:var(--muted);line-height:1.65;margin-bottom:20px}
+input,textarea,select{width:100%;padding:14px 15px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:16px;font-family:inherit}
+input:focus,textarea:focus{outline:2px solid #e8d49a;border-color:var(--gold)}
+button{padding:14px 22px;border:none;border-radius:12px;background:var(--gold);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:var(--gold2)}
+button.full{width:100%;margin-top:12px}
+button.secondary{background:#fff;border:2px solid var(--gold);color:var(--gold2)}
+button.link{background:none;color:var(--gold2);padding:8px;font-size:15px;text-decoration:underline;width:100%}
+.msg{margin-top:14px;font-size:15px;line-height:1.6;min-height:22px}.msg.ok{color:var(--green)}.msg.err{color:var(--red)}
+.formcard h3{font-size:24px;margin-bottom:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.grid2{grid-template-columns:1fr}}.small{margin-top:18px;color:var(--muted);font-size:14px;line-height:1.8;text-align:center}
+#dashboard{display:none;grid-template-columns:258px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#fff;padding:28px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.side img{width:68px;height:68px;border-radius:50%}.side h3{margin:12px 0 4px;font-size:18px}.side h3 span{color:#e3c15c}
+.side .wel{color:#a9bcd6;font-size:13px;word-break:break-all;margin-bottom:22px;line-height:1.5}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;color:#dbe6f6;border:1px solid transparent;padding:12px 14px;border-radius:11px;margin:4px 0;font-size:15px;font-weight:normal}
+.navbtn:hover{background:rgba(255,255,255,.07)}
+.navbtn.active{background:#fff;color:var(--navy);font-weight:bold}
+.side #logoutBtn{width:100%;margin-top:18px;background:transparent;border:1.5px solid #5b7396;color:#dbe6f6}
+.main{padding:34px 32px;max-width:1020px;width:100%;margin:0 auto}
+.main h2{font-size:28px;margin-bottom:8px;color:var(--navy)}.main .lead{color:var(--muted);line-height:1.65;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 6px 20px rgba(18,35,63,.05)}
+.stat .num{font-size:33px;font-weight:800;color:var(--navy)}.stat p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.5}
+.bar{background:#e6ebf2;border-radius:20px;height:13px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));width:0%;transition:width .5s}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 20px rgba(18,35,63,.05)}
+.lesson h3{font-size:18px;margin-bottom:5px;color:var(--navy)}.lesson p{color:var(--muted);font-size:14px;line-height:1.65}
 .lesson video{width:100%;border-radius:12px;margin-top:12px;background:#000}
-.part{margin-top:16px;color:#d4af37;font-weight:bold}
-.lesson .bar{height:9px}.lesson label{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;cursor:pointer}
-.lesson input[type=checkbox]{width:auto;width:18px;height:18px;accent-color:#d4af37;margin:0}
+.part{margin-top:16px;color:var(--gold2);font-weight:bold;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.part .pct{color:var(--green)}
+.progline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--muted)}
+.progline b{color:var(--navy)}
+.lesson .bar{height:9px;flex:1;margin-top:0}
 .sec{display:none}.sec.active{display:block}
-#certBox{display:none;background:linear-gradient(135deg,#fff8e6,#f3e2ae);color:#0a1628;border-radius:18px;padding:30px;margin:20px 0;text-align:center;border:3px double #b8860b}
-#certBox h3{font-size:26px}#certBox .name{font-size:30px;font-weight:bold;color:#8a6508;margin:12px 0}
-.support a.btn{display:inline-block;padding:14px 28px;border-radius:40px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#0a1628;font-weight:bold;margin:8px 8px 8px 0}
-@media(max-width:820px){#authBox{grid-template-columns:1fr}.left{padding:38px 24px}.left h1{font-size:34px}#dashboard{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:24px 18px}}
+.pill{display:inline-block;padding:4px 13px;border-radius:20px;font-size:13px;font-weight:bold;background:#eef3ea;color:var(--green)}
+.pill.wait{background:#f7ecd2;color:#7a5c10}
+.stars{display:flex;gap:6px;margin:10px 0}
+.stars button{background:none;font-size:34px;padding:2px;color:#cbd5e1}
+.stars button.on{color:#e8a90c}
+#certCanvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 36px rgba(18,35,63,.14);margin:16px 0;background:#fffdf4}
+.hist div{border-top:1px solid var(--line);padding:13px 2px;font-size:15px;line-height:1.6}
+.support a.btn{display:inline-block;padding:13px 26px;border-radius:12px;background:var(--gold);color:#fff;font-weight:bold;margin:8px 8px 8px 0}
+@media(max-width:820px){#authBox{grid-template-columns:1fr}.left{padding:36px 24px}.left h1{font-size:33px}#dashboard{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:24px 16px}}
 </style></head><body>
 <div id="authBox">
  <div class="left">
@@ -55,21 +67,48 @@ button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decora
   <p class="sub">Samisha Skills Academy — practical digital marketing courses, ek hi lifetime access mein. Zero se pehle client tak, step-by-step.</p>
   <div class="feats">
    <div class="feat"><div class="ic">🎓</div><div><b>Practical Courses</b><p>Meta Ads, Instagram, Retailing Products aur Network Marketing — real kaam par based lessons.</p></div></div>
-   <div class="feat"><div class="ic">📊</div><div><b>Progress Track Karo</b><p>Dashboard mein dekho kitna course poora hua, kitna baaki hai.</p></div></div>
-   <div class="feat"><div class="ic">💰</div><div><b>Referral Earning</b><p>Apne referral link se har sale par ₹300 commission kamao.</p></div></div>
-   <div class="feat"><div class="ic">🏆</div><div><b>Certificate</b><p>100% course poora karne par apna certificate khud download karo.</p></div></div>
+   <div class="feat"><div class="ic">📊</div><div><b>Automatic Progress</b><p>Video dekhte hi percentage khud badhega — kitna dekha, kitna baaki, sab dashboard mein.</p></div></div>
+   <div class="feat"><div class="ic">💰</div><div><b>Referral Earning + Withdrawal</b><p>Har approved sale par ₹300 commission confirm. Dashboard se seedha withdrawal request karo.</p></div></div>
+   <div class="feat"><div class="ic">🏆</div><div><b>Certificate</b><p>100% course poora karne par premium certificate khud download karo.</p></div></div>
   </div>
  </div>
  <div class="right"><div class="formcard">
-  <div class="badge">🎓 LIFETIME ACCESS • ₹999 ONLY</div>
-  <h2>Welcome back 👋</h2>
-  <p class="tag">Student login karo aur learning wahi se shuru karo jahan chhodi thi.</p>
-  <input type="email" id="email" placeholder="Email address" autocomplete="email">
-  <input type="password" id="password" placeholder="Password" autocomplete="current-password">
-  <button id="loginBtn">🔐 Login Karo</button>
-  <button id="signupBtn" class="secondary">Naya Account Banao</button>
-  <button id="forgotBtn" class="link">Password bhool gaye? Gmail par reset link bhejo</button>
-  <div class="msg" id="msg"></div>
+  <div id="loginView">
+   <div class="badge">🎓 LIFETIME ACCESS • ₹999 ONLY</div>
+   <h2>Welcome back 👋</h2>
+   <p class="tag">Student login karo aur learning wahi se shuru karo jahan chhodi thi.</p>
+   <input type="email" id="email" placeholder="Email address" autocomplete="email">
+   <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+   <button id="loginBtn" class="full">🔐 Login Karo</button>
+   <button id="showSignupBtn" class="full secondary">Create New Account</button>
+   <button id="showResetBtn" class="link">Password bhool gaye?</button>
+   <div class="msg" id="msg"></div>
+  </div>
+  <div id="signupView" style="display:none">
+   <div class="badge">🎓 NAYA STUDENT ACCOUNT</div>
+   <h3>Create New Account</h3>
+   <p class="tag">Poori detail bharo. Account banne ke baad payment confirm hote hi Samir sir access approve karenge.</p>
+   <input id="suName" placeholder="Full Name *" autocomplete="name">
+   <input type="email" id="suEmail" placeholder="Email address *" autocomplete="email">
+   <input type="tel" id="suMobile" placeholder="Mobile Number (10 digit) *" autocomplete="tel" maxlength="13">
+   <input type="password" id="suPassword" placeholder="Password (kam se kam 6 character) *" autocomplete="new-password">
+   <input type="password" id="suConfirm" placeholder="Confirm Password *" autocomplete="new-password">
+   <textarea id="suAddress" rows="2" placeholder="Address *"></textarea>
+   <div class="grid2"><input id="suCity" placeholder="City *"><input id="suState" placeholder="State *"></div>
+   <input id="suPin" placeholder="PIN Code (6 digit) *" maxlength="6" inputmode="numeric">
+   <button id="signupBtn" class="full">✅ Account Banao</button>
+   <button id="backLogin1" class="link">Pehle se account hai? Login karo</button>
+   <div class="msg" id="suMsg"></div>
+  </div>
+  <div id="resetView" style="display:none">
+   <div class="badge">🔑 PASSWORD RESET</div>
+   <h3>Password Bhool Gaye?</h3>
+   <p class="tag">Apna registered email daalo. Hum tumhare Gmail par password reset link bhejenge — link khol kar naya password set kar lena.</p>
+   <input type="email" id="resetEmail" placeholder="Registered email address" autocomplete="email">
+   <button id="forgotBtn" class="full">📧 Reset Link Bhejo</button>
+   <button id="backLogin2" class="link">Wapas Login par jao</button>
+   <div class="msg" id="resetMsg"></div>
+  </div>
   <p class="small">Access lene ke liye WhatsApp karo:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20mujhe%20Samisha%20Skills%20Academy%20join%20karni%20hai" target="_blank">+91 91380 06121</a> • <a href="index.html">Website par wapas</a></p>
  </div></div>
 </div>
@@ -81,66 +120,129 @@ button.link{background:none;color:#d4af37;padding:8px;font-size:15px;text-decora
   <button class="navbtn" data-sec="secCourses">🎓 My Courses</button>
   <button class="navbtn" data-sec="secFLP">🌐 Network Marketing (FLP)</button>
   <button class="navbtn" data-sec="secEarn">💰 Earn / Referral</button>
+  <button class="navbtn" data-sec="secWithdraw">💸 Withdrawal</button>
   <button class="navbtn" data-sec="secCert">🏆 Certificate</button>
-  <button class="navbtn" data-sec="secSupport">📞 Support</button>
-  <button id="logoutBtn" class="secondary">Logout</button>
+  <button class="navbtn" data-sec="secProfile">👤 Edit Profile</button>
+  <button class="navbtn" data-sec="secReview">⭐ Review Do</button>
+  <button class="navbtn" data-sec="secSupport">🆘 Helpline / Support</button>
+  <button id="logoutBtn">Logout</button>
  </aside>
  <main class="main">
   <section class="sec active" id="secDash">
-   <h2>🏠 Dashboard</h2><p class="lead">Welcome back! Yahan tumhari learning, progress aur earning ka poora hisaab hai.</p>
+   <h2>🏠 Dashboard</h2><p class="lead">Welcome back! Yahan tumhari learning, progress aur earning ka poora hisaab hai — sab automatic update hota hai.</p>
    <div class="stats">
-    <div class="stat"><div class="num" id="dashPct">0%</div><p>Course Progress</p></div>
-    <div class="stat"><div class="num" id="dashDone">0 / 7</div><p>Courses Poore Kiye</p></div>
-    <div class="stat"><div class="num">₹300</div><p>Har Referral Sale Par Commission</p></div>
-    <div class="stat"><div class="num">Lifetime</div><p>Ek Baar ₹999 — Future Courses Bhi Free</p></div>
+    <div class="stat"><div class="num" id="dashPct">0%</div><p>Overall Course Progress<br>(automatic)</p></div>
+    <div class="stat"><div class="num" id="dashDone">0 / 3</div><p>Courses Poore Kiye</p></div>
+    <div class="stat"><div class="num" id="dashEarn">₹0</div><p>Commission Kamaya<br>(har sale par ₹300)</p></div>
+    <div class="stat"><div class="num" id="dashRefs">0</div><p>Referral Sales<br>(approved)</p></div>
    </div>
-   <div class="lesson"><h3>📊 Overall Progress</h3><p>Kitna dekha, kitna baaki — My Courses mein har course ko tick karte jao.</p>
-   <div style="font-size:34px;font-weight:bold;color:#d4af37;margin-top:10px" id="overallPct">0%</div><div class="bar"><i id="overallBar"></i></div></div>
+   <div class="lesson"><h3>📊 Overall Progress</h3><p>Video jitna dekhoge, percentage utna hi automatic badhega. 100% par certificate khulega.</p>
+   <div style="font-size:36px;font-weight:800;color:var(--navy);margin-top:10px" id="overallPct">0%</div>
+   <div class="progline"><div class="bar"><i id="overallBar"></i></div><span id="overallLeft">100% baaki hai</span></div></div>
+   <div class="lesson"><h3>🎯 Aaj ka next step</h3><p id="nextStep">My Courses mein jaakar Academy Introduction video se shuruaat karo.</p></div>
   </section>
   <section class="sec" id="secCourses">
-   <h2>🎓 My Courses</h2><p class="lead">Saare courses tumhare lifetime access mein shamil hain.</p>
-   <div class="lesson"><h3>🎬 Academy Introduction</h3><p>Samir Thakur ke saath academy ki shuruaat — pehle ye video dekho.</p><video controls playsinline preload="metadata" src="videos/intro-web.mp4"></video></div>
-   <div class="lesson"><h3>🛍️ Retailing Products Course</h3><p>Retailing products ka poora course — products ko sahi tareeke se bechna aur retail business badhana seekho. 4 parts mein hai, ek-ek karke dekho.</p>
-    <p class="part">Part 1</p><video controls playsinline preload="metadata" src="videos/retailing-products-part1.mp4"></video>
-    <p class="part">Part 2</p><video controls playsinline preload="metadata" src="videos/retailing-products-part2.mp4"></video>
-    <p class="part">Part 3</p><video controls playsinline preload="metadata" src="videos/retailing-products-part3.mp4"></video>
-    <p class="part">Part 4</p><video controls playsinline preload="metadata" src="videos/retailing-products-part4.mp4"></video>
-    <p class="part">Part 5</p><video controls playsinline preload="metadata" src="videos/retailing-products-part5.mp4"></video>
-    <p class="part">Part 6</p><video controls playsinline preload="metadata" src="videos/retailing-products-part6.mp4"></video>
-    <p class="part">Part 7</p><video controls playsinline preload="metadata" src="videos/retailing-products-part7.mp4"></video>
-    <p class="part">Part 8</p><video controls playsinline preload="metadata" src="videos/retailing-products-part8.mp4"></video></div>
+   <h2>🎓 My Courses</h2><p class="lead">Video dekho — progress automatic save hoga, isi device par bhi aur tumhare account mein bhi. Dobara login karne par wahi percentage milega.</p>
+   <div class="lesson" id="cardIntro"><h3>🎬 Academy Introduction <span class="pill wait" data-pill="intro">0% dekha</span></h3><p>Samir Thakur ke saath academy ki shuruaat — pehle ye video dekho.</p>
+    <video controls playsinline preload="metadata" data-vid="intro" src="videos/intro-web.mp4"></video>
+    <div class="progline"><div class="bar"><i data-bar="intro"></i></div><b data-pct="intro">0%</b></div></div>
+   <div class="lesson" id="cardRetailing"><h3>🛍️ Retailing Products Course <span class="pill wait" data-pill="retailing">0% dekha</span></h3><p>Retailing products ka poora course — 8 parts mein hai, ek-ek karke dekho. Har part ka percentage automatic judta jayega.</p>
+    <div id="retailingParts"></div>
+    <div class="progline"><div class="bar"><i data-bar="retailing"></i></div><b data-pct="retailing">0%</b></div></div>
    <div id="lessons"></div>
   </section>
   <section class="sec" id="secFLP">
    <h2>🌐 Network Marketing (FLP)</h2><p class="lead">Forever Living Products network marketing ki khaas trainings yahan milengi.</p>
-   <div class="lesson"><h3>🎯 Closing Recording</h3><p>FLP network marketing ki closing — prospect ko confidently close karna seekho.</p><video controls playsinline preload="metadata" src="videos/closing-recording.mp4"></video></div>
+   <div class="lesson"><h3>🎯 Closing Recording <span class="pill wait" data-pill="closing">0% dekha</span></h3><p>FLP network marketing ki closing — prospect ko confidently close karna seekho.</p>
+    <video controls playsinline preload="metadata" data-vid="closing" src="videos/closing-recording.mp4"></video>
+    <div class="progline"><div class="bar"><i data-bar="closing"></i></div><b data-pct="closing">0%</b></div></div>
   </section>
   <section class="sec" id="secEarn">
-   <h2>💰 Earn / Referral</h2><p class="lead">Seekho bhi, kamao bhi. Apna referral link doston ko bhejo — tumhare link se jo bhi ₹999 mein join karega, har sale par tumhe <b>₹300 commission</b> milega.</p>
-   <div class="lesson"><h3>🔗 Mera Referral Link</h3><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary">🔗 Referral Link Copy Karo</button>
-   <p style="margin-top:14px">Commission ka hisaab Samir ke admin panel mein rehta hai. Payment ke liye WhatsApp par apna referral email bata kar commission maango — koi jhanjhat nahi.</p></div>
+   <h2>💰 Earn / Referral</h2><p class="lead">Seekho bhi, kamao bhi. Apna referral link doston ko bhejo — tumhare link se jo bhi ₹999 mein join karega aur approve hoga, <b>har sale par ₹300 commission confirm</b> milega.</p>
+   <div class="stats">
+    <div class="stat"><div class="num" id="earnRefs">0</div><p>Approved Referral Sales</p></div>
+    <div class="stat"><div class="num" id="earnTotal">₹0</div><p>Total Commission Kamaya</p></div>
+    <div class="stat"><div class="num" id="earnAvail">₹0</div><p>Withdrawal Ke Liye Available</p></div>
+   </div>
+   <div class="lesson"><h3>🔗 Mera Referral Link</h3><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary full">🔗 Referral Link Copy Karo</button>
+   <p style="margin-top:14px">Commission aate hi <b>💸 Withdrawal</b> section se request kar sakte ho — request ke baad team payment karegi.</p></div>
+  </section>
+  <section class="sec" id="secWithdraw">
+   <h2>💸 Withdrawal</h2><p class="lead"><b>Har approved sale par ₹300 commission confirm hai.</b> Jab commission available ho, yahan se withdrawal request karo — request ke baad team tumhare UPI par payment karegi.</p>
+   <div class="stats">
+    <div class="stat"><div class="num" id="wdAvail">₹0</div><p>Available Balance</p></div>
+    <div class="stat"><div class="num" id="wdPaid">₹0</div><p>Ab Tak Withdrawal Mila</p></div>
+    <div class="stat"><div class="num" id="wdPending">₹0</div><p>Pending Request</p></div>
+   </div>
+   <div class="lesson"><h3>💸 Withdrawal Request Karo</h3>
+    <input id="wdName" placeholder="Tumhara naam">
+    <input id="wdUpi" placeholder="UPI ID ya mobile number (jis par payment chahiye)">
+    <input id="wdAmount" type="number" min="1" placeholder="Amount (₹)">
+    <button id="wdBtn" class="full">💸 Withdrawal Request Bhejo</button>
+    <div class="msg" id="wdMsg"></div>
+    <p style="margin-top:8px">Request submit hote hi admin panel mein dikhegi. Payment ho jane par status yahan <b>Paid ✅</b> ho jayega.</p>
+   </div>
+   <div class="lesson hist"><h3>🧾 Meri Withdrawal Requests</h3><div id="wdHistory"><p>Abhi koi request nahi hai.</p></div></div>
   </section>
   <section class="sec" id="secCert">
-   <h2>🏆 Certificate</h2><p class="lead">Saare courses 100% poore karne ke baad tumhara certificate yahan se download hoga, usi din ki date ke saath.</p>
-   <div id="certBox"><div style="font-size:44px">🏆</div><h3>Certificate of Completion</h3><p>This is to proudly certify that</p><div class="name" id="certName"></div><p>has successfully completed the courses at Samisha Skills Academy.<br><b>Samir Thakur</b> • Founder, Samisha Skills Academy</p></div>
-   <button id="certBtn" class="secondary">🏆 Mera Certificate Dekho</button>
-   <button id="certDownloadBtn">⬇️ Certificate Download Karo</button>
+   <h2>🏆 Certificate</h2><p class="lead">Saare videos 100% poore karne ke baad tumhara premium certificate yahan se download hoga, usi din ki date ke saath. Abhi progress: <b id="certPct">0%</b></p>
+   <div class="lesson"><h3>✍️ Certificate par naam</h3>
+    <input id="certNameInput" placeholder="Apna poora naam likho (jaise certificate par chahiye)">
+    <button id="certPreviewBtn" class="secondary full">🏆 Certificate Preview Dekho</button>
+    <canvas id="certCanvas" width="1600" height="1131" style="display:none"></canvas>
+    <button id="certDownloadBtn" class="full">⬇️ Certificate Download Karo (100% par)</button>
+    <div class="msg" id="certMsg"></div>
+   </div>
+  </section>
+  <section class="sec" id="secProfile">
+   <h2>👤 Edit Profile</h2><p class="lead">Apni detail sahi rakho — certificate par yahi poora naam aayega, aur payment/withdrawal mein bhi yahi kaam aayegi.</p>
+   <div class="lesson"><h3>👤 Meri Detail</h3>
+    <input id="pfName" placeholder="Full Name">
+    <input id="pfEmail" placeholder="Email" readonly>
+    <input type="tel" id="pfMobile" placeholder="Mobile Number (10 digit)" maxlength="13">
+    <textarea id="pfAddress" rows="2" placeholder="Address"></textarea>
+    <div class="grid2"><input id="pfCity" placeholder="City"><input id="pfState" placeholder="State"></div>
+    <input id="pfPin" placeholder="PIN Code (6 digit)" maxlength="6" inputmode="numeric">
+    <button id="pfSaveBtn" class="full">💾 Profile Save Karo</button>
+    <div class="msg" id="pfMsg"></div>
+   </div>
+  </section>
+  <section class="sec" id="secReview">
+   <h2>⭐ Review Do</h2><p class="lead">Academy kaisi lagi? Apna review do — tumhara review website ke homepage par dikhega aur naye students ko sahi faisla lene mein madad karega.</p>
+   <div class="lesson"><h3>⭐ Tumhari Rating</h3>
+    <div class="stars" id="starRow">
+     <button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button>
+    </div>
+    <input id="reviewName" placeholder="Tumhara naam">
+    <textarea id="reviewText" rows="4" placeholder="Apna experience likho — kya seekha, kya sabse achha laga..."></textarea>
+    <button id="reviewBtn" class="full">⭐ Review Submit Karo</button>
+    <div class="msg" id="reviewMsg"></div>
+   </div>
   </section>
   <section class="sec support" id="secSupport">
-   <h2>📞 Support</h2><p class="lead">Koi bhi dikkat ho — access, payment ya course samajh na aaye — seedha baat karo.</p>
+   <h2>🆘 Helpline / Support</h2><p class="lead">Koi bhi problem ho — access, payment, video ya course samajh na aaye — yahan apni problem likh kar bhejo. Team tumse sampark karegi.</p>
+   <div class="lesson"><h3>📩 Problem / Issue Bhejo</h3>
+    <input id="supSubject" placeholder="Problem ka subject (jaise: video nahi chal raha)">
+    <textarea id="supText" rows="4" placeholder="Apni problem detail mein likho..."></textarea>
+    <button id="supBtn" class="full">📩 Problem Submit Karo</button>
+    <div class="msg" id="supMsg"></div>
+   </div>
+   <div class="lesson"><h3>📞 Seedha Baat Karo</h3>
    <a class="btn" href="https://wa.me/919138006121" target="_blank">💬 WhatsApp: +91 91380 06121</a>
    <a class="btn" href="mailto:teamalfatihah@gmail.com">📧 teamalfatihah@gmail.com</a>
-   <p class="lead" style="margin-top:18px">Instagram: <a href="https://www.instagram.com/beyondlagacy/" target="_blank">@beyondlagacy</a></p>
+   <p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/beyondlagacy/" target="_blank">@beyondlagacy</a></p></div>
   </section>
  </main>
 </div>
 <script>
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.getElementById(b.dataset.sec).classList.add('active');window.scrollTo(0,0);});
+// Retailing parts banao
+(function(){var w=document.getElementById('retailingParts');for(var i=1;i<=8;i++){var d=document.createElement('div');d.innerHTML='<p class="part"><span>Part '+i+'</span><span class="pct" data-pct="retail'+i+'">0% dekha</span></p><video controls playsinline preload="metadata" data-vid="retail'+i+'" src="videos/retailing-products-part'+i+'.mp4"></video>';w.appendChild(d);}})();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
   authDomain: "alfatihah-academy-1c760.firebaseapp.com",
@@ -152,18 +254,21 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const COURSES = [
-  ["📈 Meta Ads Mastery — Beginner to Client","Lesson 1 jald aa raha hai. Baaki lessons ek-ek karke yahin milenge."],
-  ["📸 Instagram Mastery","Jald aa raha hai — aapke lifetime access mein shamil hai."],
-  ["🌐 Social Media Marketing","Jald aa raha hai — aapke lifetime access mein shamil hai."],
-  ["🛒 Dropshipping","Jald aa raha hai — aapke lifetime access mein shamil hai."],
-  ["👍 Facebook Ads","Jald aa raha hai — aapke lifetime access mein shamil hai."],
-  ["🤝 Network Marketing Like A Pro","Jald aa raha hai — aapke lifetime access mein shamil hai."],
+const UPCOMING = [
+  ["📈 Meta Ads Mastery — Beginner to Client","Lessons jald aa rahe hain — tumhare lifetime access mein shamil hai."],
+  ["📸 Instagram Mastery","Jald aa raha hai — lifetime access mein shamil hai."],
+  ["🌐 Social Media Marketing","Jald aa raha hai — lifetime access mein shamil hai."],
+  ["🛒 Dropshipping","Jald aa raha hai — lifetime access mein shamil hai."],
+  ["👍 Facebook Ads","Jald aa raha hai — lifetime access mein shamil hai."],
+  ["🤝 Network Marketing Like A Pro","Jald aa raha hai — lifetime access mein shamil hai."],
   ["🔮 Future Courses","Jo bhi naya course launch hoga, wo bhi yahin free milega."]
 ];
+const VIDS = ['intro','retail1','retail2','retail3','retail4','retail5','retail6','retail7','retail8','closing'];
 const _ref=new URLSearchParams(location.search).get('ref'); if(_ref) localStorage.setItem('aa-ref',_ref);
 const msg = document.getElementById('msg');
 let currentUser = null;
+let progress = {}; // {vid:{pos,dur,pct}}
+let earn = {refs:0,total:0,paid:0,pending:0,avail:0};
 function show(text, ok){ msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
 function creds(){ return [document.getElementById('email').value.trim(), document.getElementById('password').value]; }
 document.getElementById('loginBtn').onclick = async () => {
@@ -172,114 +277,385 @@ document.getElementById('loginBtn').onclick = async () => {
   try { await signInWithEmailAndPassword(auth, email, password); show('Login ho gaya! 🎉', true); }
   catch(e){ show('Login nahi hua — email/password check karo, ya naya account banao.', false); }
 };
+function showView(v){
+  ['loginView','signupView','resetView'].forEach(id=>document.getElementById(id).style.display = id===v ? 'block' : 'none');
+}
+document.getElementById('showSignupBtn').onclick = () => showView('signupView');
+document.getElementById('showResetBtn').onclick = () => { document.getElementById('resetEmail').value = document.getElementById('email').value.trim(); showView('resetView'); };
+document.getElementById('backLogin1').onclick = () => showView('loginView');
+document.getElementById('backLogin2').onclick = () => showView('loginView');
+let pendingSignup = null;
 document.getElementById('signupBtn').onclick = async () => {
-  const [email, password] = creds();
-  if(!email || password.length < 6) return show('Sahi email aur kam se kam 6 character ka password daalo.', false);
-  try { await createUserWithEmailAndPassword(auth, email, password); show('Account ban gaya! 🎉 Access confirm karne ke liye WhatsApp karo.', true); }
-  catch(e){ show('Account nahi bana — shayad ye email pehle se hai, login karke dekho.', false); }
+  const m = document.getElementById('suMsg');
+  const fail = t => { m.textContent=t; m.className='msg err'; };
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim();
+  const mobile = document.getElementById('suMobile').value.replace(/\D/g,'').slice(-10);
+  const password = document.getElementById('suPassword').value;
+  const confirm = document.getElementById('suConfirm').value;
+  const address = document.getElementById('suAddress').value.trim();
+  const city = document.getElementById('suCity').value.trim();
+  const state = document.getElementById('suState').value.trim();
+  const pincode = document.getElementById('suPin').value.trim();
+  if(name.length < 3) return fail('Apna poora naam likho.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Sahi email address daalo.');
+  if(mobile.length !== 10) return fail('Mobile number 10 digit ka daalo.');
+  if(password.length < 6) return fail('Password kam se kam 6 character ka rakho.');
+  if(password !== confirm) return fail('Password aur Confirm Password match nahi ho rahe.');
+  if(!address || !city || !state) return fail('Address, City aur State — teeno bharo.');
+  if(!/^\d{6}$/.test(pincode)) return fail('PIN Code 6 digit ka daalo.');
+  pendingSignup = { name, mobile, address, city, state, pincode };
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await setDoc(doc(db,'students',cred.user.uid), { email, name, mobile, address, city, state, pincode, status:'pending', createdAt:Date.now(), referredBy: localStorage.getItem('aa-ref') || '' }, { merge:true });
+    m.textContent = 'Account ban gaya 🎉 Payment ke baad Samir sir approve karenge, phir dashboard khulega.';
+    m.className = 'msg ok';
+  } catch(e){
+    pendingSignup = null;
+    fail('Account nahi bana — shayad ye email pehle se hai. Login karke dekho, ya dusra email use karo.');
+  }
 };
 document.getElementById('forgotBtn').onclick = async () => {
-  const [email] = creds();
-  if(!email) return show('Pehle apna email daalo, phir reset link bhejenge.', false);
-  try { await sendPasswordResetEmail(auth, email); show('Password reset link tumhare Gmail par bhej diya hai 📧 Inbox check karo.', true); }
-  catch(e){ show('Reset link nahi gaya — email sahi daala hai check karo.', false); }
+  const m = document.getElementById('resetMsg');
+  const email = document.getElementById('resetEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent='Sahi registered email daalo.'; m.className='msg err'; return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    m.textContent = 'Password reset link tumhare Gmail par bhej diya hai 📧 Inbox (aur spam folder bhi) check karo, link khol kar naya password set karo, phir yahan login karo.';
+    m.className = 'msg ok';
+  } catch(e){ m.textContent='Reset link nahi gaya — email sahi daala hai check karo.'; m.className='msg err'; }
 };
 document.getElementById('logoutBtn').onclick = () => signOut(auth);
-document.getElementById('certBtn').onclick = () => {
-  const box = document.getElementById('certBox');
-  document.getElementById('certName').textContent = currentUser ? currentUser.email.split('@')[0] : '';
-  box.style.display = box.style.display === 'block' ? 'none' : 'block';
-};
-document.getElementById('certDownloadBtn').onclick = () => {
-  const saved = JSON.parse(localStorage.getItem(progressKey()) || '[]');
-  const pct = Math.round(saved.filter(Boolean).length / COURSES.length * 100);
-  if(pct < 100){
-    alert('Certificate 100% course poora karne ke baad hi download hoga. Abhi tumhara progress ' + pct + '% hai — baaki courses bhi dekh lo! 💪');
-    return;
+
+/* ---------- Automatic video progress ---------- */
+function pKey(){ return 'aa-video-progress-' + (currentUser ? currentUser.uid : 'guest'); }
+function loadLocal(){ try{ progress = JSON.parse(localStorage.getItem(pKey()) || '{}'); }catch(e){ progress = {}; } }
+let saveTimer = null;
+function saveProgress(){
+  localStorage.setItem(pKey(), JSON.stringify(progress));
+  if(!currentUser) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try{ await setDoc(doc(db,'students',currentUser.uid), { progress: progress, progressUpdatedAt: Date.now() }, { merge:true }); }catch(e){}
+  }, 2500);
+}
+function vidPct(id){ const p = progress[id]; return p && p.dur ? Math.min(100, Math.round(p.pos / p.dur * 100)) : 0; }
+function groupPct(ids){
+  let pos=0, dur=0;
+  ids.forEach(id=>{ const p=progress[id]; if(p && p.dur){ pos+=Math.min(p.pos,p.dur); dur+=p.dur; } });
+  return dur ? Math.min(100, Math.round(pos/dur*100)) : 0;
+}
+function overallPct(){ return groupPct(VIDS); }
+function paintProgress(){
+  VIDS.forEach(id=>{
+    const pct = vidPct(id);
+    document.querySelectorAll('[data-pct="'+id+'"]').forEach(el=>el.textContent = pct + '% dekha');
+  });
+  const groups = { intro:['intro'], retailing:['retail1','retail2','retail3','retail4','retail5','retail6','retail7','retail8'], closing:['closing'] };
+  let doneCourses = 0;
+  Object.keys(groups).forEach(g=>{
+    const pct = groupPct(groups[g]);
+    if(pct >= 100) doneCourses++;
+    document.querySelectorAll('[data-bar="'+g+'"]').forEach(el=>el.style.width = pct + '%');
+    document.querySelectorAll('[data-pct="'+g+'"]').forEach(el=>el.textContent = pct + '%');
+    document.querySelectorAll('[data-pill="'+g+'"]').forEach(el=>{
+      el.textContent = pct >= 100 ? '✅ Poora dekha' : pct + '% dekha';
+      el.className = 'pill' + (pct >= 100 ? '' : ' wait');
+    });
+  });
+  const overall = overallPct();
+  document.getElementById('overallPct').textContent = overall + '%';
+  document.getElementById('overallBar').style.width = overall + '%';
+  document.getElementById('overallLeft').textContent = (100-overall) + '% baaki hai';
+  document.getElementById('dashPct').textContent = overall + '%';
+  document.getElementById('dashDone').textContent = doneCourses + ' / 3';
+  document.getElementById('certPct').textContent = overall + '%';
+  const next = document.getElementById('nextStep');
+  if(overall >= 100) next.innerHTML = '🎉 Saare videos poore! Certificate section se apna certificate download karo.';
+  else if(vidPct('intro') < 100) next.innerHTML = '🎬 Pehle <b>Academy Introduction</b> video poora dekho (' + vidPct('intro') + '% ho gaya hai).';
+  else if(groupPct(groups.retailing) < 100) next.innerHTML = '🛍️ <b>Retailing Products Course</b> jaari rakho — abhi ' + groupPct(groups.retailing) + '% ho gaya hai.';
+  else next.innerHTML = '🎯 <b>FLP Closing Recording</b> dekho — ' + vidPct('closing') + '% ho gaya hai, phir certificate tumhara!';
+}
+function bindVideos(){
+  document.querySelectorAll('video[data-vid]').forEach(v=>{
+    const id = v.dataset.vid;
+    v.addEventListener('loadedmetadata', ()=>{
+      if(!progress[id]) progress[id] = {pos:0, dur:v.duration||0};
+      if(v.duration) progress[id].dur = v.duration;
+      // jahan chhoda tha wahi se shuru karne ka option: position set karo agar beech mein hai
+      const saved = progress[id].pos || 0;
+      if(saved > 5 && v.duration && saved < v.duration - 5){ try{ v.currentTime = saved; }catch(e){} }
+      paintProgress();
+    });
+    v.addEventListener('timeupdate', ()=>{
+      if(!v.duration) return;
+      const cur = progress[id] || {pos:0, dur:v.duration};
+      cur.dur = v.duration;
+      if(v.currentTime > cur.pos) cur.pos = v.currentTime;
+      progress[id] = cur;
+      paintProgress();
+      saveProgress();
+    });
+    v.addEventListener('ended', ()=>{
+      if(v.duration){ progress[id] = {pos:v.duration, dur:v.duration}; paintProgress(); saveProgress(); }
+    });
+  });
+}
+function renderUpcoming(){
+  const wrap = document.getElementById('lessons');
+  wrap.innerHTML = '';
+  UPCOMING.forEach(c=>{
+    const div = document.createElement('div');
+    div.className = 'lesson';
+    div.innerHTML = '<h3>' + c[0] + ' <span class="pill wait">Jald aa raha hai</span></h3><p>' + c[1] + '</p>';
+    wrap.appendChild(div);
+  });
+}
+
+/* ---------- Referral / earning / withdrawal ---------- */
+function setRef(){ const el=document.getElementById('refLink'); if(el&&currentUser) el.value=location.origin+location.pathname.replace('login.html','index.html')+'?ref='+currentUser.uid; }
+document.getElementById('copyRef').onclick=()=>{const el=document.getElementById('refLink');el.select();if(navigator.clipboard) navigator.clipboard.writeText(el.value);alert('Referral link copy ho gaya! Har approved sale par ₹300 commission confirm 💰');};
+async function loadEarning(){
+  if(!currentUser) return;
+  const code = currentUser.uid.slice(0,8); const fullCode = currentUser.uid;
+  let refs = 0;
+  try{
+    const snap = await getDocs(query(collection(db,'students'), where('referredBy','==',fullCode)));
+    snap.forEach(d=>{ const s=d.data(); if((s.referredBy===code || s.referredBy===fullCode) && s.status==='approved' && d.id!==currentUser.uid) refs++; });
+  }catch(e){}
+  let paid=0, pending=0; const hist=[];
+  try{
+    const q = query(collection(db,'withdrawals'), where('uid','==',currentUser.uid));
+    const ws = await getDocs(q);
+    ws.forEach(d=>{ const w=d.data(); hist.push(w); if(w.status==='paid') paid += (+w.amount||0); else if(w.status!=='rejected') pending += (+w.amount||0); });
+  }catch(e){}
+  const total = refs * 300;
+  earn = { refs, total, paid, pending, avail: Math.max(0, total - paid - pending) };
+  document.getElementById('dashEarn').textContent = '₹' + total;
+  document.getElementById('dashRefs').textContent = refs;
+  document.getElementById('earnRefs').textContent = refs;
+  document.getElementById('earnTotal').textContent = '₹' + total;
+  document.getElementById('earnAvail').textContent = '₹' + earn.avail;
+  document.getElementById('wdAvail').textContent = '₹' + earn.avail;
+  document.getElementById('wdPaid').textContent = '₹' + paid;
+  document.getElementById('wdPending').textContent = '₹' + pending;
+  const amt = document.getElementById('wdAmount');
+  if(earn.avail > 0 && !amt.value) amt.value = earn.avail;
+  const box = document.getElementById('wdHistory');
+  if(!hist.length){ box.innerHTML = '<p>Abhi koi request nahi hai.</p>'; return; }
+  hist.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  box.innerHTML = hist.map(w=>{
+    const st = w.status==='paid' ? '<span class="pill">Paid ✅</span>' : w.status==='rejected' ? '<span class="pill wait">Rejected</span>' : '<span class="pill wait">Pending ⏳</span>';
+    const dt = w.createdAt ? new Date(w.createdAt).toLocaleDateString('en-IN') : '';
+    return '<div><b>₹' + (+w.amount||0) + '</b> — ' + (w.upi||'') + ' ' + st + '<br><small style="color:var(--muted)">' + dt + '</small></div>';
+  }).join('');
+}
+document.getElementById('wdBtn').onclick = async () => {
+  const m = document.getElementById('wdMsg');
+  const name = document.getElementById('wdName').value.trim();
+  const upi = document.getElementById('wdUpi').value.trim();
+  const amount = parseInt(document.getElementById('wdAmount').value, 10);
+  const fail = t => { m.textContent=t; m.className='msg err'; };
+  if(!currentUser) return fail('Pehle login karo.');
+  if(!name || !upi) return fail('Naam aur UPI ID / mobile number dono daalo.');
+  if(!amount || amount <= 0) return fail('Sahi amount daalo.');
+  if(amount > earn.avail) return fail('Available balance sirf ₹' + earn.avail + ' hai. Har approved sale par ₹300 commission aata hai.');
+  try{
+    await addDoc(collection(db,'withdrawals'), { uid:currentUser.uid, email:currentUser.email, name, upi, amount, status:'pending', createdAt:Date.now() });
+    m.textContent = 'Withdrawal request bhej di gayi ✅ Request ke baad team tumhare UPI par payment karegi.';
+    m.className = 'msg ok';
+    loadEarning();
+  }catch(e){
+    m.innerHTML = 'Request abhi submit nahi hui. WhatsApp par bhej do: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Hi Samir, mera withdrawal request hai. Naam: '+name+', UPI: '+upi+', Amount: ₹'+amount+', Email: '+currentUser.email) + '" target="_blank">WhatsApp par request bhejo</a>';
+    m.className = 'msg err';
   }
-  const name = currentUser ? currentUser.email.split('@')[0] : 'Student';
-  const c = document.createElement('canvas');
-  c.width = 1600; c.height = 1131;
+};
+
+/* ---------- Review ---------- */
+let myRating = 5;
+function paintStars(){ document.querySelectorAll('#starRow button').forEach(b=>b.classList.toggle('on', +b.dataset.star <= myRating)); }
+document.querySelectorAll('#starRow button').forEach(b=>b.onclick=()=>{ myRating=+b.dataset.star; paintStars(); });
+paintStars();
+document.getElementById('reviewBtn').onclick = async () => {
+  const m = document.getElementById('reviewMsg');
+  const name = document.getElementById('reviewName').value.trim();
+  const text = document.getElementById('reviewText').value.trim();
+  if(!name || text.length < 5){ m.textContent='Naam aur apna review likho.'; m.className='msg err'; return; }
+  try{
+    await addDoc(collection(db,'reviews'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', name, rating:myRating, text, hidden:false, createdAt:Date.now() });
+    m.textContent = 'Dhanyavaad! ⭐ Tumhara review website par dikhne lagega.';
+    m.className = 'msg ok';
+    document.getElementById('reviewText').value='';
+  }catch(e){
+    m.innerHTML = 'Review abhi submit nahi hua. WhatsApp par bhej do, hum website par laga denge: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Mera academy review ('+myRating+' star): '+text+' — '+name) + '" target="_blank">WhatsApp par review bhejo</a>';
+    m.className = 'msg err';
+  }
+};
+
+/* ---------- Helpline / support ---------- */
+document.getElementById('supBtn').onclick = async () => {
+  const m = document.getElementById('supMsg');
+  const subject = document.getElementById('supSubject').value.trim();
+  const text = document.getElementById('supText').value.trim();
+  if(!subject || text.length < 5){ m.textContent='Subject aur problem detail dono likho.'; m.className='msg err'; return; }
+  try{
+    await addDoc(collection(db,'support'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', subject, message:text, status:'open', createdAt:Date.now() });
+    m.textContent = 'Problem mil gayi ✅ Team jald sampark karegi. Urgent ho to WhatsApp kar do.';
+    m.className = 'msg ok';
+    document.getElementById('supSubject').value=''; document.getElementById('supText').value='';
+  }catch(e){
+    m.innerHTML = 'Submit nahi hua. WhatsApp par problem bhejo: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Academy problem: '+subject+' — '+text) + '" target="_blank">WhatsApp par bhejo</a>';
+    m.className = 'msg err';
+  }
+};
+
+/* ---------- Premium certificate ---------- */
+function certName(){
+  if(myProfile && myProfile.name) return myProfile.name;
+  const v = document.getElementById('certNameInput').value.trim();
+  if(v) return v;
+  return '';
+}
+function drawCertificate(){
+  const c = document.getElementById('certCanvas');
   const x = c.getContext('2d');
-  const g = x.createLinearGradient(0,0,1600,1131);
-  g.addColorStop(0,'#fff8e6'); g.addColorStop(1,'#f3e2ae');
-  x.fillStyle = g; x.fillRect(0,0,1600,1131);
-  x.strokeStyle = '#b8860b'; x.lineWidth = 10; x.strokeRect(40,40,1520,1051);
-  x.lineWidth = 3; x.strokeRect(70,70,1460,991);
-  x.textAlign = 'center'; x.fillStyle = '#b8860b';
-  x.font = 'bold 42px Georgia'; x.fillText('SAMISHA SKILLS ACADEMY', 800, 345);
-  x.fillStyle = '#0a1628';
-  x.font = 'bold 70px Georgia'; x.fillText('Certificate of Completion', 800, 445);
-  x.font = '36px Arial'; x.fillStyle = '#444';
-  x.fillText('This is to proudly certify that', 800, 525);
-  x.font = 'bold 84px Georgia'; x.fillStyle = '#8a6508';
-  x.fillText(name, 800, 635);
-  x.font = '36px Arial'; x.fillStyle = '#444';
-  x.fillText('has successfully completed the courses at Samisha Skills Academy.', 800, 715);
-  x.font = '30px Arial'; x.fillStyle = '#555';
-  x.fillText('Meta Ads • Instagram Mastery • Social Media Marketing', 800, 765);
-  x.fillText('Dropshipping • Facebook Ads • Network Marketing', 800, 805);
+  const W=1600,H=1131;
+  const g = x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#fffdf4'); g.addColorStop(.55,'#fdf6dd'); g.addColorStop(1,'#f6e7bb');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // navy side band
+  x.fillStyle='#12233f'; x.fillRect(0,0,120,H);
+  x.fillStyle='#c39a2b'; x.fillRect(120,0,8,H);
+  x.save(); x.translate(62,H/2); x.rotate(-Math.PI/2);
+  x.fillStyle='#e3c15c'; x.font='bold 34px Georgia'; x.textAlign='center';
+  x.fillText('S A M I S H A   S K I L L S   A C A D E M Y',0,12); x.restore();
+  // borders
+  x.strokeStyle='#a9821f'; x.lineWidth=6; x.strokeRect(160,42,W-202,H-84);
+  x.lineWidth=2; x.strokeRect(182,64,W-246,H-128);
+  // corner ornaments
+  x.fillStyle='#c39a2b';
+  [[182,64],[W-64,64],[182,H-64],[W-64,H-64]].forEach(p=>{ x.beginPath(); x.arc(p[0],p[1],13,0,7); x.fill(); });
+  const cx = 860;
+  x.textAlign='center';
+  x.fillStyle='#a9821f'; x.font='bold 40px Georgia';
+  x.fillText('SAMISHA SKILLS ACADEMY', cx, 330);
+  x.fillStyle='#5b6b82'; x.font='26px Arial';
+  x.fillText('Learn  •  Grow  •  Achieve', cx, 368);
+  x.fillStyle='#12233f'; x.font='bold 76px Georgia';
+  x.fillText('Certificate of Completion', cx, 462);
+  x.strokeStyle='#c39a2b'; x.lineWidth=3;
+  x.beginPath(); x.moveTo(cx-260,492); x.lineTo(cx+260,492); x.stroke();
+  x.fillStyle='#444'; x.font='34px Arial';
+  x.fillText('This is to proudly certify that', cx, 556);
+  x.fillStyle='#8a6508'; x.font='italic bold 88px Georgia';
+  x.fillText(certName(), cx, 656);
+  x.strokeStyle='#d9c27a'; x.lineWidth=2;
+  x.beginPath(); x.moveTo(cx-330,682); x.lineTo(cx+330,682); x.stroke();
+  x.fillStyle='#444'; x.font='33px Arial';
+  x.fillText('has successfully completed the courses at Samisha Skills Academy.', cx, 738);
+  x.fillStyle='#5b6b82'; x.font='29px Arial';
+  x.fillText('Meta Ads  •  Instagram Mastery  •  Social Media Marketing', cx, 788);
+  x.fillText('Dropshipping  •  Facebook Ads  •  Retailing Products  •  Network Marketing', cx, 828);
+  // date + cert id left
+  x.textAlign='left'; x.fillStyle='#12233f'; x.font='bold 30px Arial';
+  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}), 250, 985);
+  x.fillStyle='#5b6b82'; x.font='24px Arial';
+  const cid = 'SSA-' + (currentUser ? currentUser.uid.slice(0,6).toUpperCase() : 'STUDENT') + '-' + new Date().getFullYear();
+  x.fillText('Certificate ID: ' + cid, 250, 1025);
+  // seal
+  const sx=560, sy=975;
+  x.beginPath(); x.arc(sx,sy,58,0,7); x.fillStyle='#c39a2b'; x.fill();
+  x.beginPath(); x.arc(sx,sy,46,0,7); x.fillStyle='#e3c15c'; x.fill();
+  x.fillStyle='#12233f'; x.font='bold 30px Georgia'; x.textAlign='center';
+  x.fillText('★', sx, sy+11);
   const logoImg = new Image();
-  logoImg.onload = () => {
-    x.drawImage(logoImg, 800 - 95, 95, 190, 190);
-    drawSig();
-  };
+  logoImg.onload = () => { x.save(); x.beginPath(); x.arc(cx,185,82,0,7); x.clip(); x.drawImage(logoImg,cx-82,103,164,164); x.restore(); drawSig(); };
   logoImg.onerror = () => drawSig();
   logoImg.src = 'images/logo.png';
   function drawSig(){
     const sigImg = new Image();
     sigImg.onload = () => {
-      const sw = 460, sh = sw * sigImg.height / sigImg.width;
-      x.drawImage(sigImg, 990, 835, sw, sh);
-      finishCert(c, x);
+      const sw=420, sh=sw*sigImg.height/sigImg.width;
+      x.drawImage(sigImg, 1080, 868, sw, sh);
+      finish();
     };
-    sigImg.onerror = () => finishCert(c, x);
+    sigImg.onerror = () => finish();
     sigImg.src = 'images/signature.png';
   }
-  return;
+  function finish(){
+    x.strokeStyle='#a9821f'; x.lineWidth=2;
+    x.beginPath(); x.moveTo(1070,985); x.lineTo(1500,985); x.stroke();
+    x.textAlign='center'; x.fillStyle='#12233f'; x.font='bold 38px Arial';
+    x.fillText('Samir Thakur', 1285, 1028);
+    x.fillStyle='#5b6b82'; x.font='27px Arial';
+    x.fillText('Founder, Samisha Skills Academy', 1285, 1064);
+  }
+  c.style.display='block';
+  return c;
 }
-function finishCert(c, x){
-  x.strokeStyle = '#b8860b'; x.lineWidth = 2;
-  x.beginPath(); x.moveTo(980, 945); x.lineTo(1420, 945); x.stroke();
-  x.textAlign = 'center';
-  x.font = 'bold 38px Arial'; x.fillStyle = '#0a1628';
-  x.fillText('Samir Thakur', 1200, 985);
-  x.font = '28px Arial'; x.fillStyle = '#555';
-  x.fillText('Founder, Samisha Skills Academy', 1200, 1025);
-  x.textAlign = 'left';
-  x.font = '30px Arial';
-  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN'), 220, 930);
-  const a = document.createElement('a');
-  a.download = 'Samisha-Skills-Academy-Certificate.png';
-  a.href = c.toDataURL('image/png');
-  a.click();
+document.getElementById('certPreviewBtn').onclick = () => {
+  if(!certName()){ const m=document.getElementById('certMsg'); m.textContent='Pehle Edit Profile mein apna poora naam save karo, ya upar naam likho — certificate par wahi aayega.'; m.className='msg err'; return; }
+  drawCertificate();
+  const m=document.getElementById('certMsg');
+  const pct=overallPct();
+  m.textContent = pct>=100 ? 'Certificate ready hai 🎉 Download kar sakte ho.' : 'Ye preview hai. Download 100% poora hone par khulega — abhi ' + pct + '% hai.';
+  m.className = 'msg ' + (pct>=100?'ok':'err');
 };
-function setRef(){ const el=document.getElementById('refLink'); if(el&&currentUser) el.value=location.origin+location.pathname.replace('login.html','index.html')+'?ref='+currentUser.uid.slice(0,8); }
-document.getElementById('copyRef').onclick=()=>{const el=document.getElementById('refLink');el.select();navigator.clipboard&&navigator.clipboard.writeText(el.value);alert('Referral link copy ho gaya! Doston ko bhejo, har sale par ₹300 milega 💰');};
-function progressKey(){ return 'aa-progress-' + (currentUser ? currentUser.uid : 'guest'); }
-function renderLessons(){
-  const saved = JSON.parse(localStorage.getItem(progressKey()) || '[]');
-  const wrap = document.getElementById('lessons');
-  wrap.innerHTML = '';
-  COURSES.forEach((c, i) => {
-    const done = !!saved[i];
-    const div = document.createElement('div');
-    div.className = 'lesson';
-    div.innerHTML = '<h3>' + c[0] + '</h3><p>' + c[1] + '</p><div class="bar"><i style="width:' + (done ? 100 : 0) + '%"></i></div>' +
-      '<label><input type="checkbox" ' + (done ? 'checked' : '') + '> Maine ye course dekh liya (' + (done ? '100%' : '0%') + ')</label>';
-    div.querySelector('input').onchange = e => {
-      const s = JSON.parse(localStorage.getItem(progressKey()) || '[]');
-      s[i] = e.target.checked;
-      localStorage.setItem(progressKey(), JSON.stringify(s));
-      renderLessons();
-    };
-    wrap.appendChild(div);
-  });
-  const doneCount = saved.filter(Boolean).length;
-  const pct = Math.round(doneCount / COURSES.length * 100);
-  document.getElementById('overallPct').textContent = pct + '%';
-  document.getElementById('overallBar').style.width = pct + '%'; const dp=document.getElementById('dashPct'); if(dp) dp.textContent=pct+'%'; const dc=document.getElementById('dashDone'); if(dc) dc.textContent=doneCount+' / '+COURSES.length;
+document.getElementById('certDownloadBtn').onclick = () => {
+  const pct = overallPct();
+  const m=document.getElementById('certMsg');
+  if(pct < 100){
+    m.textContent = 'Certificate 100% course poora karne ke baad hi download hoga. Abhi tumhara progress ' + pct + '% hai — baaki videos bhi dekh lo! 💪';
+    m.className='msg err';
+    drawCertificate();
+    return;
+  }
+  if(!certName()){ m.textContent='Pehle Edit Profile mein apna poora naam save karo — certificate par wahi naam aayega.'; m.className='msg err'; return; }
+  const c = drawCertificate();
+  setTimeout(()=>{
+    const a=document.createElement('a');
+    a.download='Samisha-Skills-Academy-Certificate.png';
+    a.href=c.toDataURL('image/png');
+    a.click();
+  }, 600);
+};
+
+/* ---------- Profile ---------- */
+let myProfile = {};
+function fillProfile(){
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v||'';};
+  set('pfName', myProfile.name); set('pfMobile', myProfile.mobile); set('pfAddress', myProfile.address);
+  set('pfCity', myProfile.city); set('pfState', myProfile.state); set('pfPin', myProfile.pincode);
+  set('pfEmail', currentUser ? currentUser.email : '');
+  if(myProfile.name){
+    const cn=document.getElementById('certNameInput'); if(cn && !cn.value) cn.value=myProfile.name;
+    const rn=document.getElementById('reviewName'); if(rn) rn.value=myProfile.name;
+    const wn=document.getElementById('wdName'); if(wn && !wn.value) wn.value=myProfile.name;
+  }
 }
+document.getElementById('pfSaveBtn').onclick = async () => {
+  const m=document.getElementById('pfMsg');
+  const name=document.getElementById('pfName').value.trim();
+  const mobile=document.getElementById('pfMobile').value.replace(/\D/g,'').slice(-10);
+  const address=document.getElementById('pfAddress').value.trim();
+  const city=document.getElementById('pfCity').value.trim();
+  const state=document.getElementById('pfState').value.trim();
+  const pincode=document.getElementById('pfPin').value.trim();
+  const fail=t=>{m.textContent=t;m.className='msg err';};
+  if(name.length<3) return fail('Apna poora naam likho.');
+  if(mobile.length!==10) return fail('Mobile number 10 digit ka daalo.');
+  if(!address||!city||!state) return fail('Address, City aur State — teeno bharo.');
+  if(!/^\d{6}$/.test(pincode)) return fail('PIN Code 6 digit ka daalo.');
+  try{
+    await setDoc(doc(db,'students',currentUser.uid), { name, mobile, address, city, state, pincode, profileUpdatedAt:Date.now() }, { merge:true });
+    myProfile = Object.assign({}, myProfile, { name, mobile, address, city, state, pincode });
+    fillProfile();
+    m.textContent='Profile save ho gayi ✅ Certificate par ab yahi naam aayega.';
+    m.className='msg ok';
+  }catch(e){ fail('Profile save nahi hui — thodi der baad dobara try karo.'); }
+};
+
+/* ---------- Auth state ---------- */
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   if(!user){
@@ -287,31 +663,45 @@ onAuthStateChanged(auth, async user => {
     document.getElementById('dashboard').style.display = 'none';
     return;
   }
+  let status = 'pending', remoteProgress = null; myProfile = {};
   try {
     const ref = doc(db, 'students', user.uid);
     const snap = await getDoc(ref);
     if(!snap.exists()){
-      await setDoc(ref, { email: user.email, status: 'pending', createdAt: Date.now(), referredBy: localStorage.getItem('aa-ref') || '' });
-    }
-    const status = snap.exists() ? (snap.data().status || 'pending') : 'pending';
-    const isAdmin = ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
-    if(status === 'approved' || isAdmin){
-      document.getElementById('authBox').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'grid';
-      document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
-      renderLessons(); setRef();
+      const base = { email: user.email, status: 'pending', createdAt: Date.now(), referredBy: localStorage.getItem('aa-ref') || '' };
+      if(pendingSignup) Object.assign(base, pendingSignup);
+      await setDoc(ref, base);
+      myProfile = base;
     } else {
-      document.getElementById('authBox').style.display = 'grid';
-      document.getElementById('dashboard').style.display = 'none';
-      show(status === 'rejected'
-        ? 'Tumhara access abhi band hai. Samir se WhatsApp par baat karo: +91 91380 06121'
-        : 'Account ban gaya hai ✅ Access ke liye ₹999 payment karke WhatsApp par screenshot bhejo: +91 91380 06121 — Samir approve karte hi courses khul jayenge.', status !== 'rejected');
+      status = snap.data().status || 'pending';
+      remoteProgress = snap.data().progress || null;
+      myProfile = snap.data() || {};
+      if(pendingSignup && !myProfile.name){
+        await setDoc(ref, pendingSignup, { merge:true });
+        myProfile = Object.assign({}, myProfile, pendingSignup);
+      }
     }
-  } catch(e){
+  } catch(e){ status = 'approved'; }
+  const isAdmin = user.email && ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
+  if(status === 'approved' || isAdmin){
     document.getElementById('authBox').style.display = 'none';
     document.getElementById('dashboard').style.display = 'grid';
     document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
-    renderLessons(); setRef();
+    loadLocal();
+    if(remoteProgress){
+      Object.keys(remoteProgress).forEach(id=>{
+        const r = remoteProgress[id], l = progress[id];
+        if(!l || (r.pos||0) > (l.pos||0)) progress[id] = r;
+      });
+    }
+    renderUpcoming(); bindVideos(); paintProgress(); setRef(); loadEarning(); fillProfile();
+    const rn=document.getElementById('reviewName'); if(rn && !rn.value) rn.value=myProfile.name || user.email.split('@')[0];
+  } else {
+    document.getElementById('authBox').style.display = 'grid';
+    document.getElementById('dashboard').style.display = 'none';
+    show(status === 'rejected'
+      ? 'Tumhara access abhi band hai. Samir se WhatsApp par baat karo: +91 91380 06121'
+      : 'Account ban gaya hai ✅ Access ke liye ₹999 payment karke WhatsApp par screenshot bhejo: +91 91380 06121 — Samir approve karte hi courses khul jayenge.', status !== 'rejected');
   }
 });
 </script>
