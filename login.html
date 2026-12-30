@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Login — D-Growth Mantra Academy</title>
-<meta name="description" content="D-Growth Mantra Academy student login. Ek baar ₹999, saare courses lifetime free.">
+<meta name="description" content="D-Growth Mantra Academy student login. One payment of ₹999 gives lifetime access to all courses.">
 <style>
 :root{--navy:#01153e;--navy2:#0d2a5c;--orange:#f97316;--orange2:#ea580c;--bg:#f4f6f9;--card:#ffffff;--text:#12294f;--muted:#5b6b82;--line:#dde4ee;--green:#1e8e5a;--red:#c0392b}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
@@ -63,53 +63,53 @@ button.link{background:none;color:var(--orange2);padding:8px;font-size:15px;text
 <div id="authBox">
  <div class="left">
   <img class="logo" src="images/logo.png" alt="D-Growth Mantra Academy Logo">
-  <h1>Seekho. Badho.<br><span>Apna business banao.</span></h1>
-  <p class="sub">D-Growth Mantra Academy — practical digital marketing courses, ek hi lifetime access mein. Zero se pehle client tak, step-by-step.</p>
+  <h1>Learn. Grow.<br><span>Build your business.</span></h1>
+  <p class="sub">D-Growth Mantra Academy — practical digital marketing courses with a single lifetime membership. From zero to your first client, step by step.</p>
   <div class="feats">
-   <div class="feat"><div class="ic">🎓</div><div><b>Practical Courses</b><p>Meta Ads, Instagram, Retailing Products aur Network Marketing — real kaam par based lessons.</p></div></div>
-   <div class="feat"><div class="ic">📊</div><div><b>Automatic Progress</b><p>Video dekhte hi percentage khud badhega — kitna dekha, kitna baaki, sab dashboard mein.</p></div></div>
-   <div class="feat"><div class="ic">💰</div><div><b>Referral Earning + Withdrawal</b><p>Har approved sale par ₹300 commission confirm. Dashboard se seedha withdrawal request karo.</p></div></div>
-   <div class="feat"><div class="ic">🏆</div><div><b>Certificate</b><p>100% course poora karne par premium certificate khud download karo.</p></div></div>
+   <div class="feat"><div class="ic">🎓</div><div><b>Practical Courses</b><p>Meta Ads, Instagram, Retailing Products and Network Marketing — lessons based on real work.</p></div></div>
+   <div class="feat"><div class="ic">📊</div><div><b>Automatic Progress</b><p>Your percentage updates automatically as you watch — see how much you have completed and how much remains, all on your dashboard.</p></div></div>
+   <div class="feat"><div class="ic">💰</div><div><b>Referral Earning + Withdrawal</b><p>Earn a confirmed ₹300 commission on every approved sale. Request withdrawals directly from your dashboard.</p></div></div>
+   <div class="feat"><div class="ic">🏆</div><div><b>Certificate</b><p>Download your premium certificate yourself once you complete 100% of the course.</p></div></div>
   </div>
  </div>
  <div class="right"><div class="formcard">
   <div id="loginView">
    <div class="badge">🎓 LIFETIME ACCESS • ₹999 ONLY</div>
    <h2>Welcome back 👋</h2>
-   <p class="tag">Student login karo aur learning wahi se shuru karo jahan chhodi thi.</p>
+   <p class="tag">Sign in to your student account and continue learning from where you left off.</p>
    <input type="email" id="email" placeholder="Email address" autocomplete="email">
    <input type="password" id="password" placeholder="Password" autocomplete="current-password">
-   <button id="loginBtn" class="full">🔐 Login Karo</button>
+   <button id="loginBtn" class="full">🔐 Sign In</button>
    <button id="showSignupBtn" class="full secondary">Create New Account</button>
-   <button id="showResetBtn" class="link">Password bhool gaye?</button>
+   <button id="showResetBtn" class="link">Forgot your password?</button>
    <div class="msg" id="msg"></div>
   </div>
   <div id="signupView" style="display:none">
-   <div class="badge">🎓 NAYA STUDENT ACCOUNT</div>
+   <div class="badge">🎓 NEW STUDENT ACCOUNT</div>
    <h3>Create New Account</h3>
-   <p class="tag">Poori detail bharo. Account banne ke baad payment confirm hote hi Samir sir access approve karenge.</p>
+   <p class="tag">Complete all the details below. Once your account is created and your payment is confirmed, Samir will approve your access.</p>
    <input id="suName" placeholder="Full Name *" autocomplete="name">
    <input type="email" id="suEmail" placeholder="Email address *" autocomplete="email">
    <input type="tel" id="suMobile" placeholder="Mobile Number (10 digit) *" autocomplete="tel" maxlength="13">
-   <input type="password" id="suPassword" placeholder="Password (kam se kam 6 character) *" autocomplete="new-password">
+   <input type="password" id="suPassword" placeholder="Password (minimum 6 characters) *" autocomplete="new-password">
    <input type="password" id="suConfirm" placeholder="Confirm Password *" autocomplete="new-password">
    <textarea id="suAddress" rows="2" placeholder="Address *"></textarea>
    <div class="grid2"><input id="suCity" placeholder="City *"><input id="suState" placeholder="State *"></div>
    <input id="suPin" placeholder="PIN Code (6 digit) *" maxlength="6" inputmode="numeric">
-   <button id="signupBtn" class="full">✅ Account Banao</button>
-   <button id="backLogin1" class="link">Pehle se account hai? Login karo</button>
+   <button id="signupBtn" class="full">✅ Create Account</button>
+   <button id="backLogin1" class="link">Already have an account? Sign in</button>
    <div class="msg" id="suMsg"></div>
   </div>
   <div id="resetView" style="display:none">
    <div class="badge">🔑 PASSWORD RESET</div>
-   <h3>Password Bhool Gaye?</h3>
-   <p class="tag">Apna registered email daalo. Hum tumhare Gmail par password reset link bhejenge — link khol kar naya password set kar lena.</p>
+   <h3>Forgot Your Password?</h3>
+   <p class="tag">Enter your registered email address. We will send a password reset link to your Gmail — open the link and set a new password.</p>
    <input type="email" id="resetEmail" placeholder="Registered email address" autocomplete="email">
-   <button id="forgotBtn" class="full">📧 Reset Link Bhejo</button>
-   <button id="backLogin2" class="link">Wapas Login par jao</button>
+   <button id="forgotBtn" class="full">📧 Send Reset Link</button>
+   <button id="backLogin2" class="link">Back to Sign In</button>
    <div class="msg" id="resetMsg"></div>
   </div>
-  <p class="small">Access lene ke liye WhatsApp karo:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20mujhe%20D-Growth%20Mantra%20Academy%20join%20karni%20hai" target="_blank">+91 91380 06121</a> • <a href="index.html">Website par wapas</a></p>
+  <p class="small">To get access, message us on WhatsApp:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20I%20would%20like%20to%20join%20D-Growth%20Mantra%20Academy" target="_blank">+91 91380 06121</a> • <a href="index.html">Back to Website</a></p>
  </div></div>
 </div>
 <div id="dashboard">
@@ -123,111 +123,111 @@ button.link{background:none;color:var(--orange2);padding:8px;font-size:15px;text
   <button class="navbtn" data-sec="secWithdraw">💸 Withdrawal</button>
   <button class="navbtn" data-sec="secCert">🏆 Certificate</button>
   <button class="navbtn" data-sec="secProfile">👤 Edit Profile</button>
-  <button class="navbtn" data-sec="secReview">⭐ Review Do</button>
+  <button class="navbtn" data-sec="secReview">⭐ Leave a Review</button>
   <button class="navbtn" data-sec="secSupport">🆘 Helpline / Support</button>
   <button id="logoutBtn">Logout</button>
  </aside>
  <main class="main">
   <section class="sec active" id="secDash">
-   <h2>🏠 Dashboard</h2><p class="lead">Welcome back! Yahan tumhari learning, progress aur earning ka poora hisaab hai — sab automatic update hota hai.</p>
+   <h2>🏠 Dashboard</h2><p class="lead">Welcome back! Your learning, progress and earnings are all here — updated automatically.</p>
    <div class="stats">
     <div class="stat"><div class="num" id="dashPct">0%</div><p>Overall Course Progress<br>(automatic)</p></div>
-    <div class="stat"><div class="num" id="dashDone">0 / 3</div><p>Courses Poore Kiye</p></div>
-    <div class="stat"><div class="num" id="dashEarn">₹0</div><p>Commission Kamaya<br>(har sale par ₹300)</p></div>
+    <div class="stat"><div class="num" id="dashDone">0 / 3</div><p>Courses Completed</p></div>
+    <div class="stat"><div class="num" id="dashEarn">₹0</div><p>Commission Earned<br>(₹300 on every sale)</p></div>
     <div class="stat"><div class="num" id="dashRefs">0</div><p>Referral Sales<br>(approved)</p></div>
    </div>
-   <div class="lesson"><h3>📊 Overall Progress</h3><p>Video jitna dekhoge, percentage utna hi automatic badhega. 100% par certificate khulega.</p>
+   <div class="lesson"><h3>📊 Overall Progress</h3><p>Your percentage increases automatically as you watch. Your certificate unlocks at 100%.</p>
    <div style="font-size:36px;font-weight:800;color:var(--navy);margin-top:10px" id="overallPct">0%</div>
-   <div class="progline"><div class="bar"><i id="overallBar"></i></div><span id="overallLeft">100% baaki hai</span></div></div>
-   <div class="lesson"><h3>🎯 Aaj ka next step</h3><p id="nextStep">My Courses mein jaakar Academy Introduction video se shuruaat karo.</p></div>
+   <div class="progline"><div class="bar"><i id="overallBar"></i></div><span id="overallLeft">100% remaining</span></div></div>
+   <div class="lesson"><h3>🎯 Your Next Step</h3><p id="nextStep">Go to My Courses and begin with the Academy Introduction video.</p></div>
   </section>
   <section class="sec" id="secCourses">
-   <h2>🎓 My Courses</h2><p class="lead">Video dekho — progress automatic save hoga, isi device par bhi aur tumhare account mein bhi. Dobara login karne par wahi percentage milega.</p>
-   <div class="lesson" id="cardIntro"><h3>🎬 Academy Introduction <span class="pill wait" data-pill="intro">0% dekha</span></h3><p>Samir Thakur ke saath academy ki shuruaat — pehle ye video dekho.</p>
+   <h2>🎓 My Courses</h2><p class="lead">Watch the videos — your progress is saved automatically, on this device and in your account. When you sign in again, you will see the same percentage.</p>
+   <div class="lesson" id="cardIntro"><h3>🎬 Academy Introduction <span class="pill wait" data-pill="intro">0% watched</span></h3><p>Begin your academy journey with Samir Thakur — watch this video first.</p>
     <video controls playsinline preload="metadata" data-vid="intro" src="videos/intro-web.mp4"></video>
     <div class="progline"><div class="bar"><i data-bar="intro"></i></div><b data-pct="intro">0%</b></div></div>
-   <div class="lesson" id="cardRetailing"><h3>🛍️ Retailing Products Course <span class="pill wait" data-pill="retailing">0% dekha</span></h3><p>Retailing products ka poora course — 8 parts mein hai, ek-ek karke dekho. Har part ka percentage automatic judta jayega.</p>
+   <div class="lesson" id="cardRetailing"><h3>🛍️ Retailing Products Course <span class="pill wait" data-pill="retailing">0% watched</span></h3><p>The complete Retailing Products course — in 8 parts. Watch them one by one; the percentage for each part is added automatically.</p>
     <div id="retailingParts"></div>
     <div class="progline"><div class="bar"><i data-bar="retailing"></i></div><b data-pct="retailing">0%</b></div></div>
    <div id="lessons"></div>
   </section>
   <section class="sec" id="secFLP">
-   <h2>🌐 Network Marketing (FLP)</h2><p class="lead">Forever Living Products network marketing ki khaas trainings yahan milengi.</p>
-   <div class="lesson"><h3>🎯 Closing Recording <span class="pill wait" data-pill="closing">0% dekha</span></h3><p>FLP network marketing ki closing — prospect ko confidently close karna seekho.</p>
+   <h2>🌐 Network Marketing (FLP)</h2><p class="lead">Find special Forever Living Products network marketing training here.</p>
+   <div class="lesson"><h3>🎯 Closing Recording <span class="pill wait" data-pill="closing">0% watched</span></h3><p>Learn how to close prospects confidently in FLP network marketing.</p>
     <video controls playsinline preload="metadata" data-vid="closing" src="videos/closing-recording.mp4"></video>
     <div class="progline"><div class="bar"><i data-bar="closing"></i></div><b data-pct="closing">0%</b></div></div>
   </section>
   <section class="sec" id="secEarn">
-   <h2>💰 Earn / Referral</h2><p class="lead">Seekho bhi, kamao bhi. Apna referral link doston ko bhejo — tumhare link se jo bhi ₹999 mein join karega aur approve hoga, <b>har sale par ₹300 commission confirm</b> milega.</p>
+   <h2>💰 Earn / Referral</h2><p class="lead">Learn and earn. Share your referral link with your friends — when someone joins through your link for ₹999 and is approved, you will receive a <b>confirmed ₹300 commission on every sale</b>.</p>
    <div class="stats">
     <div class="stat"><div class="num" id="earnRefs">0</div><p>Approved Referral Sales</p></div>
-    <div class="stat"><div class="num" id="earnTotal">₹0</div><p>Total Commission Kamaya</p></div>
-    <div class="stat"><div class="num" id="earnAvail">₹0</div><p>Withdrawal Ke Liye Available</p></div>
+    <div class="stat"><div class="num" id="earnTotal">₹0</div><p>Total Commission Earned</p></div>
+    <div class="stat"><div class="num" id="earnAvail">₹0</div><p>Available for Withdrawal</p></div>
    </div>
-   <div class="lesson"><h3>🔗 Mera Referral Link</h3><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary full">🔗 Referral Link Copy Karo</button>
-   <p style="margin-top:14px">Commission aate hi <b>💸 Withdrawal</b> section se request kar sakte ho — request ke baad team payment karegi.</p></div>
+   <div class="lesson"><h3>🔗 My Referral Link</h3><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary full">🔗 Copy Referral Link</button>
+   <p style="margin-top:14px">As soon as your commission is available, you can request it from the <b>💸 Withdrawal</b> section — our team will process the payment after your request.</p></div>
   </section>
   <section class="sec" id="secWithdraw">
-   <h2>💸 Withdrawal</h2><p class="lead"><b>Har approved sale par ₹300 commission confirm hai.</b> Jab commission available ho, yahan se withdrawal request karo — request ke baad team tumhare UPI par payment karegi.</p>
+   <h2>💸 Withdrawal</h2><p class="lead"><b>A confirmed ₹300 commission on every approved sale.</b> When your commission is available, request a withdrawal here — our team will transfer the payment to your UPI after your request.</p>
    <div class="stats">
     <div class="stat"><div class="num" id="wdAvail">₹0</div><p>Available Balance</p></div>
-    <div class="stat"><div class="num" id="wdPaid">₹0</div><p>Ab Tak Withdrawal Mila</p></div>
+    <div class="stat"><div class="num" id="wdPaid">₹0</div><p>Withdrawn So Far</p></div>
     <div class="stat"><div class="num" id="wdPending">₹0</div><p>Pending Request</p></div>
    </div>
-   <div class="lesson"><h3>💸 Withdrawal Request Karo</h3>
-    <input id="wdName" placeholder="Tumhara naam">
-    <input id="wdUpi" placeholder="UPI ID ya mobile number (jis par payment chahiye)">
+   <div class="lesson"><h3>💸 Request a Withdrawal</h3>
+    <input id="wdName" placeholder="Your name">
+    <input id="wdUpi" placeholder="UPI ID or mobile number (for payment)">
     <input id="wdAmount" type="number" min="1" placeholder="Amount (₹)">
-    <button id="wdBtn" class="full">💸 Withdrawal Request Bhejo</button>
+    <button id="wdBtn" class="full">💸 Submit Withdrawal Request</button>
     <div class="msg" id="wdMsg"></div>
-    <p style="margin-top:8px">Request submit hote hi admin panel mein dikhegi. Payment ho jane par status yahan <b>Paid ✅</b> ho jayega.</p>
+    <p style="margin-top:8px">Your request will appear in the admin panel as soon as it is submitted. Once payment is made, the status here will change to <b>Paid ✅</b>.</p>
    </div>
-   <div class="lesson hist"><h3>🧾 Meri Withdrawal Requests</h3><div id="wdHistory"><p>Abhi koi request nahi hai.</p></div></div>
+   <div class="lesson hist"><h3>🧾 My Withdrawal Requests</h3><div id="wdHistory"><p>No requests yet.</p></div></div>
   </section>
   <section class="sec" id="secCert">
-   <h2>🏆 Certificate</h2><p class="lead">Saare videos 100% poore karne ke baad tumhara premium certificate yahan se download hoga, usi din ki date ke saath. Abhi progress: <b id="certPct">0%</b></p>
-   <div class="lesson"><h3>✍️ Certificate par naam</h3>
-    <input id="certNameInput" placeholder="Apna poora naam likho (jaise certificate par chahiye)">
-    <button id="certPreviewBtn" class="secondary full">🏆 Certificate Preview Dekho</button>
+   <h2>🏆 Certificate</h2><p class="lead">Once you complete 100% of all videos, your premium certificate will be available to download here, dated that day. Current progress: <b id="certPct">0%</b></p>
+   <div class="lesson"><h3>✍️ Name on Certificate</h3>
+    <input id="certNameInput" placeholder="Enter your full name (as it should appear on the certificate)">
+    <button id="certPreviewBtn" class="secondary full">🏆 Preview Certificate</button>
     <canvas id="certCanvas" width="1600" height="1131" style="display:none"></canvas>
-    <button id="certDownloadBtn" class="full">⬇️ Certificate Download Karo (100% par)</button>
+    <button id="certDownloadBtn" class="full">⬇️ Download Certificate (at 100%)</button>
     <div class="msg" id="certMsg"></div>
    </div>
   </section>
   <section class="sec" id="secProfile">
-   <h2>👤 Edit Profile</h2><p class="lead">Apni detail sahi rakho — certificate par yahi poora naam aayega, aur payment/withdrawal mein bhi yahi kaam aayegi.</p>
-   <div class="lesson"><h3>👤 Meri Detail</h3>
+   <h2>👤 Edit Profile</h2><p class="lead">Keep your details accurate — this full name will appear on your certificate, and these details will be used for payments and withdrawals.</p>
+   <div class="lesson"><h3>👤 My Details</h3>
     <input id="pfName" placeholder="Full Name">
     <input id="pfEmail" placeholder="Email" readonly>
     <input type="tel" id="pfMobile" placeholder="Mobile Number (10 digit)" maxlength="13">
     <textarea id="pfAddress" rows="2" placeholder="Address"></textarea>
     <div class="grid2"><input id="pfCity" placeholder="City"><input id="pfState" placeholder="State"></div>
     <input id="pfPin" placeholder="PIN Code (6 digit)" maxlength="6" inputmode="numeric">
-    <button id="pfSaveBtn" class="full">💾 Profile Save Karo</button>
+    <button id="pfSaveBtn" class="full">💾 Save Profile</button>
     <div class="msg" id="pfMsg"></div>
    </div>
   </section>
   <section class="sec" id="secReview">
-   <h2>⭐ Review Do</h2><p class="lead">Academy kaisi lagi? Apna review do — tumhara review website ke homepage par dikhega aur naye students ko sahi faisla lene mein madad karega.</p>
-   <div class="lesson"><h3>⭐ Tumhari Rating</h3>
+   <h2>⭐ Leave a Review</h2><p class="lead">How has your academy experience been? Share your review — it will appear on the website homepage and help new students make the right decision.</p>
+   <div class="lesson"><h3>⭐ Your Rating</h3>
     <div class="stars" id="starRow">
      <button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button>
     </div>
-    <input id="reviewName" placeholder="Tumhara naam">
-    <textarea id="reviewText" rows="4" placeholder="Apna experience likho — kya seekha, kya sabse achha laga..."></textarea>
-    <button id="reviewBtn" class="full">⭐ Review Submit Karo</button>
+    <input id="reviewName" placeholder="Your name">
+    <textarea id="reviewText" rows="4" placeholder="Share your experience — what you learned and what you liked most..."></textarea>
+    <button id="reviewBtn" class="full">⭐ Submit Review</button>
     <div class="msg" id="reviewMsg"></div>
    </div>
   </section>
   <section class="sec support" id="secSupport">
-   <h2>🆘 Helpline / Support</h2><p class="lead">Koi bhi problem ho — access, payment, video ya course samajh na aaye — yahan apni problem likh kar bhejo. Team tumse sampark karegi.</p>
-   <div class="lesson"><h3>📩 Problem / Issue Bhejo</h3>
-    <input id="supSubject" placeholder="Problem ka subject (jaise: video nahi chal raha)">
-    <textarea id="supText" rows="4" placeholder="Apni problem detail mein likho..."></textarea>
-    <button id="supBtn" class="full">📩 Problem Submit Karo</button>
+   <h2>🆘 Helpline / Support</h2><p class="lead">If you face any issue — with access, payment, videos or understanding a course — describe your problem here and send it to us. Our team will contact you.</p>
+   <div class="lesson"><h3>📩 Report a Problem</h3>
+    <input id="supSubject" placeholder="Subject of the problem (e.g. video is not playing)">
+    <textarea id="supText" rows="4" placeholder="Describe your problem in detail..."></textarea>
+    <button id="supBtn" class="full">📩 Submit Problem</button>
     <div class="msg" id="supMsg"></div>
    </div>
-   <div class="lesson"><h3>📞 Seedha Baat Karo</h3>
+   <div class="lesson"><h3>📞 Talk to Us Directly</h3>
    <a class="btn" href="https://wa.me/919138006121" target="_blank">💬 WhatsApp: +91 91380 06121</a>
    <a class="btn" href="mailto:teamalfatihah@gmail.com">📧 teamalfatihah@gmail.com</a>
    <p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/beyondlagacy/" target="_blank">@beyondlagacy</a></p></div>
@@ -236,8 +236,8 @@ button.link{background:none;color:var(--orange2);padding:8px;font-size:15px;text
 </div>
 <script>
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.getElementById(b.dataset.sec).classList.add('active');window.scrollTo(0,0);});
-// Retailing parts banao
-(function(){var w=document.getElementById('retailingParts');for(var i=1;i<=8;i++){var d=document.createElement('div');d.innerHTML='<p class="part"><span>Part '+i+'</span><span class="pct" data-pct="retail'+i+'">0% dekha</span></p><video controls playsinline preload="metadata" data-vid="retail'+i+'" src="videos/retailing-products-part'+i+'.mp4"></video>';w.appendChild(d);}})();
+// Build retailing parts
+(function(){var w=document.getElementById('retailingParts');for(var i=1;i<=8;i++){var d=document.createElement('div');d.innerHTML='<p class="part"><span>Part '+i+'</span><span class="pct" data-pct="retail'+i+'">0% watched</span></p><video controls playsinline preload="metadata" data-vid="retail'+i+'" src="videos/retailing-products-part'+i+'.mp4"></video>';w.appendChild(d);}})();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -255,13 +255,13 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const UPCOMING = [
-  ["📈 Meta Ads Mastery — Beginner to Client","Lessons jald aa rahe hain — tumhare lifetime access mein shamil hai."],
-  ["📸 Instagram Mastery","Jald aa raha hai — lifetime access mein shamil hai."],
-  ["🌐 Social Media Marketing","Jald aa raha hai — lifetime access mein shamil hai."],
-  ["🛒 Dropshipping","Jald aa raha hai — lifetime access mein shamil hai."],
-  ["👍 Facebook Ads","Jald aa raha hai — lifetime access mein shamil hai."],
-  ["🤝 Network Marketing Like A Pro","Jald aa raha hai — lifetime access mein shamil hai."],
-  ["🔮 Future Courses","Jo bhi naya course launch hoga, wo bhi yahin free milega."]
+  ["📈 Meta Ads Mastery — Beginner to Client","Lessons coming soon — included in your lifetime access."],
+  ["📸 Instagram Mastery","Coming soon — included in your lifetime access."],
+  ["🌐 Social Media Marketing","Coming soon — included in your lifetime access."],
+  ["🛒 Dropshipping","Coming soon — included in your lifetime access."],
+  ["👍 Facebook Ads","Coming soon — included in your lifetime access."],
+  ["🤝 Network Marketing Like A Pro","Coming soon — included in your lifetime access."],
+  ["🔮 Future Courses","Every new course we launch will also be available here free of charge."]
 ];
 const VIDS = ['intro','retail1','retail2','retail3','retail4','retail5','retail6','retail7','retail8','closing'];
 const _ref=new URLSearchParams(location.search).get('ref'); if(_ref) localStorage.setItem('aa-ref',_ref);
@@ -273,9 +273,9 @@ function show(text, ok){ msg.textContent = text; msg.className = 'msg ' + (ok ? 
 function creds(){ return [document.getElementById('email').value.trim(), document.getElementById('password').value]; }
 document.getElementById('loginBtn').onclick = async () => {
   const [email, password] = creds();
-  if(!email || !password) return show('Email aur password dono daalo.', false);
-  try { await signInWithEmailAndPassword(auth, email, password); show('Login ho gaya! 🎉', true); }
-  catch(e){ show('Login nahi hua — email/password check karo, ya naya account banao.', false); }
+  if(!email || !password) return show('Please enter both your email and password.', false);
+  try { await signInWithEmailAndPassword(auth, email, password); show('Login successful! 🎉', true); }
+  catch(e){ show('Login failed — please check your email and password, or create a new account.', false); }
 };
 function showView(v){
   ['loginView','signupView','resetView'].forEach(id=>document.getElementById(id).style.display = id===v ? 'block' : 'none');
@@ -297,33 +297,33 @@ document.getElementById('signupBtn').onclick = async () => {
   const city = document.getElementById('suCity').value.trim();
   const state = document.getElementById('suState').value.trim();
   const pincode = document.getElementById('suPin').value.trim();
-  if(name.length < 3) return fail('Apna poora naam likho.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Sahi email address daalo.');
-  if(mobile.length !== 10) return fail('Mobile number 10 digit ka daalo.');
-  if(password.length < 6) return fail('Password kam se kam 6 character ka rakho.');
-  if(password !== confirm) return fail('Password aur Confirm Password match nahi ho rahe.');
-  if(!address || !city || !state) return fail('Address, City aur State — teeno bharo.');
-  if(!/^\d{6}$/.test(pincode)) return fail('PIN Code 6 digit ka daalo.');
+  if(name.length < 3) return fail('Please enter your full name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.');
+  if(mobile.length !== 10) return fail('Please enter a 10-digit mobile number.');
+  if(password.length < 6) return fail('Your password must be at least 6 characters long.');
+  if(password !== confirm) return fail('Password and Confirm Password do not match.');
+  if(!address || !city || !state) return fail('Please complete Address, City and State.');
+  if(!/^\d{6}$/.test(pincode)) return fail('Please enter a 6-digit PIN code.');
   pendingSignup = { name, mobile, address, city, state, pincode };
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await setDoc(doc(db,'students',cred.user.uid), { email, name, mobile, address, city, state, pincode, status:'pending', createdAt:Date.now(), referredBy: localStorage.getItem('aa-ref') || '' }, { merge:true });
-    m.textContent = 'Account ban gaya 🎉 Payment ke baad Samir sir approve karenge, phir dashboard khulega.';
+    m.textContent = 'Account created successfully 🎉 After payment, Samir will approve your access and your dashboard will open.';
     m.className = 'msg ok';
   } catch(e){
     pendingSignup = null;
-    fail('Account nahi bana — shayad ye email pehle se hai. Login karke dekho, ya dusra email use karo.');
+    fail('Account could not be created — this email may already be registered. Try signing in, or use a different email.');
   }
 };
 document.getElementById('forgotBtn').onclick = async () => {
   const m = document.getElementById('resetMsg');
   const email = document.getElementById('resetEmail').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent='Sahi registered email daalo.'; m.className='msg err'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent='Please enter a valid registered email address.'; m.className='msg err'; return; }
   try {
     await sendPasswordResetEmail(auth, email);
-    m.textContent = 'Password reset link tumhare Gmail par bhej diya hai 📧 Inbox (aur spam folder bhi) check karo, link khol kar naya password set karo, phir yahan login karo.';
+    m.textContent = 'A password reset link has been sent to your Gmail 📧 Check your inbox (and spam folder), open the link, set a new password, then sign in here.';
     m.className = 'msg ok';
-  } catch(e){ m.textContent='Reset link nahi gaya — email sahi daala hai check karo.'; m.className='msg err'; }
+  } catch(e){ m.textContent='The reset link could not be sent — please check that you entered the correct email.'; m.className='msg err'; }
 };
 document.getElementById('logoutBtn').onclick = () => signOut(auth);
 
@@ -349,7 +349,7 @@ function overallPct(){ return groupPct(VIDS); }
 function paintProgress(){
   VIDS.forEach(id=>{
     const pct = vidPct(id);
-    document.querySelectorAll('[data-pct="'+id+'"]').forEach(el=>el.textContent = pct + '% dekha');
+    document.querySelectorAll('[data-pct="'+id+'"]').forEach(el=>el.textContent = pct + '% watched');
   });
   const groups = { intro:['intro'], retailing:['retail1','retail2','retail3','retail4','retail5','retail6','retail7','retail8'], closing:['closing'] };
   let doneCourses = 0;
@@ -359,22 +359,22 @@ function paintProgress(){
     document.querySelectorAll('[data-bar="'+g+'"]').forEach(el=>el.style.width = pct + '%');
     document.querySelectorAll('[data-pct="'+g+'"]').forEach(el=>el.textContent = pct + '%');
     document.querySelectorAll('[data-pill="'+g+'"]').forEach(el=>{
-      el.textContent = pct >= 100 ? '✅ Poora dekha' : pct + '% dekha';
+      el.textContent = pct >= 100 ? '✅ Fully watched' : pct + '% watched';
       el.className = 'pill' + (pct >= 100 ? '' : ' wait');
     });
   });
   const overall = overallPct();
   document.getElementById('overallPct').textContent = overall + '%';
   document.getElementById('overallBar').style.width = overall + '%';
-  document.getElementById('overallLeft').textContent = (100-overall) + '% baaki hai';
+  document.getElementById('overallLeft').textContent = (100-overall) + '% remaining';
   document.getElementById('dashPct').textContent = overall + '%';
   document.getElementById('dashDone').textContent = doneCourses + ' / 3';
   document.getElementById('certPct').textContent = overall + '%';
   const next = document.getElementById('nextStep');
-  if(overall >= 100) next.innerHTML = '🎉 Saare videos poore! Certificate section se apna certificate download karo.';
-  else if(vidPct('intro') < 100) next.innerHTML = '🎬 Pehle <b>Academy Introduction</b> video poora dekho (' + vidPct('intro') + '% ho gaya hai).';
-  else if(groupPct(groups.retailing) < 100) next.innerHTML = '🛍️ <b>Retailing Products Course</b> jaari rakho — abhi ' + groupPct(groups.retailing) + '% ho gaya hai.';
-  else next.innerHTML = '🎯 <b>FLP Closing Recording</b> dekho — ' + vidPct('closing') + '% ho gaya hai, phir certificate tumhara!';
+  if(overall >= 100) next.innerHTML = '🎉 All videos completed! Download your certificate from the Certificate section.';
+  else if(vidPct('intro') < 100) next.innerHTML = '🎬 First, complete the <b>Academy Introduction</b> video (' + vidPct('intro') + '% completed).';
+  else if(groupPct(groups.retailing) < 100) next.innerHTML = '🛍️ Continue the <b>Retailing Products Course</b> — you have completed ' + groupPct(groups.retailing) + '% so far.';
+  else next.innerHTML = '🎯 Watch the <b>FLP Closing Recording</b> — ' + vidPct('closing') + '% completed, then the certificate is yours!';
 }
 function bindVideos(){
   document.querySelectorAll('video[data-vid]').forEach(v=>{
@@ -382,7 +382,7 @@ function bindVideos(){
     v.addEventListener('loadedmetadata', ()=>{
       if(!progress[id]) progress[id] = {pos:0, dur:v.duration||0};
       if(v.duration) progress[id].dur = v.duration;
-      // jahan chhoda tha wahi se shuru karne ka option: position set karo agar beech mein hai
+      // Resume from where the student left off, if partway through
       const saved = progress[id].pos || 0;
       if(saved > 5 && v.duration && saved < v.duration - 5){ try{ v.currentTime = saved; }catch(e){} }
       paintProgress();
@@ -407,14 +407,14 @@ function renderUpcoming(){
   UPCOMING.forEach(c=>{
     const div = document.createElement('div');
     div.className = 'lesson';
-    div.innerHTML = '<h3>' + c[0] + ' <span class="pill wait">Jald aa raha hai</span></h3><p>' + c[1] + '</p>';
+    div.innerHTML = '<h3>' + c[0] + ' <span class="pill wait">Coming Soon</span></h3><p>' + c[1] + '</p>';
     wrap.appendChild(div);
   });
 }
 
 /* ---------- Referral / earning / withdrawal ---------- */
 function setRef(){ const el=document.getElementById('refLink'); if(el&&currentUser) el.value=location.origin+location.pathname.replace('login.html','index.html')+'?ref='+currentUser.uid; }
-document.getElementById('copyRef').onclick=()=>{const el=document.getElementById('refLink');el.select();if(navigator.clipboard) navigator.clipboard.writeText(el.value);alert('Referral link copy ho gaya! Har approved sale par ₹300 commission confirm 💰');};
+document.getElementById('copyRef').onclick=()=>{const el=document.getElementById('refLink');el.select();if(navigator.clipboard) navigator.clipboard.writeText(el.value);alert('Referral link copied! A confirmed ₹300 commission on every approved sale 💰');};
 async function loadEarning(){
   if(!currentUser) return;
   const code = currentUser.uid.slice(0,8); const fullCode = currentUser.uid;
@@ -442,7 +442,7 @@ async function loadEarning(){
   const amt = document.getElementById('wdAmount');
   if(earn.avail > 0 && !amt.value) amt.value = earn.avail;
   const box = document.getElementById('wdHistory');
-  if(!hist.length){ box.innerHTML = '<p>Abhi koi request nahi hai.</p>'; return; }
+  if(!hist.length){ box.innerHTML = '<p>No requests yet.</p>'; return; }
   hist.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   box.innerHTML = hist.map(w=>{
     const st = w.status==='paid' ? '<span class="pill">Paid ✅</span>' : w.status==='rejected' ? '<span class="pill wait">Rejected</span>' : '<span class="pill wait">Pending ⏳</span>';
@@ -456,17 +456,17 @@ document.getElementById('wdBtn').onclick = async () => {
   const upi = document.getElementById('wdUpi').value.trim();
   const amount = parseInt(document.getElementById('wdAmount').value, 10);
   const fail = t => { m.textContent=t; m.className='msg err'; };
-  if(!currentUser) return fail('Pehle login karo.');
-  if(!name || !upi) return fail('Naam aur UPI ID / mobile number dono daalo.');
-  if(!amount || amount <= 0) return fail('Sahi amount daalo.');
-  if(amount > earn.avail) return fail('Available balance sirf ₹' + earn.avail + ' hai. Har approved sale par ₹300 commission aata hai.');
+  if(!currentUser) return fail('Please sign in first.');
+  if(!name || !upi) return fail('Please enter both your name and UPI ID / mobile number.');
+  if(!amount || amount <= 0) return fail('Please enter a valid amount.');
+  if(amount > earn.avail) return fail('Your available balance is only ₹' + earn.avail + '. You earn a ₹300 commission on every approved sale.');
   try{
     await addDoc(collection(db,'withdrawals'), { uid:currentUser.uid, email:currentUser.email, name, upi, amount, status:'pending', createdAt:Date.now() });
-    m.textContent = 'Withdrawal request bhej di gayi ✅ Request ke baad team tumhare UPI par payment karegi.';
+    m.textContent = 'Withdrawal request submitted ✅ Our team will transfer the payment to your UPI after your request.';
     m.className = 'msg ok';
     loadEarning();
   }catch(e){
-    m.innerHTML = 'Request abhi submit nahi hui. WhatsApp par bhej do: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Hi Samir, mera withdrawal request hai. Naam: '+name+', UPI: '+upi+', Amount: ₹'+amount+', Email: '+currentUser.email) + '" target="_blank">WhatsApp par request bhejo</a>';
+    m.innerHTML = 'Request could not be submitted right now. Send it on WhatsApp: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Hi Samir, I would like to request a withdrawal. Name: '+name+', UPI: '+upi+', Amount: ₹'+amount+', Email: '+currentUser.email) + '" target="_blank">Send request on WhatsApp</a>';
     m.className = 'msg err';
   }
 };
@@ -480,14 +480,14 @@ document.getElementById('reviewBtn').onclick = async () => {
   const m = document.getElementById('reviewMsg');
   const name = document.getElementById('reviewName').value.trim();
   const text = document.getElementById('reviewText').value.trim();
-  if(!name || text.length < 5){ m.textContent='Naam aur apna review likho.'; m.className='msg err'; return; }
+  if(!name || text.length < 5){ m.textContent='Please enter your name and review.'; m.className='msg err'; return; }
   try{
     await addDoc(collection(db,'reviews'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', name, rating:myRating, text, hidden:false, createdAt:Date.now() });
-    m.textContent = 'Dhanyavaad! ⭐ Tumhara review website par dikhne lagega.';
+    m.textContent = 'Thank you! ⭐ Your review will now appear on the website.';
     m.className = 'msg ok';
     document.getElementById('reviewText').value='';
   }catch(e){
-    m.innerHTML = 'Review abhi submit nahi hua. WhatsApp par bhej do, hum website par laga denge: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Mera academy review ('+myRating+' star): '+text+' — '+name) + '" target="_blank">WhatsApp par review bhejo</a>';
+    m.innerHTML = 'Review could not be submitted right now. Send it on WhatsApp and we will add it to the website: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('My academy review ('+myRating+' stars): '+text+' — '+name) + '" target="_blank">Send review on WhatsApp</a>';
     m.className = 'msg err';
   }
 };
@@ -497,14 +497,14 @@ document.getElementById('supBtn').onclick = async () => {
   const m = document.getElementById('supMsg');
   const subject = document.getElementById('supSubject').value.trim();
   const text = document.getElementById('supText').value.trim();
-  if(!subject || text.length < 5){ m.textContent='Subject aur problem detail dono likho.'; m.className='msg err'; return; }
+  if(!subject || text.length < 5){ m.textContent='Please enter both a subject and a description of the problem.'; m.className='msg err'; return; }
   try{
     await addDoc(collection(db,'support'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', subject, message:text, status:'open', createdAt:Date.now() });
-    m.textContent = 'Problem mil gayi ✅ Team jald sampark karegi. Urgent ho to WhatsApp kar do.';
+    m.textContent = 'We have received your problem ✅ Our team will contact you soon. If it is urgent, message us on WhatsApp.';
     m.className = 'msg ok';
     document.getElementById('supSubject').value=''; document.getElementById('supText').value='';
   }catch(e){
-    m.innerHTML = 'Submit nahi hua. WhatsApp par problem bhejo: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Academy problem: '+subject+' — '+text) + '" target="_blank">WhatsApp par bhejo</a>';
+    m.innerHTML = 'Could not submit. Send your problem on WhatsApp: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Academy problem: '+subject+' — '+text) + '" target="_blank">Send on WhatsApp</a>';
     m.className = 'msg err';
   }
 };
@@ -625,23 +625,23 @@ function drawCertificate(){
   return c;
 }
 document.getElementById('certPreviewBtn').onclick = () => {
-  if(!certName()){ const m=document.getElementById('certMsg'); m.textContent='Pehle Edit Profile mein apna poora naam save karo, ya upar naam likho — certificate par wahi aayega.'; m.className='msg err'; return; }
+  if(!certName()){ const m=document.getElementById('certMsg'); m.textContent='Please first save your full name in Edit Profile, or enter it above — that name will appear on the certificate.'; m.className='msg err'; return; }
   drawCertificate();
   const m=document.getElementById('certMsg');
   const pct=overallPct();
-  m.textContent = pct>=100 ? 'Certificate ready hai 🎉 Download kar sakte ho.' : 'Ye preview hai. Download 100% poora hone par khulega — abhi ' + pct + '% hai.';
+  m.textContent = pct>=100 ? 'Certificate is ready 🎉 You can download it now.' : 'This is a preview. Download will unlock at 100% completion — you are currently at ' + pct + '%.';
   m.className = 'msg ' + (pct>=100?'ok':'err');
 };
 document.getElementById('certDownloadBtn').onclick = () => {
   const pct = overallPct();
   const m=document.getElementById('certMsg');
   if(pct < 100){
-    m.textContent = 'Certificate 100% course poora karne ke baad hi download hoga. Abhi tumhara progress ' + pct + '% hai — baaki videos bhi dekh lo! 💪';
+    m.textContent = 'The certificate can be downloaded only after you complete 100% of the course. Your current progress is ' + pct + '% — please watch the remaining videos too! 💪';
     m.className='msg err';
     drawCertificate();
     return;
   }
-  if(!certName()){ m.textContent='Pehle Edit Profile mein apna poora naam save karo — certificate par wahi naam aayega.'; m.className='msg err'; return; }
+  if(!certName()){ m.textContent='Please first save your full name in Edit Profile — that name will appear on the certificate.'; m.className='msg err'; return; }
   const c = drawCertificate();
   setTimeout(()=>{
     const a=document.createElement('a');
@@ -673,17 +673,17 @@ document.getElementById('pfSaveBtn').onclick = async () => {
   const state=document.getElementById('pfState').value.trim();
   const pincode=document.getElementById('pfPin').value.trim();
   const fail=t=>{m.textContent=t;m.className='msg err';};
-  if(name.length<3) return fail('Apna poora naam likho.');
-  if(mobile.length!==10) return fail('Mobile number 10 digit ka daalo.');
-  if(!address||!city||!state) return fail('Address, City aur State — teeno bharo.');
-  if(!/^\d{6}$/.test(pincode)) return fail('PIN Code 6 digit ka daalo.');
+  if(name.length<3) return fail('Please enter your full name.');
+  if(mobile.length!==10) return fail('Please enter a 10-digit mobile number.');
+  if(!address||!city||!state) return fail('Please complete Address, City and State.');
+  if(!/^\d{6}$/.test(pincode)) return fail('Please enter a 6-digit PIN code.');
   try{
     await setDoc(doc(db,'students',currentUser.uid), { name, mobile, address, city, state, pincode, profileUpdatedAt:Date.now() }, { merge:true });
     myProfile = Object.assign({}, myProfile, { name, mobile, address, city, state, pincode });
     fillProfile();
-    m.textContent='Profile save ho gayi ✅ Certificate par ab yahi naam aayega.';
+    m.textContent='Profile saved ✅ This name will now appear on your certificate.';
     m.className='msg ok';
-  }catch(e){ fail('Profile save nahi hui — thodi der baad dobara try karo.'); }
+  }catch(e){ fail('Profile could not be saved — please try again shortly.'); }
 };
 
 /* ---------- Auth state ---------- */
@@ -731,8 +731,8 @@ onAuthStateChanged(auth, async user => {
     document.getElementById('authBox').style.display = 'grid';
     document.getElementById('dashboard').style.display = 'none';
     show(status === 'rejected'
-      ? 'Tumhara access abhi band hai. Samir se WhatsApp par baat karo: +91 91380 06121'
-      : 'Account ban gaya hai ✅ Access ke liye ₹999 payment karke WhatsApp par screenshot bhejo: +91 91380 06121 — Samir approve karte hi courses khul jayenge.', status !== 'rejected');
+      ? 'Your access is currently disabled. Please contact Samir on WhatsApp: +91 91380 06121'
+      : 'Your account has been created ✅ To get access, pay ₹999 and send the screenshot on WhatsApp: +91 91380 06121 — your courses will open as soon as Samir approves your account.', status !== 'rejected');
   }
 });
 </script>
