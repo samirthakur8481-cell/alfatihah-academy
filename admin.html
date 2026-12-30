@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel — D-Growth Mantra Academy</title>
-<meta name="robots" content="noindex">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Panel, D-Growth Mantra Academy</title><meta name="robots" content="noindex"><style>*{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,Helvetica,sans-serif;background:#01153e;color:#eef2f8;min-height:100vh;padding:26px 18px}
 .wrap{max-width:880px;margin:0 auto}
 h1{font-size:30px;text-align:center;margin-bottom:6px}
@@ -21,8 +13,8 @@ button.full{width:100%;margin-top:12px}
 .msg{text-align:center;margin-top:14px;min-height:24px}
 .msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
 .student{background:#01153e;border:1px solid #1e3a6e;border-radius:16px;padding:20px;margin:14px 0}
-.student .email{font-size:18px;font-weight:bold;word-break:break-all}
-.student .meta{color:#c3d2e8;font-size:14px;margin:6px 0 12px;line-height:1.6}
+.student.email{font-size:18px;font-weight:bold;word-break:break-all}
+.student.meta{color:#c3d2e8;font-size:14px;margin:6px 0 12px;line-height:1.6}
 .status{display:inline-block;padding:5px 16px;border-radius:20px;font-size:14px;font-weight:bold}
 .status.pending{background:#7c2d12;color:#fb923c}
 .status.approved{background:#123f28;color:#3ddc84}
@@ -31,267 +23,211 @@ button.full{width:100%;margin-top:12px}
 .counts div{flex:1;background:#01153e;border:1px solid #1e3a6e;border-radius:14px;padding:16px}
 .counts b{font-size:26px;color:#f97316;display:block}
 #panel{display:none}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>👑 Admin <span>Panel</span></h1>
-  <p class="sub">D-Growth Mantra Academy — grant or revoke student access from here.<br>Click <b>Approve</b> only after payment has been received.</p>
-
-  <div class="card" id="loginCard">
-    <input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)">
-    <input type="password" id="password" placeholder="Password">
-    <button class="full" id="loginBtn">🔐 Admin Login</button>
-    <button class="full secondary" id="signupBtn">First Time? Create Admin Account</button>
-    <hr style="border-color:#1e3a6e;margin:22px 0">
-    <p style="text-align:center;color:#c3d2e8">📱 Forgot your password? Log in with a mobile OTP</p>
-    <input type="tel" id="phone" placeholder="Mobile number (admin number only)">
-    <div id="recaptcha"></div>
-    <button class="full" id="otpBtn">Send OTP</button>
-    <input type="text" id="otp" placeholder="Enter OTP" style="display:none">
-    <button class="full" id="verifyBtn" style="display:none">✅ Verify OTP and Log In</button>
-    <div class="msg" id="msg"></div>
-  </div>
-
-  <div id="panel">
-    <div class="card">
-      <div class="counts">
-        <div><b id="cTotal">0</b>Total Students</div>
-        <div><b id="cPending">0</b>Pending</div>
-        <div><b id="cApproved">0</b>Approved</div>
-      </div>
-      <h2 style="text-align:center;margin:18px 0 10px">💰 Commission Summary</h2>
-      <div class="counts">
-        <div><b id="cCommDue">₹0</b>Commission Payable</div>
-        <div><b id="cCommPaid">₹0</b>Commission Paid</div>
-        <div><b id="cCollection">₹0</b>Total Collection</div>
-      </div>
-      <p style="text-align:center;color:#c3d2e8;font-size:14px">The referrer earns ₹300 for every approved student. Click "Mark Commission as Paid" on the student card to update the summary.</p>
-      <button class="full secondary" id="refreshBtn">🔄 Refresh List</button>
-      <div id="list"></div>
-      <h2 style="text-align:center;margin:26px 0 10px">💸 Withdrawal Requests</h2>
-      <p style="text-align:center;color:#c3d2e8;font-size:14px">A student has requested a withdrawal — make the UPI payment, then click "Mark as Paid".</p>
-      <div id="wdList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div>
-      <h2 style="text-align:center;margin:26px 0 10px">🆘 Support Messages</h2>
-      <div id="supList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div>
-      <h2 style="text-align:center;margin:26px 0 10px">⭐ Student Reviews</h2>
-      <p style="text-align:center;color:#c3d2e8;font-size:14px">These reviews appear on the homepage. Hide any review that is inappropriate.</p>
-      <div id="revList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div>
-      <input type="password" id="newPassword" placeholder="New password (choose a long, strong password)">
-      <button class="full" id="changeBtn">🔑 Change Password</button>
-      <div class="msg" id="msg2"></div>
-      <button class="full secondary" id="logoutBtn">Logout</button>
-    </div>
-  </div>
-</div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+</style></head><body><div class="wrap"><h1>Admin <span>Panel</span></h1><p class="sub">Give or stop student access from here.<br>Click <b>Approve</b> only after you receive the payment.</p><div class="card" id="loginCard"><input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)"><input type="password" id="password" placeholder="Password"><button class="full" id="loginBtn">Admin Login</button><button class="full secondary" id="signupBtn">Create Admin Account</button><hr style="border-color:#1e3a6e;margin:22px 0"><p style="text-align:center;color:#c3d2e8">Forgot your password? Login with mobile OTP.</p><input type="tel" id="phone" placeholder="Mobile number (admin only)"><div id="recaptcha"></div><button class="full" id="otpBtn">Send OTP</button><input type="text" id="otp" placeholder="Enter OTP" style="display:none"><button class="full" id="verifyBtn" style="display:none">Verify OTP and Login</button><div class="msg" id="msg"></div></div><div id="panel"><div class="card"><div class="counts"><div><b id="cTotal">0</b>Total Students</div><div><b id="cPending">0</b>Pending</div><div><b id="cApproved">0</b>Approved</div></div><h2 style="text-align:center;margin:18px 0 10px">Commission Summary</h2><div class="counts"><div><b id="cCommDue">₹0</b>To Pay</div><div><b id="cCommPaid">₹0</b>Commission Paid</div><div><b id="cCollection">₹0</b>Total Collection</div></div><p style="text-align:center;color:#c3d2e8;font-size:14px">The referrer gets ₹300 for every approved student. After payment, click Mark as Paid on the student card.</p><button class="full secondary" id="refreshBtn">Refresh List</button><div id="list"></div><h2 style="text-align:center;margin:26px 0 10px">Withdrawal Requests</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Send the UPI payment first. Then click Mark as Paid.</p><div id="wdList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Support Messages</h2><div id="supList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Student Reviews</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">These reviews show on the homepage. Hide any wrong review.</p><div id="revList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><input type="password" id="newPassword" placeholder="New password (keep it long and strong)"><button class="full" id="changeBtn">Change Password</button><div class="msg" id="msg2"></div><button class="full secondary" id="logoutBtn">Logout</button></div></div></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
-  authDomain: "alfatihah-academy-1c760.firebaseapp.com",
-  projectId: "alfatihah-academy-1c760",
-  storageBucket: "alfatihah-academy-1c760.firebasestorage.app",
-  messagingSenderId: "261099316317",
-  appId: "1:261099316317:web:db7d115f7e2d1bf0cb99b4"
+ apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
+ authDomain: "alfatihah-academy-1c760.firebaseapp.com",
+ projectId: "alfatihah-academy-1c760",
+ storageBucket: "alfatihah-academy-1c760.firebasestorage.app",
+ messagingSenderId: "261099316317",
+ appId: "1:261099316317:web:db7d115f7e2d1bf0cb99b4"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const ADMINS = ["teamalfatihah@gmail.com", "samirthakur8481@gmail.com"];
 const msg = document.getElementById('msg');
-function show(t, ok){ msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
-document.getElementById('loginBtn').onclick = async () => {
-  try { await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('password').value); }
-  catch(e){ show('Login failed — please check your email and password.', false); }
+function show(t, ok){ msg.textContent = t; msg.className = 'msg ' + (ok? 'ok' : 'err'); }
+document.getElementById('loginBtn').onclick = async () =>{
+ try { await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('password').value); }
+ catch(e){ show('Login failed. Please check your email and password.', false); }
 };
-document.getElementById('signupBtn').onclick = async () => {
-  const email = document.getElementById('email').value.trim();
-  if(!ADMINS.includes(email.toLowerCase())) return show('Only an admin email can create an account: teamalfatihah@gmail.com', false);
-  try { await createUserWithEmailAndPassword(auth, email, document.getElementById('password').value); show('Admin account created successfully! 🎉', true); }
-  catch(e){ show('Could not create the account — it may already exist. Please log in.', false); }
+document.getElementById('signupBtn').onclick = async () =>{
+ const email = document.getElementById('email').value.trim();
+ if(!ADMINS.includes(email.toLowerCase())) return show('Only the admin email can create an account: teamalfatihah@gmail.com', false);
+ try { await createUserWithEmailAndPassword(auth, email, document.getElementById('password').value); show('Admin account created.', true); }
+ catch(e){ show('Account could not be created. It may already exist. Please login.', false); }
 };
-document.getElementById('logoutBtn').onclick = () => signOut(auth);
+document.getElementById('logoutBtn').onclick = () =>signOut(auth);
 let confirmationResult = null;
-document.getElementById('otpBtn').onclick = async () => {
-  const raw = document.getElementById('phone').value.replace(/\D/g, '').slice(-10);
-  if(raw !== '7988084581') return show('This is not the admin number. The OTP can only be sent to the admin number.', false);
-  try {
-    if(!window.recaptchaVerifier) window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', { size: 'invisible' });
-    confirmationResult = await signInWithPhoneNumber(auth, '+91' + raw, window.recaptchaVerifier);
-    document.getElementById('otp').style.display = 'block';
-    document.getElementById('verifyBtn').style.display = 'block';
-    show('OTP sent 📱 Please check your SMS.', true);
-  } catch(e){ show('The OTP could not be sent — please try again in a little while.', false); }
+document.getElementById('otpBtn').onclick = async () =>{
+ const raw = document.getElementById('phone').value.replace(/\D/g, '').slice(-10);
+ if(raw!== '7988084581') return show('This is not the admin number. OTP can be sent only to the admin number.', false);
+ try {
+  if(!window.recaptchaVerifier) window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha', { size: 'invisible' });
+  confirmationResult = await signInWithPhoneNumber(auth, '+91' + raw, window.recaptchaVerifier);
+  document.getElementById('otp').style.display = 'block';
+  document.getElementById('verifyBtn').style.display = 'block';
+  show('OTP sent. Please check your SMS.', true);
+ } catch(e){ show('OTP could not be sent. Please try again after some time.', false); }
 };
-document.getElementById('verifyBtn').onclick = async () => {
-  if(!confirmationResult) return show('Please send the OTP first.', false);
-  try { await confirmationResult.confirm(document.getElementById('otp').value.trim()); show('Logged in successfully! 🎉', true); }
-  catch(e){ show('Incorrect OTP — please enter the correct OTP from the SMS.', false); }
+document.getElementById('verifyBtn').onclick = async () =>{
+ if(!confirmationResult) return show('Please send the OTP first.', false);
+ try { await confirmationResult.confirm(document.getElementById('otp').value.trim()); show('Login successful.', true); }
+ catch(e){ show('Wrong OTP. Please enter the correct OTP from SMS.', false); }
 };
-document.getElementById('changeBtn').onclick = async () => {
-  const np = document.getElementById('newPassword').value;
-  const m2 = document.getElementById('msg2');
-  if(np.length < 8){ m2.textContent = 'Password must be at least 8 characters long.'; m2.className = 'msg err'; return; }
-  try {
-    await updatePassword(auth.currentUser, np);
-    m2.textContent = 'Password changed successfully ✅ Please remember your new password and do not share it with anyone.';
-    m2.className = 'msg ok';
-    document.getElementById('newPassword').value = '';
-  } catch(e){
-    m2.textContent = 'Could not change the password — please log out, log in again, and try again.';
-    m2.className = 'msg err';
-  }
+document.getElementById('changeBtn').onclick = async () =>{
+ const np = document.getElementById('newPassword').value;
+ const m2 = document.getElementById('msg2');
+ if(np.length < 8){ m2.textContent = 'Password should be at least 8 characters.'; m2.className = 'msg err'; return; }
+ try {
+  await updatePassword(auth.currentUser, np);
+  m2.textContent = 'Password changed. Please remember your new password. Do not share it with anyone.';
+  m2.className = 'msg ok';
+  document.getElementById('newPassword').value = '';
+ } catch(e){
+  m2.textContent = 'Password could not be changed. Please logout, login again, and try again.';
+  m2.className = 'msg err';
+ }
 };
-document.getElementById('refreshBtn').onclick = () => { if(typeof loadAll==='function') loadAll(); else loadStudents(); };
+document.getElementById('refreshBtn').onclick = () =>{ if(typeof loadAll==='function') loadAll(); else loadStudents(); };
 async function loadStudents(){
-  const list = document.getElementById('list');
-  list.innerHTML = '<p style="text-align:center;color:#c3d2e8">Loading...</p>';
-  try {
-    const snap = await getDocs(collection(db, 'students'));
-    let total = 0, pending = 0, approved = 0, commDue = 0, commPaid = 0;
-    const byCode = {}; snap.forEach(d2 => { const em=(d2.data().email || d2.id.slice(0,8)); byCode[d2.id.slice(0,8)] = em; byCode[d2.id] = em; });
-    list.innerHTML = '';
-    snap.forEach(d => {
-      const s = d.data();
-      if(ADMINS.includes((s.email || '').toLowerCase())) return;
-      total++;
-      if(s.status === 'approved') approved++; else if(s.status !== 'rejected') pending++;
-      const div = document.createElement('div');
-      div.className = 'student';
-      const statusText = s.status === 'approved' ? '✅ Approved — Access Granted' : s.status === 'rejected' ? '❌ Rejected — No Access' : '⏳ Pending — Verify Payment';
-      const refEmail = s.referredBy ? (byCode[s.referredBy] || s.referredBy) : '';
-      const hasComm = s.status === 'approved' && !!s.referredBy;
-      if(hasComm && s.commissionPaid) commPaid += 300; else if(hasComm) commDue += 300;
-      const pct = s.progress ? Math.round(Object.values(s.progress).reduce((a,v)=>a+Math.min(v.pos||0,v.dur||0),0) / Math.max(1,Object.values(s.progress).reduce((a,v)=>a+(v.dur||0),0)) * 100) : 0;
-      div.innerHTML = '<div class="email">' + (s.name ? s.name + ' — ' : '') + (s.email || '') + '</div>' +
-        '<div class="meta">' +
-        (s.mobile ? '📱 Mobile: <b>' + s.mobile + '</b><br>' : '') +
-        ((s.city || s.state) ? '📍 ' + [s.city, s.state, s.pincode].filter(Boolean).join(', ') + '<br>' : '') +
-        (s.address ? '🏠 ' + s.address + '<br>' : '') +
-        '📊 Course progress: <b>' + pct + '%</b><br>' +
-        'Account created: ' + (s.createdAt ? new Date(s.createdAt).toLocaleString('en-IN') : '-') +
-        (refEmail ? '<br>💰 Referred by: <b>' + refEmail + '</b>' + (hasComm ? (s.commissionPaid ? ' — ₹300 commission paid ✅' : ' — ₹300 commission payable ⏳') : ' — ₹300 will be earned on approval') : '<br>Referral: Direct sign-up') + '</div>' +
-        '<span class="status ' + (s.status || 'pending') + '">' + statusText + '</span><br>';
-      const okBtn = document.createElement('button');
-      okBtn.textContent = '✅ Approve — Grant Access';
-      okBtn.onclick = async () => { await updateDoc(doc(db, 'students', d.id), { status: 'approved' }); loadStudents(); };
-      const noBtn = document.createElement('button');
-      noBtn.className = 'reject';
-      noBtn.textContent = '❌ Reject — Revoke Access';
-      noBtn.onclick = async () => { await updateDoc(doc(db, 'students', d.id), { status: 'rejected' }); loadStudents(); };
-      div.appendChild(okBtn); div.appendChild(noBtn);
-      if(s.email){
-        const resetBtn = document.createElement('button');
-        resetBtn.className = 'secondary';
-        resetBtn.textContent = '🔑 Send Password Reset Link';
-        resetBtn.onclick = async () => {
-          resetBtn.disabled = true;
-          try {
-            await sendPasswordResetEmail(auth, s.email);
-            resetBtn.textContent = '✅ Reset Link Sent — Ask the Student to Check Their Email';
-          } catch(e) {
-            resetBtn.textContent = '❌ Link Not Sent — Please Try Again';
-            resetBtn.disabled = false;
-          }
-        };
-        div.appendChild(resetBtn);
-      }
-      if(hasComm){
-        const payBtn = document.createElement('button');
-        payBtn.className = s.commissionPaid ? 'reject' : 'secondary';
-        payBtn.textContent = s.commissionPaid ? '↩️ Mark Commission as Payable Again' : '💸 Mark Commission as Paid';
-        payBtn.onclick = async () => { await updateDoc(doc(db, 'students', d.id), { commissionPaid: !s.commissionPaid }); loadStudents(); };
-        div.appendChild(payBtn);
-      }
-      list.appendChild(div);
-    });
-    if(total === 0) list.innerHTML = '<p style="text-align:center;color:#c3d2e8">No students yet. New student accounts will appear here.</p>';
-    document.getElementById('cTotal').textContent = total;
-    document.getElementById('cPending').textContent = pending;
-    document.getElementById('cApproved').textContent = approved;
-    document.getElementById('cCommDue').textContent = '₹' + commDue;
-    document.getElementById('cCommPaid').textContent = '₹' + commPaid;
-    document.getElementById('cCollection').textContent = '₹' + (approved * 999);
-  } catch(e){
-    list.innerHTML = '<p style="text-align:center;color:#ff7b7b">Could not load the list — please refresh in a little while.</p>';
-  }
+ const list = document.getElementById('list');
+ list.innerHTML = '<p style="text-align:center;color:#c3d2e8">Loading...</p>';
+ try {
+  const snap = await getDocs(collection(db, 'students'));
+  let total = 0, pending = 0, approved = 0, commDue = 0, commPaid = 0;
+  const byCode = {}; snap.forEach(d2 =>{ const em=(d2.data().email || d2.id.slice(0,8)); byCode[d2.id.slice(0,8)] = em; byCode[d2.id] = em; });
+  list.innerHTML = '';
+  snap.forEach(d =>{
+   const s = d.data();
+   if(ADMINS.includes((s.email || '').toLowerCase())) return;
+   total++;
+   if(s.status === 'approved') approved++; else if(s.status!== 'rejected') pending++;
+   const div = document.createElement('div');
+   div.className = 'student';
+   const statusText = s.status === 'approved'? 'Approved. Access is open.' : s.status === 'rejected'? 'Rejected. No access.' : 'Pending. Please check payment.';
+   const refEmail = s.referredBy? (byCode[s.referredBy] || s.referredBy) : '';
+   const hasComm = s.status === 'approved' &&!!s.referredBy;
+   if(hasComm && s.commissionPaid) commPaid += 300; else if(hasComm) commDue += 300;
+   const pct = s.progress? Math.round(Object.values(s.progress).reduce((a,v)=>a+Math.min(v.pos||0,v.dur||0),0) / Math.max(1,Object.values(s.progress).reduce((a,v)=>a+(v.dur||0),0)) * 100) : 0;
+   div.innerHTML = '<div class="email">' + (s.name? s.name + ', ' : '') + (s.email || '') + '</div>' +
+    '<div class="meta">' +
+    (s.mobile? ' Mobile: <b>' + s.mobile + '</b><br>' : '') +
+    ((s.city || s.state)? ' ' + [s.city, s.state, s.pincode].filter(Boolean).join(', ') + '<br>' : '') +
+    (s.address? ' ' + s.address + '<br>' : '') +
+    'Course progress: <b>' + pct + '%</b><br>' +
+    'Account created: ' + (s.createdAt? new Date(s.createdAt).toLocaleString('en-IN') : '-') +
+    (refEmail? '<br>Referred by: <b>' + refEmail + '</b>' + (hasComm? (s.commissionPaid? '. ₹300 commission paid.' : '. ₹300 commission to pay.') : '. ₹300 will be earned after approval.') : '<br>Referral: Direct joining') + '</div>' +
+    '<span class="status ' + (s.status || 'pending') + '">' + statusText + '</span><br>';
+   const okBtn = document.createElement('button');
+   okBtn.textContent = 'Approve and Open Access';
+   okBtn.onclick = async () =>{ await updateDoc(doc(db, 'students', d.id), { status: 'approved' }); loadStudents(); };
+   const noBtn = document.createElement('button');
+   noBtn.className = 'reject';
+   noBtn.textContent = 'Reject and Stop Access';
+   noBtn.onclick = async () =>{ await updateDoc(doc(db, 'students', d.id), { status: 'rejected' }); loadStudents(); };
+   div.appendChild(okBtn); div.appendChild(noBtn);
+   if(s.email){
+    const resetBtn = document.createElement('button');
+    resetBtn.className = 'secondary';
+    resetBtn.textContent = 'Send Password Reset Link';
+    resetBtn.onclick = async () =>{
+     resetBtn.disabled = true;
+     try {
+      await sendPasswordResetEmail(auth, s.email);
+      resetBtn.textContent = 'Reset link sent. Ask the student to check email.';
+     } catch(e) {
+      resetBtn.textContent = 'Link not sent. Please try again.';
+      resetBtn.disabled = false;
+     }
+    };
+    div.appendChild(resetBtn);
+   }
+   if(hasComm){
+    const payBtn = document.createElement('button');
+    payBtn.className = s.commissionPaid? 'reject' : 'secondary';
+    payBtn.textContent = s.commissionPaid? 'Mark Commission as Not Paid' : 'Mark Commission as Paid';
+    payBtn.onclick = async () =>{ await updateDoc(doc(db, 'students', d.id), { commissionPaid:!s.commissionPaid }); loadStudents(); };
+    div.appendChild(payBtn);
+   }
+   list.appendChild(div);
+  });
+  if(total === 0) list.innerHTML = '<p style="text-align:center;color:#c3d2e8">No students yet. New student accounts will show here.</p>';
+  document.getElementById('cTotal').textContent = total;
+  document.getElementById('cPending').textContent = pending;
+  document.getElementById('cApproved').textContent = approved;
+  document.getElementById('cCommDue').textContent = '₹' + commDue;
+  document.getElementById('cCommPaid').textContent = '₹' + commPaid;
+  document.getElementById('cCollection').textContent = '₹' + (approved * 999);
+ } catch(e){
+  list.innerHTML = '<p style="text-align:center;color:#ff7b7b">List could not load. Please refresh after some time.</p>';
+ }
 }
 
 function escA(t){ const d=document.createElement('div'); d.textContent=t||''; return d.innerHTML; }
 async function loadWithdrawals(){
-  const box=document.getElementById('wdList'); if(!box) return;
-  try{
-    const snap=await getDocs(collection(db,'withdrawals'));
-    const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
-    rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No withdrawal requests yet.</p>'; return; }
-    box.innerHTML='';
-    rows.forEach(w=>{
-      const div=document.createElement('div'); div.className='student';
-      const st=w.status==='paid'?'✅ Paid':w.status==='rejected'?'❌ Rejected':'⏳ Pending — Payment Required';
-      div.innerHTML='<div class="email">₹'+(+w.amount||0)+' — '+escA(w.name||'')+'</div><div class="meta">UPI/Mobile: <b>'+escA(w.upi||'')+'</b><br>Email: '+escA(w.email||'')+'<br>'+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='paid'?'approved':w.status==='rejected'?'rejected':'pending')+'">'+st+'</span><br>';
-      if(w.status!=='paid'){
-        const b=document.createElement('button'); b.textContent='✅ Mark as Paid';
-        b.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'paid',paidAt:Date.now()}); loadWithdrawals(); };
-        div.appendChild(b);
-        const r=document.createElement('button'); r.className='reject'; r.textContent='❌ Reject';
-        r.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'rejected'}); loadWithdrawals(); };
-        div.appendChild(r);
-      }
-      box.appendChild(div);
-    });
-  }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Could not load the withdrawal list — please check the withdrawals collection permissions in the Firestore rules.</p>'; }
+ const box=document.getElementById('wdList'); if(!box) return;
+ try{
+  const snap=await getDocs(collection(db,'withdrawals'));
+  const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+  rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No withdrawal requests yet.</p>'; return; }
+  box.innerHTML='';
+  rows.forEach(w=>{
+   const div=document.createElement('div'); div.className='student';
+   const st=w.status==='paid'?'Paid':w.status==='rejected'?'Rejected':'Pending. Payment is due.';
+   div.innerHTML='<div class="email">₹'+(+w.amount||0)+', '+escA(w.name||'')+'</div><div class="meta">UPI/Mobile: <b>'+escA(w.upi||'')+'</b><br>Email: '+escA(w.email||'')+'<br>'+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='paid'?'approved':w.status==='rejected'?'rejected':'pending')+'">'+st+'</span><br>';
+   if(w.status!=='paid'){
+    const b=document.createElement('button'); b.textContent='Mark as Paid';
+    b.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'paid',paidAt:Date.now()}); loadWithdrawals(); };
+    div.appendChild(b);
+    const r=document.createElement('button'); r.className='reject'; r.textContent='Reject';
+    r.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'rejected'}); loadWithdrawals(); };
+    div.appendChild(r);
+   }
+   box.appendChild(div);
+  });
+ }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Withdrawal list could not load. Please check Firestore rules.</p>'; }
 }
 async function loadSupport(){
-  const box=document.getElementById('supList'); if(!box) return;
-  try{
-    const snap=await getDocs(collection(db,'support'));
-    const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
-    rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No support messages yet.</p>'; return; }
-    box.innerHTML='';
-    rows.forEach(w=>{
-      const div=document.createElement('div'); div.className='student';
-      div.innerHTML='<div class="email">'+escA(w.subject||'Support Request')+'</div><div class="meta">'+escA(w.message||'')+'<br>— '+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='resolved'?'approved':'pending')+'">'+(w.status==='resolved'?'✅ Resolved':'⏳ Open')+'</span><br>';
-      if(w.status!=='resolved'){
-        const b=document.createElement('button'); b.textContent='✅ Mark as Resolved';
-        b.onclick=async()=>{ await updateDoc(doc(db,'support',w.id),{status:'resolved',resolvedAt:Date.now()}); loadSupport(); };
-        div.appendChild(b);
-      }
-      box.appendChild(div);
-    });
-  }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Could not load the support list — please check the support collection permissions in the Firestore rules.</p>'; }
+ const box=document.getElementById('supList'); if(!box) return;
+ try{
+  const snap=await getDocs(collection(db,'support'));
+  const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+  rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No support messages yet.</p>'; return; }
+  box.innerHTML='';
+  rows.forEach(w=>{
+   const div=document.createElement('div'); div.className='student';
+   div.innerHTML='<div class="email">'+escA(w.subject||'Support Request')+'</div><div class="meta">'+escA(w.message||'')+'<br>, '+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='resolved'?'approved':'pending')+'">'+(w.status==='resolved'?'Solved':'Open')+'</span><br>';
+   if(w.status!=='resolved'){
+    const b=document.createElement('button'); b.textContent='Mark as Solved';
+    b.onclick=async()=>{ await updateDoc(doc(db,'support',w.id),{status:'resolved',resolvedAt:Date.now()}); loadSupport(); };
+    div.appendChild(b);
+   }
+   box.appendChild(div);
+  });
+ }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Support list could not load. Please check Firestore rules.</p>'; }
 }
 async function loadReviews(){
-  const box=document.getElementById('revList'); if(!box) return;
-  try{
-    const snap=await getDocs(collection(db,'reviews'));
-    const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
-    rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No student reviews yet.</p>'; return; }
-    box.innerHTML='';
-    rows.forEach(w=>{
-      const div=document.createElement('div'); div.className='student';
-      div.innerHTML='<div class="email">'+'★'.repeat(Math.max(1,Math.min(5,+w.rating||5)))+' — '+escA(w.name||'Student')+'</div><div class="meta">'+escA(w.text||'')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.hidden?'rejected':'approved')+'">'+(w.hidden?'🙈 Hidden — Not Shown on the Homepage':'✅ Live — Shown on the Homepage')+'</span><br>';
-      const b=document.createElement('button'); b.className=w.hidden?'secondary':'reject';
-      b.textContent=w.hidden?'👁️ Show Again':'🙈 Hide Review';
-      b.onclick=async()=>{ await updateDoc(doc(db,'reviews',w.id),{hidden:!w.hidden}); loadReviews(); };
-      div.appendChild(b);
-      box.appendChild(div);
-    });
-  }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Could not load reviews — please check the reviews collection permissions in the Firestore rules.</p>'; }
+ const box=document.getElementById('revList'); if(!box) return;
+ try{
+  const snap=await getDocs(collection(db,'reviews'));
+  const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+  rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No student reviews yet.</p>'; return; }
+  box.innerHTML='';
+  rows.forEach(w=>{
+   const div=document.createElement('div'); div.className='student';
+   div.innerHTML='<div class="email">'+'★'.repeat(Math.max(1,Math.min(5,+w.rating||5)))+', '+escA(w.name||'Student')+'</div><div class="meta">'+escA(w.text||'')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.hidden?'rejected':'approved')+'">'+(w.hidden?'Hidden. Not showing on homepage.':'Live. Showing on homepage.')+'</span><br>';
+   const b=document.createElement('button'); b.className=w.hidden?'secondary':'reject';
+   b.textContent=w.hidden?'Show Again':'Hide Review';
+   b.onclick=async()=>{ await updateDoc(doc(db,'reviews',w.id),{hidden:!w.hidden}); loadReviews(); };
+   div.appendChild(b);
+   box.appendChild(div);
+  });
+ }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">Reviews could not load. Please check Firestore rules.</p>'; }
 }
 function loadAll(){ loadStudents(); loadWithdrawals(); loadSupport(); loadReviews(); }
 
-onAuthStateChanged(auth, user => {
-  const isAdmin = user && ((user.email && ADMINS.includes(user.email.toLowerCase())) || user.phoneNumber === '+917988084581');
-  document.getElementById('loginCard').style.display = isAdmin ? 'none' : 'block';
-  document.getElementById('panel').style.display = isAdmin ? 'block' : 'none';
-  if(user && !isAdmin) show('This is not an admin email. Please log in with teamalfatihah@gmail.com.', false);
-  if(isAdmin) loadAll();
+onAuthStateChanged(auth, user =>{
+ const isAdmin = user && ((user.email && ADMINS.includes(user.email.toLowerCase())) || user.phoneNumber === '+917988084581');
+ document.getElementById('loginCard').style.display = isAdmin? 'none' : 'block';
+ document.getElementById('panel').style.display = isAdmin? 'block' : 'none';
+ if(user &&!isAdmin) show('This is not the admin email. Please login with teamalfatihah@gmail.com.', false);
+ if(isAdmin) loadAll();
 });
-</script>
-</body>
-</html>
+</script></body></html>

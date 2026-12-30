@@ -1,23 +1,18 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Login — D-Growth Mantra Academy</title>
-<meta name="description" content="D-Growth Mantra Academy student login. One payment of ₹999 gives lifetime access to all courses.">
-<style>
-:root{--navy:#01153e;--navy2:#0d2a5c;--orange:#f97316;--orange2:#ea580c;--bg:#f4f6f9;--card:#ffffff;--text:#12294f;--muted:#5b6b82;--line:#dde4ee;--green:#1e8e5a;--red:#c0392b}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Student Login, D-Growth Mantra Academy</title><meta name="description" content="Student login for D-Growth Mantra Academy. Pay ₹999 one time and get all courses for life."><style>:root{--navy:#01153e;--navy2:#0d2a5c;--orange:#f97316;--orange2:#ea580c;--bg:#f4f6f9;--card:#ffffff;--text:#12294f;--muted:#5b6b82;--line:#dde4ee;--green:#1e8e5a;--red:#c0392b}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 a{color:var(--orange2);text-decoration:none}
-#authBox{display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh;background:#fff}
+#authBox{display:grid;grid-template-columns:1.1fr.9fr;min-height:100vh;background:#fff}
 .left{background:linear-gradient(150deg,var(--navy2),var(--navy) 75%);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
 .left img.logo{width:min(340px,90%);height:auto;display:block}
 .left h1{font-size:44px;line-height:1.15;margin:24px 0 14px}.left h1 span{color:#fb923c}
-.left .sub{color:#cdd9ec;font-size:17px;line-height:1.7;max-width:520px}
+.left.sub{color:#cdd9ec;font-size:17px;line-height:1.7;max-width:520px}
 .feats{margin-top:32px;display:grid;gap:14px}
 .feat{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;max-width:540px}
-.feat .ic{font-size:25px}.feat b{display:block;font-size:16px;margin-bottom:3px}.feat p{color:#b9c8de;font-size:14px;line-height:1.55}
+.feat.ic{font-size:25px}.feat b{display:block;font-size:16px;margin-bottom:3px}.feat p{color:#b9c8de;font-size:14px;line-height:1.55}
 .right{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:var(--bg)}
 .formcard{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 32px;box-shadow:0 16px 44px rgba(13,21,38,.10)}
 .badge{display:inline-block;background:#ffedd5;color:#9a3412;font-weight:bold;padding:7px 16px;border-radius:30px;font-size:13px;margin-bottom:18px}
-.formcard h2{font-size:29px;margin-bottom:6px}.formcard .tag{color:var(--muted);line-height:1.65;margin-bottom:20px}
+.formcard h2{font-size:29px;margin-bottom:6px}.formcard.tag{color:var(--muted);line-height:1.65;margin-bottom:20px}
 input,textarea,select{width:100%;padding:14px 15px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:16px;font-family:inherit}
 input:focus,textarea:focus{outline:2px solid #fdba74;border-color:var(--orange)}
 button{padding:14px 22px;border:none;border-radius:12px;background:var(--orange);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
@@ -30,25 +25,25 @@ button.link{background:none;color:var(--orange2);padding:8px;font-size:15px;text
 #dashboard{display:none;grid-template-columns:258px 1fr;min-height:100vh}
 .side{background:var(--navy);color:#fff;padding:28px 18px;position:sticky;top:0;height:100vh;overflow:auto}
 .side img{width:205px;max-width:100%;height:auto;display:block}.side h3{margin:12px 0 4px;font-size:18px}.side h3 span{color:#fb923c}
-.side .wel{color:#a9bcd6;font-size:13px;word-break:break-all;margin-bottom:22px;line-height:1.5}
+.side.wel{color:#a9bcd6;font-size:13px;word-break:break-all;margin-bottom:22px;line-height:1.5}
 .navbtn{display:block;width:100%;text-align:left;background:transparent;color:#dbe6f6;border:1px solid transparent;padding:12px 14px;border-radius:11px;margin:4px 0;font-size:15px;font-weight:normal}
 .navbtn:hover{background:rgba(255,255,255,.07)}
 .navbtn.active{background:#fff;color:var(--navy);font-weight:bold}
 .side #logoutBtn{width:100%;margin-top:18px;background:transparent;border:1.5px solid #5b7396;color:#dbe6f6}
 .main{padding:34px 32px;max-width:1020px;width:100%;margin:0 auto}
-.main h2{font-size:28px;margin-bottom:8px;color:var(--navy)}.main .lead{color:var(--muted);line-height:1.65;margin-bottom:22px}
+.main h2{font-size:28px;margin-bottom:8px;color:var(--navy)}.main.lead{color:var(--muted);line-height:1.65;margin-bottom:22px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 6px 20px rgba(13,21,38,.05)}
-.stat .num{font-size:33px;font-weight:800;color:var(--navy)}.stat p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.5}
-.bar{background:#e6ebf2;border-radius:20px;height:13px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--green));width:0%;transition:width .5s}
+.stat.num{font-size:33px;font-weight:800;color:var(--navy)}.stat p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.5}
+.bar{background:#e6ebf2;border-radius:20px;height:13px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--green));width:0%;transition:width.5s}
 .lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 20px rgba(13,21,38,.05)}
 .lesson h3{font-size:18px;margin-bottom:5px;color:var(--navy)}.lesson p{color:var(--muted);font-size:14px;line-height:1.65}
 .lesson video{width:100%;border-radius:12px;margin-top:12px;background:#000}
 .part{margin-top:16px;color:var(--orange2);font-weight:bold;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.part .pct{color:var(--green)}
+.part.pct{color:var(--green)}
 .progline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--muted)}
 .progline b{color:var(--navy)}
-.lesson .bar{height:9px;flex:1;margin-top:0}
+.lesson.bar{height:9px;flex:1;margin-top:0}
 .sec{display:none}.sec.active{display:block}
 .pill{display:inline-block;padding:4px 13px;border-radius:20px;font-size:13px;font-weight:bold;background:#eef3ea;color:var(--green)}
 .pill.wait{background:#ffedd5;color:#9a3412}
@@ -59,209 +54,31 @@ button.link{background:none;color:var(--orange2);padding:8px;font-size:15px;text
 .hist div{border-top:1px solid var(--line);padding:13px 2px;font-size:15px;line-height:1.6}
 .support a.btn{display:inline-block;padding:13px 26px;border-radius:12px;background:var(--orange);color:#fff;font-weight:bold;margin:8px 8px 8px 0}
 @media(max-width:820px){#authBox{grid-template-columns:1fr}.left{padding:36px 24px}.left h1{font-size:33px}#dashboard{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:24px 16px}}
-</style></head><body>
-<div id="authBox">
- <div class="left">
-  <img class="logo" src="images/logo.png" alt="D-Growth Mantra Academy Logo">
-  <h1>Learn. Grow.<br><span>Build your business.</span></h1>
-  <p class="sub">D-Growth Mantra Academy — practical digital marketing courses with a single lifetime membership. From zero to your first client, step by step.</p>
-  <div class="feats">
-   <div class="feat"><div class="ic">🎓</div><div><b>Practical Courses</b><p>Meta Ads, Instagram, Retailing Products and Network Marketing — lessons based on real work.</p></div></div>
-   <div class="feat"><div class="ic">📊</div><div><b>Automatic Progress</b><p>Your percentage updates automatically as you watch — see how much you have completed and how much remains, all on your dashboard.</p></div></div>
-   <div class="feat"><div class="ic">💰</div><div><b>Referral Earning + Withdrawal</b><p>Earn a confirmed ₹300 commission on every approved sale. Request withdrawals directly from your dashboard.</p></div></div>
-   <div class="feat"><div class="ic">🏆</div><div><b>Certificate</b><p>Download your premium certificate yourself once you complete 100% of the course.</p></div></div>
-  </div>
- </div>
- <div class="right"><div class="formcard">
-  <div id="loginView">
-   <div class="badge">🎓 LIFETIME ACCESS • ₹999 ONLY</div>
-   <h2>Welcome back 👋</h2>
-   <p class="tag">Sign in to your student account and continue learning from where you left off.</p>
-   <input type="email" id="email" placeholder="Email address" autocomplete="email">
-   <input type="password" id="password" placeholder="Password" autocomplete="current-password">
-   <button id="loginBtn" class="full">🔐 Sign In</button>
-   <button id="showSignupBtn" class="full secondary">Create New Account</button>
-   <button id="showResetBtn" class="link">Forgot your password?</button>
-   <div class="msg" id="msg"></div>
-  </div>
-  <div id="signupView" style="display:none">
-   <div class="badge">🎓 NEW STUDENT ACCOUNT</div>
-   <h3>Create New Account</h3>
-   <p class="tag">Complete all the details below. Once your account is created and your payment is confirmed, Samir will approve your access.</p>
-   <input id="suName" placeholder="Full Name *" autocomplete="name">
-   <input type="email" id="suEmail" placeholder="Email address *" autocomplete="email">
-   <input type="tel" id="suMobile" placeholder="Mobile Number (10 digit) *" autocomplete="tel" maxlength="13">
-   <input type="password" id="suPassword" placeholder="Password (minimum 6 characters) *" autocomplete="new-password">
-   <input type="password" id="suConfirm" placeholder="Confirm Password *" autocomplete="new-password">
-   <textarea id="suAddress" rows="2" placeholder="Address *"></textarea>
-   <div class="grid2"><input id="suCity" placeholder="City *"><input id="suState" placeholder="State *"></div>
-   <input id="suPin" placeholder="PIN Code (6 digit) *" maxlength="6" inputmode="numeric">
-   <button id="signupBtn" class="full">✅ Create Account</button>
-   <button id="backLogin1" class="link">Already have an account? Sign in</button>
-   <div class="msg" id="suMsg"></div>
-  </div>
-  <div id="resetView" style="display:none">
-   <div class="badge">🔑 PASSWORD RESET</div>
-   <h3>Forgot Your Password?</h3>
-   <p class="tag">Enter your registered email address. We will send a password reset link to your Gmail — open the link and set a new password.</p>
-   <input type="email" id="resetEmail" placeholder="Registered email address" autocomplete="email">
-   <button id="forgotBtn" class="full">📧 Send Reset Link</button>
-   <button id="backLogin2" class="link">Back to Sign In</button>
-   <div class="msg" id="resetMsg"></div>
-  </div>
-  <p class="small">To get access, message us on WhatsApp:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20I%20would%20like%20to%20join%20D-Growth%20Mantra%20Academy" target="_blank">+91 91380 06121</a> • <a href="index.html">Back to Website</a></p>
- </div></div>
-</div>
-<div id="dashboard">
- <aside class="side">
-  <img src="images/logo.png" alt="D-Growth Mantra Academy">
-  <p class="wel" id="welcome"></p>
-  <button class="navbtn active" data-sec="secDash">🏠 Dashboard</button>
-  <button class="navbtn" data-sec="secCourses">🎓 My Courses</button>
-  <button class="navbtn" data-sec="secFLP">🌐 Network Marketing (FLP)</button>
-  <button class="navbtn" data-sec="secEarn">💰 Earn / Referral</button>
-  <button class="navbtn" data-sec="secWithdraw">💸 Withdrawal</button>
-  <button class="navbtn" data-sec="secCert">🏆 Certificate</button>
-  <button class="navbtn" data-sec="secProfile">👤 Edit Profile</button>
-  <button class="navbtn" data-sec="secReview">⭐ Leave a Review</button>
-  <button class="navbtn" data-sec="secSupport">🆘 Helpline / Support</button>
-  <button id="logoutBtn">Logout</button>
- </aside>
- <main class="main">
-  <section class="sec active" id="secDash">
-   <h2>🏠 Dashboard</h2><p class="lead">Welcome back! Your learning, progress and earnings are all here — updated automatically.</p>
-   <div class="stats">
-    <div class="stat"><div class="num" id="dashPct">0%</div><p>Overall Course Progress<br>(automatic)</p></div>
-    <div class="stat"><div class="num" id="dashDone">0 / 3</div><p>Courses Completed</p></div>
-    <div class="stat"><div class="num" id="dashEarn">₹0</div><p>Commission Earned<br>(₹300 on every sale)</p></div>
-    <div class="stat"><div class="num" id="dashRefs">0</div><p>Referral Sales<br>(approved)</p></div>
-   </div>
-   <div class="lesson"><h3>📊 Overall Progress</h3><p>Your percentage increases automatically as you watch. Your certificate unlocks at 100%.</p>
-   <div style="font-size:36px;font-weight:800;color:var(--navy);margin-top:10px" id="overallPct">0%</div>
-   <div class="progline"><div class="bar"><i id="overallBar"></i></div><span id="overallLeft">100% remaining</span></div></div>
-   <div class="lesson"><h3>🎯 Your Next Step</h3><p id="nextStep">Go to My Courses and begin with the Academy Introduction video.</p></div>
-  </section>
-  <section class="sec" id="secCourses">
-   <h2>🎓 My Courses</h2><p class="lead">Watch the videos — your progress is saved automatically, on this device and in your account. When you sign in again, you will see the same percentage.</p>
-   <div class="lesson" id="cardIntro"><h3>🎬 Academy Introduction <span class="pill wait" data-pill="intro">0% watched</span></h3><p>Begin your academy journey with Samir Thakur — watch this video first.</p>
-    <video controls playsinline preload="metadata" data-vid="intro" src="videos/intro-web.mp4"></video>
-    <div class="progline"><div class="bar"><i data-bar="intro"></i></div><b data-pct="intro">0%</b></div></div>
-   <div class="lesson" id="cardRetailing"><h3>🛍️ Retailing Products Course <span class="pill wait" data-pill="retailing">0% watched</span></h3><p>The complete Retailing Products course — in 8 parts. Watch them one by one; the percentage for each part is added automatically.</p>
-    <div id="retailingParts"></div>
-    <div class="progline"><div class="bar"><i data-bar="retailing"></i></div><b data-pct="retailing">0%</b></div></div>
-   <div id="lessons"></div>
-  </section>
-  <section class="sec" id="secFLP">
-   <h2>🌐 Network Marketing (FLP)</h2><p class="lead">Find special Forever Living Products network marketing training here.</p>
-   <div class="lesson"><h3>🎯 Closing Recording <span class="pill wait" data-pill="closing">0% watched</span></h3><p>Learn how to close prospects confidently in FLP network marketing.</p>
-    <video controls playsinline preload="metadata" data-vid="closing" src="videos/closing-recording.mp4"></video>
-    <div class="progline"><div class="bar"><i data-bar="closing"></i></div><b data-pct="closing">0%</b></div></div>
-  </section>
-  <section class="sec" id="secEarn">
-   <h2>💰 Earn / Referral</h2><p class="lead">Learn and earn. Share your referral link with your friends — when someone joins through your link for ₹999 and is approved, you will receive a <b>confirmed ₹300 commission on every sale</b>.</p>
-   <div class="stats">
-    <div class="stat"><div class="num" id="earnRefs">0</div><p>Approved Referral Sales</p></div>
-    <div class="stat"><div class="num" id="earnTotal">₹0</div><p>Total Commission Earned</p></div>
-    <div class="stat"><div class="num" id="earnAvail">₹0</div><p>Available for Withdrawal</p></div>
-   </div>
-   <div class="lesson"><h3>🔗 My Referral Link</h3><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary full">🔗 Copy Referral Link</button>
-   <p style="margin-top:14px">As soon as your commission is available, you can request it from the <b>💸 Withdrawal</b> section — our team will process the payment after your request.</p></div>
-  </section>
-  <section class="sec" id="secWithdraw">
-   <h2>💸 Withdrawal</h2><p class="lead"><b>A confirmed ₹300 commission on every approved sale.</b> When your commission is available, request a withdrawal here — our team will transfer the payment to your UPI after your request.</p>
-   <div class="stats">
-    <div class="stat"><div class="num" id="wdAvail">₹0</div><p>Available Balance</p></div>
-    <div class="stat"><div class="num" id="wdPaid">₹0</div><p>Withdrawn So Far</p></div>
-    <div class="stat"><div class="num" id="wdPending">₹0</div><p>Pending Request</p></div>
-   </div>
-   <div class="lesson"><h3>💸 Request a Withdrawal</h3>
-    <input id="wdName" placeholder="Your name">
-    <input id="wdUpi" placeholder="UPI ID or mobile number (for payment)">
-    <input id="wdAmount" type="number" min="1" placeholder="Amount (₹)">
-    <button id="wdBtn" class="full">💸 Submit Withdrawal Request</button>
-    <div class="msg" id="wdMsg"></div>
-    <p style="margin-top:8px">Your request will appear in the admin panel as soon as it is submitted. Once payment is made, the status here will change to <b>Paid ✅</b>.</p>
-   </div>
-   <div class="lesson hist"><h3>🧾 My Withdrawal Requests</h3><div id="wdHistory"><p>No requests yet.</p></div></div>
-  </section>
-  <section class="sec" id="secCert">
-   <h2>🏆 Certificate</h2><p class="lead">Once you complete 100% of all videos, your premium certificate will be available to download here, dated that day. Current progress: <b id="certPct">0%</b></p>
-   <div class="lesson"><h3>✍️ Name on Certificate</h3>
-    <input id="certNameInput" placeholder="Enter your full name (as it should appear on the certificate)">
-    <button id="certPreviewBtn" class="secondary full">🏆 Preview Certificate</button>
-    <canvas id="certCanvas" width="1600" height="1131" style="display:none"></canvas>
-    <button id="certDownloadBtn" class="full">⬇️ Download Certificate (at 100%)</button>
-    <div class="msg" id="certMsg"></div>
-   </div>
-  </section>
-  <section class="sec" id="secProfile">
-   <h2>👤 Edit Profile</h2><p class="lead">Keep your details accurate — this full name will appear on your certificate, and these details will be used for payments and withdrawals.</p>
-   <div class="lesson"><h3>👤 My Details</h3>
-    <input id="pfName" placeholder="Full Name">
-    <input id="pfEmail" placeholder="Email" readonly>
-    <input type="tel" id="pfMobile" placeholder="Mobile Number (10 digit)" maxlength="13">
-    <textarea id="pfAddress" rows="2" placeholder="Address"></textarea>
-    <div class="grid2"><input id="pfCity" placeholder="City"><input id="pfState" placeholder="State"></div>
-    <input id="pfPin" placeholder="PIN Code (6 digit)" maxlength="6" inputmode="numeric">
-    <button id="pfSaveBtn" class="full">💾 Save Profile</button>
-    <div class="msg" id="pfMsg"></div>
-   </div>
-  </section>
-  <section class="sec" id="secReview">
-   <h2>⭐ Leave a Review</h2><p class="lead">How has your academy experience been? Share your review — it will appear on the website homepage and help new students make the right decision.</p>
-   <div class="lesson"><h3>⭐ Your Rating</h3>
-    <div class="stars" id="starRow">
-     <button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button>
-    </div>
-    <input id="reviewName" placeholder="Your name">
-    <textarea id="reviewText" rows="4" placeholder="Share your experience — what you learned and what you liked most..."></textarea>
-    <button id="reviewBtn" class="full">⭐ Submit Review</button>
-    <div class="msg" id="reviewMsg"></div>
-   </div>
-  </section>
-  <section class="sec support" id="secSupport">
-   <h2>🆘 Helpline / Support</h2><p class="lead">If you face any issue — with access, payment, videos or understanding a course — describe your problem here and send it to us. Our team will contact you.</p>
-   <div class="lesson"><h3>📩 Report a Problem</h3>
-    <input id="supSubject" placeholder="Subject of the problem (e.g. video is not playing)">
-    <textarea id="supText" rows="4" placeholder="Describe your problem in detail..."></textarea>
-    <button id="supBtn" class="full">📩 Submit Problem</button>
-    <div class="msg" id="supMsg"></div>
-   </div>
-   <div class="lesson"><h3>📞 Talk to Us Directly</h3>
-   <a class="btn" href="https://wa.me/919138006121" target="_blank">💬 WhatsApp: +91 91380 06121</a>
-   <a class="btn" href="mailto:teamalfatihah@gmail.com">📧 teamalfatihah@gmail.com</a>
-   <p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/beyondlagacy/" target="_blank">@beyondlagacy</a></p></div>
-  </section>
- </main>
-</div>
-<script>
-document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.getElementById(b.dataset.sec).classList.add('active');window.scrollTo(0,0);});
+</style></head><body><div id="authBox"><div class="left"><img class="logo" src="images/logo.png" alt="D-Growth Mantra Academy Logo"><h1>Learn. Grow.<br><span>Build your business.</span></h1><p class="sub">Practical digital marketing courses with one lifetime membership. Start from zero and reach your first client, step by step.</p><div class="feats"><div class="feat"><div><b>Practical Courses</b><p>Meta Ads, Instagram, Retailing Products and Network Marketing. All lessons are based on real work.</p></div></div><div class="feat"><div><b>Automatic Progress</b><p>Your percentage will update automatically as you watch. You can see how much you have completed and how much is left.</p></div></div><div class="feat"><div><b>Referral Earning + Withdrawal</b><p>Earn ₹300 commission on every approved sale. You can request withdrawal from your dashboard.</p></div></div><div class="feat"><div><b>Certificate</b><p>Download your certificate yourself after you complete 100% of the course.</p></div></div></div></div><div class="right"><div class="formcard"><div id="loginView"><div class="badge">Lifetime Access. Only ₹999</div><h2>Welcome Back</h2><p class="tag">Sign in to your account and continue your learning.</p><input type="email" id="email" placeholder="Email address" autocomplete="email"><input type="password" id="password" placeholder="Password" autocomplete="current-password"><button id="loginBtn" class="full">Sign In</button><button id="showSignupBtn" class="full secondary">Create Account</button><button id="showResetBtn" class="link">Forgot your password?</button><div class="msg" id="msg"></div></div><div id="signupView" style="display:none"><div class="badge">New Student Account</div><h3>Create Account</h3><p class="tag">Fill all the details below. After your payment is confirmed, Samir will approve your account.</p><input id="suName" placeholder="Full Name *" autocomplete="name"><input type="email" id="suEmail" placeholder="Email address *" autocomplete="email"><input type="tel" id="suMobile" placeholder="Mobile Number (10 digit) *" autocomplete="tel" maxlength="13"><input type="password" id="suPassword" placeholder="Password (at least 6 characters) *" autocomplete="new-password"><input type="password" id="suConfirm" placeholder="Confirm Password *" autocomplete="new-password"><textarea id="suAddress" rows="2" placeholder="Address *"></textarea><div class="grid2"><input id="suCity" placeholder="City *"><input id="suState" placeholder="State *"></div><input id="suPin" placeholder="PIN Code (6 digit) *" maxlength="6" inputmode="numeric"><button id="signupBtn" class="full">Create Account</button><button id="backLogin1" class="link">Already have an account? Sign In</button><div class="msg" id="suMsg"></div></div><div id="resetView" style="display:none"><div class="badge">Password Reset</div><h3>Forgot Your Password?</h3><p class="tag">Enter your registered email. We will send a password reset link to your Gmail. Open the link and set a new password.</p><input type="email" id="resetEmail" placeholder="Registered email address" autocomplete="email"><button id="forgotBtn" class="full">Send Reset Link</button><button id="backLogin2" class="link">Back to Sign In</button><div class="msg" id="resetMsg"></div></div><p class="small">For access, message us on WhatsApp:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20I%20would%20like%20to%20join%20D-Growth%20Mantra%20Academy" target="_blank">+91 91380 06121</a>• <a href="index.html">Back to Website</a></p></div></div></div><div id="dashboard"><aside class="side"><img src="images/logo.png" alt="D-Growth Mantra Academy"><p class="wel" id="welcome"></p><button class="navbtn active" data-sec="secDash">Dashboard</button><button class="navbtn" data-sec="secCourses">My Courses</button><button class="navbtn" data-sec="secFLP">Network Marketing (FLP)</button><button class="navbtn" data-sec="secEarn">Earn / Referral</button><button class="navbtn" data-sec="secWithdraw">Withdrawal</button><button class="navbtn" data-sec="secCert">Certificate</button><button class="navbtn" data-sec="secProfile">Edit Profile</button><button class="navbtn" data-sec="secReview">Give a Review</button><button class="navbtn" data-sec="secSupport">Helpline and Support</button><button id="logoutBtn">Logout</button></aside><main class="main"><section class="sec active" id="secDash"><h2>Dashboard</h2><p class="lead">Welcome back. Your learning, progress and earnings are all here.</p><div class="stats"><div class="stat"><div class="num" id="dashPct">0%</div><p>Total Course Progress</p></div><div class="stat"><div class="num" id="dashDone">0 / 3</div><p>Courses Completed</p></div><div class="stat"><div class="num" id="dashEarn">₹0</div><p>Commission Earned</p></div><div class="stat"><div class="num" id="dashRefs">0</div><p>Referral Sales</p></div></div><div class="lesson"><h3>Your Progress</h3><p>Your percentage will increase as you watch the videos. Your certificate will open at 100%.</p><div style="font-size:36px;font-weight:800;color:var(--navy);margin-top:10px" id="overallPct">0%</div><div class="progline"><div class="bar"><i id="overallBar"></i></div><span id="overallLeft">100% remaining</span></div></div><div class="lesson"><h3>Your Next Step</h3><p id="nextStep">Go to My Courses and start with the Academy Introduction video.</p></div></section><section class="sec" id="secCourses"><h2>My Courses</h2><p class="lead">Watch the videos. Your progress will be saved automatically. When you sign in again, you will see the same percentage.</p><div class="lesson" id="cardIntro"><h3>Academy Introduction <span class="pill wait" data-pill="intro">0% watched</span></h3><p>Start your academy journey with Samir Thakur. Watch this video first.</p><video controls playsinline preload="metadata" data-vid="intro" src="videos/intro-web.mp4"></video><div class="progline"><div class="bar"><i data-bar="intro"></i></div><b data-pct="intro">0%</b></div></div><div class="lesson" id="cardRetailing"><h3>Retailing Products Course <span class="pill wait" data-pill="retailing">0% watched</span></h3><p>This is the full Retailing Products course in 8 parts. Watch one part at a time. Your percentage will update automatically.</p><div id="retailingParts"></div><div class="progline"><div class="bar"><i data-bar="retailing"></i></div><b data-pct="retailing">0%</b></div></div><div id="lessons"></div></section><section class="sec" id="secFLP"><h2>Network Marketing (FLP)</h2><p class="lead">Here you will get special training for Forever Living Products network marketing.</p><div class="lesson"><h3>Closing Recording <span class="pill wait" data-pill="closing">0% watched</span></h3><p>Learn how to close with confidence in FLP network marketing.</p><video controls playsinline preload="metadata" data-vid="closing" src="videos/closing-recording.mp4"></video><div class="progline"><div class="bar"><i data-bar="closing"></i></div><b data-pct="closing">0%</b></div></div></section><section class="sec" id="secEarn"><h2>Earn / Referral</h2><p class="lead">Learn and earn. Share your referral link with your friends. When someone joins from your link and is approved, you will get <b>₹300 commission on every sale</b>.</p><div class="stats"><div class="stat"><div class="num" id="earnRefs">0</div><p>Approved Sales</p></div><div class="stat"><div class="num" id="earnTotal">₹0</div><p>Total Commission</p></div><div class="stat"><div class="num" id="earnAvail">₹0</div><p>Available to Withdraw</p></div></div><div class="lesson"><h3>My Referral Link</h3><input id="refLink" readonly style="text-align:center"><button id="copyRef" class="secondary full">Copy Referral Link</button><p style="margin-top:14px">When your commission is available, request it from the <b>Withdrawal</b> section. Our team will send your payment.</p></div></section><section class="sec" id="secWithdraw"><h2>Withdrawal</h2><p class="lead"><b>You get ₹300 commission on every approved sale.</b> When your commission is available, request a withdrawal here. Our team will send the payment to your UPI.</p><div class="stats"><div class="stat"><div class="num" id="wdAvail">₹0</div><p>Available Balance</p></div><div class="stat"><div class="num" id="wdPaid">₹0</div><p>Total Withdrawn</p></div><div class="stat"><div class="num" id="wdPending">₹0</div><p>Pending Amount</p></div></div><div class="lesson"><h3>Request Withdrawal</h3><input id="wdName" placeholder="Your name"><input id="wdUpi" placeholder="UPI ID or mobile number"><input id="wdAmount" type="number" min="1" placeholder="Amount (₹)"><button id="wdBtn" class="full">Send Withdrawal Request</button><div class="msg" id="wdMsg"></div><p style="margin-top:8px">After you send the request, our team will check it. After payment, the status here will show <b>Paid</b>.</p></div><div class="lesson hist"><h3>My Withdrawal Requests</h3><div id="wdHistory"><p>No requests yet.</p></div></div></section><section class="sec" id="secCert"><h2>Certificate</h2><p class="lead">Complete 100% of all videos to download your certificate. Your current progress is <b id="certPct">0%</b></p><div class="lesson"><h3>Name on Certificate</h3><input id="certNameInput" placeholder="Enter your full name for the certificate"><button id="certPreviewBtn" class="secondary full">Preview Certificate</button><canvas id="certCanvas" width="1600" height="1131" style="display:none"></canvas><button id="certDownloadBtn" class="full">Download Certificate</button><div class="msg" id="certMsg"></div></div></section><section class="sec" id="secProfile"><h2>Edit Profile</h2><p class="lead">Please keep your details correct. This name will come on your certificate. These details will be used for payment and withdrawal.</p><div class="lesson"><h3>My Details</h3><input id="pfName" placeholder="Full Name"><input id="pfEmail" placeholder="Email" readonly><input type="tel" id="pfMobile" placeholder="Mobile Number (10 digit)" maxlength="13"><textarea id="pfAddress" rows="2" placeholder="Address"></textarea><div class="grid2"><input id="pfCity" placeholder="City"><input id="pfState" placeholder="State"></div><input id="pfPin" placeholder="PIN Code (6 digit)" maxlength="6" inputmode="numeric"><button id="pfSaveBtn" class="full">Save Profile</button><div class="msg" id="pfMsg"></div></div></section><section class="sec" id="secReview"><h2>Give a Review</h2><p class="lead">How was your experience in the academy? Please share your review. It will show on our website and help new students.</p><div class="lesson"><h3>Your Rating</h3><div class="stars" id="starRow"><button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button></div><input id="reviewName" placeholder="Your name"><textarea id="reviewText" rows="4" placeholder="Write your experience. What did you learn? What did you like most?"></textarea><button id="reviewBtn" class="full">Send Review</button><div class="msg" id="reviewMsg"></div></div></section><section class="sec support" id="secSupport"><h2>Helpline and Support</h2><p class="lead">If you have any problem with access, payment or videos, write it here and send it to us. Our team will contact you.</p><div class="lesson"><h3>Write Your Problem</h3><input id="supSubject" placeholder="Problem title. Example: Video is not playing"><textarea id="supText" rows="4" placeholder="Write your problem in detail."></textarea><button id="supBtn" class="full">Send Problem</button><div class="msg" id="supMsg"></div></div><div class="lesson"><h3>Talk to Us</h3><a class="btn" href="https://wa.me/919138006121" target="_blank">WhatsApp: +91 91380 06121</a><a class="btn" href="mailto:teamalfatihah@gmail.com">Email: teamalfatihah@gmail.com</a><p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/beyondlagacy/" target="_blank">@beyondlagacy</a></p></div></section></main></div><script>document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.getElementById(b.dataset.sec).classList.add('active');window.scrollTo(0,0);});
 // Build retailing parts
 (function(){var w=document.getElementById('retailingParts');for(var i=1;i<=8;i++){var d=document.createElement('div');d.innerHTML='<p class="part"><span>Part '+i+'</span><span class="pct" data-pct="retail'+i+'">0% watched</span></p><video controls playsinline preload="metadata" data-vid="retail'+i+'" src="videos/retailing-products-part'+i+'.mp4"></video>';w.appendChild(d);}})();
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+</script><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
-  authDomain: "alfatihah-academy-1c760.firebaseapp.com",
-  projectId: "alfatihah-academy-1c760",
-  storageBucket: "alfatihah-academy-1c760.firebasestorage.app",
-  messagingSenderId: "261099316317",
-  appId: "1:261099316317:web:db7d115f7e2d1bf0cb99b4"
+ apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
+ authDomain: "alfatihah-academy-1c760.firebaseapp.com",
+ projectId: "alfatihah-academy-1c760",
+ storageBucket: "alfatihah-academy-1c760.firebasestorage.app",
+ messagingSenderId: "261099316317",
+ appId: "1:261099316317:web:db7d115f7e2d1bf0cb99b4"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const UPCOMING = [
-  ["📈 Meta Ads Mastery — Beginner to Client","Lessons coming soon — included in your lifetime access."],
-  ["📸 Instagram Mastery","Coming soon — included in your lifetime access."],
-  ["🌐 Social Media Marketing","Coming soon — included in your lifetime access."],
-  ["🛒 Dropshipping","Coming soon — included in your lifetime access."],
-  ["👍 Facebook Ads","Coming soon — included in your lifetime access."],
-  ["🤝 Network Marketing Like A Pro","Coming soon — included in your lifetime access."],
-  ["🔮 Future Courses","Every new course we launch will also be available here free of charge."]
+ [" Meta Ads Mastery, Beginner to Client","Lessons are coming soon. This course is included in your lifetime access."],
+ [" Instagram Mastery","Coming soon. This course is included in your lifetime access."],
+ [" Social Media Marketing","Coming soon. This course is included in your lifetime access."],
+ [" Dropshipping","Coming soon. This course is included in your lifetime access."],
+ [" Facebook Ads","Coming soon. This course is included in your lifetime access."],
+ [" Network Marketing Like A Pro","Coming soon. This course is included in your lifetime access."],
+ [" Future Courses","Every new course will also be free here for you."]
 ];
 const VIDS = ['intro','retail1','retail2','retail3','retail4','retail5','retail6','retail7','retail8','closing'];
 const _ref=new URLSearchParams(location.search).get('ref'); if(_ref) localStorage.setItem('aa-ref',_ref);
@@ -269,206 +86,206 @@ const msg = document.getElementById('msg');
 let currentUser = null;
 let progress = {}; // {vid:{pos,dur,pct}}
 let earn = {refs:0,total:0,paid:0,pending:0,avail:0};
-function show(text, ok){ msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function show(text, ok){ msg.textContent = text; msg.className = 'msg ' + (ok? 'ok' : 'err'); }
 function creds(){ return [document.getElementById('email').value.trim(), document.getElementById('password').value]; }
-document.getElementById('loginBtn').onclick = async () => {
-  const [email, password] = creds();
-  if(!email || !password) return show('Please enter both your email and password.', false);
-  try { await signInWithEmailAndPassword(auth, email, password); show('Login successful! 🎉', true); }
-  catch(e){ show('Login failed — please check your email and password, or create a new account.', false); }
+document.getElementById('loginBtn').onclick = async () =>{
+ const [email, password] = creds();
+ if(!email ||!password) return show('Please enter your email and password.', false);
+ try { await signInWithEmailAndPassword(auth, email, password); show('Login successful.', true); }
+ catch(e){ show('Login failed. Please check your email and password, or create a new account.', false); }
 };
 function showView(v){
-  ['loginView','signupView','resetView'].forEach(id=>document.getElementById(id).style.display = id===v ? 'block' : 'none');
+ ['loginView','signupView','resetView'].forEach(id=>document.getElementById(id).style.display = id===v? 'block' : 'none');
 }
-document.getElementById('showSignupBtn').onclick = () => showView('signupView');
-document.getElementById('showResetBtn').onclick = () => { document.getElementById('resetEmail').value = document.getElementById('email').value.trim(); showView('resetView'); };
-document.getElementById('backLogin1').onclick = () => showView('loginView');
-document.getElementById('backLogin2').onclick = () => showView('loginView');
+document.getElementById('showSignupBtn').onclick = () =>showView('signupView');
+document.getElementById('showResetBtn').onclick = () =>{ document.getElementById('resetEmail').value = document.getElementById('email').value.trim(); showView('resetView'); };
+document.getElementById('backLogin1').onclick = () =>showView('loginView');
+document.getElementById('backLogin2').onclick = () =>showView('loginView');
 let pendingSignup = null;
-document.getElementById('signupBtn').onclick = async () => {
-  const m = document.getElementById('suMsg');
-  const fail = t => { m.textContent=t; m.className='msg err'; };
-  const name = document.getElementById('suName').value.trim();
-  const email = document.getElementById('suEmail').value.trim();
-  const mobile = document.getElementById('suMobile').value.replace(/\D/g,'').slice(-10);
-  const password = document.getElementById('suPassword').value;
-  const confirm = document.getElementById('suConfirm').value;
-  const address = document.getElementById('suAddress').value.trim();
-  const city = document.getElementById('suCity').value.trim();
-  const state = document.getElementById('suState').value.trim();
-  const pincode = document.getElementById('suPin').value.trim();
-  if(name.length < 3) return fail('Please enter your full name.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.');
-  if(mobile.length !== 10) return fail('Please enter a 10-digit mobile number.');
-  if(password.length < 6) return fail('Your password must be at least 6 characters long.');
-  if(password !== confirm) return fail('Password and Confirm Password do not match.');
-  if(!address || !city || !state) return fail('Please complete Address, City and State.');
-  if(!/^\d{6}$/.test(pincode)) return fail('Please enter a 6-digit PIN code.');
-  pendingSignup = { name, mobile, address, city, state, pincode };
-  try {
-    const cred = await createUserWithEmailAndPassword(auth, email, password);
-    await setDoc(doc(db,'students',cred.user.uid), { email, name, mobile, address, city, state, pincode, status:'pending', createdAt:Date.now(), referredBy: localStorage.getItem('aa-ref') || '' }, { merge:true });
-    m.textContent = 'Account created successfully 🎉 After payment, Samir will approve your access and your dashboard will open.';
-    m.className = 'msg ok';
-  } catch(e){
-    pendingSignup = null;
-    fail('Account could not be created — this email may already be registered. Try signing in, or use a different email.');
-  }
+document.getElementById('signupBtn').onclick = async () =>{
+ const m = document.getElementById('suMsg');
+ const fail = t =>{ m.textContent=t; m.className='msg err'; };
+ const name = document.getElementById('suName').value.trim();
+ const email = document.getElementById('suEmail').value.trim();
+ const mobile = document.getElementById('suMobile').value.replace(/\D/g,'').slice(-10);
+ const password = document.getElementById('suPassword').value;
+ const confirm = document.getElementById('suConfirm').value;
+ const address = document.getElementById('suAddress').value.trim();
+ const city = document.getElementById('suCity').value.trim();
+ const state = document.getElementById('suState').value.trim();
+ const pincode = document.getElementById('suPin').value.trim();
+ if(name.length < 3) return fail('Please enter your full name.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.');
+ if(mobile.length!== 10) return fail('Please enter a 10-digit mobile number.');
+ if(password.length < 6) return fail('Your password should be at least 6 characters.');
+ if(password!== confirm) return fail('Both passwords do not match.');
+ if(!address ||!city ||!state) return fail('Please fill Address, City and State.');
+ if(!/^\d{6}$/.test(pincode)) return fail('Please enter a 6-digit PIN code.');
+ pendingSignup = { name, mobile, address, city, state, pincode };
+ try {
+  const cred = await createUserWithEmailAndPassword(auth, email, password);
+  await setDoc(doc(db,'students',cred.user.uid), { email, name, mobile, address, city, state, pincode, status:'pending', createdAt:Date.now(), referredBy: localStorage.getItem('aa-ref') || '' }, { merge:true });
+  m.textContent = 'Your account is created. After payment, Samir will approve your account and your dashboard will open.';
+  m.className = 'msg ok';
+ } catch(e){
+  pendingSignup = null;
+  fail('Account could not be created. This email may already be registered. Please sign in, or use another email.');
+ }
 };
-document.getElementById('forgotBtn').onclick = async () => {
-  const m = document.getElementById('resetMsg');
-  const email = document.getElementById('resetEmail').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent='Please enter a valid registered email address.'; m.className='msg err'; return; }
-  try {
-    await sendPasswordResetEmail(auth, email);
-    m.textContent = 'A password reset link has been sent to your Gmail 📧 Check your inbox (and spam folder), open the link, set a new password, then sign in here.';
-    m.className = 'msg ok';
-  } catch(e){ m.textContent='The reset link could not be sent — please check that you entered the correct email.'; m.className='msg err'; }
+document.getElementById('forgotBtn').onclick = async () =>{
+ const m = document.getElementById('resetMsg');
+ const email = document.getElementById('resetEmail').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ m.textContent='Please enter your registered email.'; m.className='msg err'; return; }
+ try {
+  await sendPasswordResetEmail(auth, email);
+  m.textContent = 'We have sent a password reset link to your Gmail. Please check your inbox and spam folder. Open the link, set a new password, and sign in again.';
+  m.className = 'msg ok';
+ } catch(e){ m.textContent='We could not send the reset link. Please check your email and try again.'; m.className='msg err'; }
 };
-document.getElementById('logoutBtn').onclick = () => signOut(auth);
+document.getElementById('logoutBtn').onclick = () =>signOut(auth);
 
 /* ---------- Automatic video progress ---------- */
-function pKey(){ return 'aa-video-progress-' + (currentUser ? currentUser.uid : 'guest'); }
+function pKey(){ return 'aa-video-progress-' + (currentUser? currentUser.uid : 'guest'); }
 function loadLocal(){ try{ progress = JSON.parse(localStorage.getItem(pKey()) || '{}'); }catch(e){ progress = {}; } }
 let saveTimer = null;
 function saveProgress(){
-  localStorage.setItem(pKey(), JSON.stringify(progress));
-  if(!currentUser) return;
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    try{ await setDoc(doc(db,'students',currentUser.uid), { progress: progress, progressUpdatedAt: Date.now() }, { merge:true }); }catch(e){}
-  }, 2500);
+ localStorage.setItem(pKey(), JSON.stringify(progress));
+ if(!currentUser) return;
+ clearTimeout(saveTimer);
+ saveTimer = setTimeout(async () =>{
+  try{ await setDoc(doc(db,'students',currentUser.uid), { progress: progress, progressUpdatedAt: Date.now() }, { merge:true }); }catch(e){}
+ }, 2500);
 }
-function vidPct(id){ const p = progress[id]; return p && p.dur ? Math.min(100, Math.round(p.pos / p.dur * 100)) : 0; }
+function vidPct(id){ const p = progress[id]; return p && p.dur? Math.min(100, Math.round(p.pos / p.dur * 100)) : 0; }
 function groupPct(ids){
-  let pos=0, dur=0;
-  ids.forEach(id=>{ const p=progress[id]; if(p && p.dur){ pos+=Math.min(p.pos,p.dur); dur+=p.dur; } });
-  return dur ? Math.min(100, Math.round(pos/dur*100)) : 0;
+ let pos=0, dur=0;
+ ids.forEach(id=>{ const p=progress[id]; if(p && p.dur){ pos+=Math.min(p.pos,p.dur); dur+=p.dur; } });
+ return dur? Math.min(100, Math.round(pos/dur*100)) : 0;
 }
 function overallPct(){ return groupPct(VIDS); }
 function paintProgress(){
-  VIDS.forEach(id=>{
-    const pct = vidPct(id);
-    document.querySelectorAll('[data-pct="'+id+'"]').forEach(el=>el.textContent = pct + '% watched');
+ VIDS.forEach(id=>{
+  const pct = vidPct(id);
+  document.querySelectorAll('[data-pct="'+id+'"]').forEach(el=>el.textContent = pct + '% watched');
+ });
+ const groups = { intro:['intro'], retailing:['retail1','retail2','retail3','retail4','retail5','retail6','retail7','retail8'], closing:['closing'] };
+ let doneCourses = 0;
+ Object.keys(groups).forEach(g=>{
+  const pct = groupPct(groups[g]);
+  if(pct >= 100) doneCourses++;
+  document.querySelectorAll('[data-bar="'+g+'"]').forEach(el=>el.style.width = pct + '%');
+  document.querySelectorAll('[data-pct="'+g+'"]').forEach(el=>el.textContent = pct + '%');
+  document.querySelectorAll('[data-pill="'+g+'"]').forEach(el=>{
+   el.textContent = pct >= 100? 'Completed' : pct + '% watched';
+   el.className = 'pill' + (pct >= 100? '' : ' wait');
   });
-  const groups = { intro:['intro'], retailing:['retail1','retail2','retail3','retail4','retail5','retail6','retail7','retail8'], closing:['closing'] };
-  let doneCourses = 0;
-  Object.keys(groups).forEach(g=>{
-    const pct = groupPct(groups[g]);
-    if(pct >= 100) doneCourses++;
-    document.querySelectorAll('[data-bar="'+g+'"]').forEach(el=>el.style.width = pct + '%');
-    document.querySelectorAll('[data-pct="'+g+'"]').forEach(el=>el.textContent = pct + '%');
-    document.querySelectorAll('[data-pill="'+g+'"]').forEach(el=>{
-      el.textContent = pct >= 100 ? '✅ Fully watched' : pct + '% watched';
-      el.className = 'pill' + (pct >= 100 ? '' : ' wait');
-    });
-  });
-  const overall = overallPct();
-  document.getElementById('overallPct').textContent = overall + '%';
-  document.getElementById('overallBar').style.width = overall + '%';
-  document.getElementById('overallLeft').textContent = (100-overall) + '% remaining';
-  document.getElementById('dashPct').textContent = overall + '%';
-  document.getElementById('dashDone').textContent = doneCourses + ' / 3';
-  document.getElementById('certPct').textContent = overall + '%';
-  const next = document.getElementById('nextStep');
-  if(overall >= 100) next.innerHTML = '🎉 All videos completed! Download your certificate from the Certificate section.';
-  else if(vidPct('intro') < 100) next.innerHTML = '🎬 First, complete the <b>Academy Introduction</b> video (' + vidPct('intro') + '% completed).';
-  else if(groupPct(groups.retailing) < 100) next.innerHTML = '🛍️ Continue the <b>Retailing Products Course</b> — you have completed ' + groupPct(groups.retailing) + '% so far.';
-  else next.innerHTML = '🎯 Watch the <b>FLP Closing Recording</b> — ' + vidPct('closing') + '% completed, then the certificate is yours!';
+ });
+ const overall = overallPct();
+ document.getElementById('overallPct').textContent = overall + '%';
+ document.getElementById('overallBar').style.width = overall + '%';
+ document.getElementById('overallLeft').textContent = (100-overall) + '% remaining';
+ document.getElementById('dashPct').textContent = overall + '%';
+ document.getElementById('dashDone').textContent = doneCourses + ' / 3';
+ document.getElementById('certPct').textContent = overall + '%';
+ const next = document.getElementById('nextStep');
+ if(overall >= 100) next.innerHTML = 'All videos are completed. Please download your certificate from the Certificate section.';
+ else if(vidPct('intro') < 100) next.innerHTML = 'First, complete the <b>Academy Introduction</b>video (' + vidPct('intro') + '% completed).';
+ else if(groupPct(groups.retailing) < 100) next.innerHTML = 'Continue the <b>Retailing Products Course</b>. You have completed ' + groupPct(groups.retailing) + '% till now.';
+ else next.innerHTML = 'Watch the <b>FLP Closing Recording</b>. ' + vidPct('closing') + '% completed. Then you will get your certificate.';
 }
 function bindVideos(){
-  document.querySelectorAll('video[data-vid]').forEach(v=>{
-    const id = v.dataset.vid;
-    v.addEventListener('loadedmetadata', ()=>{
-      if(!progress[id]) progress[id] = {pos:0, dur:v.duration||0};
-      if(v.duration) progress[id].dur = v.duration;
-      // Resume from where the student left off, if partway through
-      const saved = progress[id].pos || 0;
-      if(saved > 5 && v.duration && saved < v.duration - 5){ try{ v.currentTime = saved; }catch(e){} }
-      paintProgress();
-    });
-    v.addEventListener('timeupdate', ()=>{
-      if(!v.duration) return;
-      const cur = progress[id] || {pos:0, dur:v.duration};
-      cur.dur = v.duration;
-      if(v.currentTime > cur.pos) cur.pos = v.currentTime;
-      progress[id] = cur;
-      paintProgress();
-      saveProgress();
-    });
-    v.addEventListener('ended', ()=>{
-      if(v.duration){ progress[id] = {pos:v.duration, dur:v.duration}; paintProgress(); saveProgress(); }
-    });
+ document.querySelectorAll('video[data-vid]').forEach(v=>{
+  const id = v.dataset.vid;
+  v.addEventListener('loadedmetadata', ()=>{
+   if(!progress[id]) progress[id] = {pos:0, dur:v.duration||0};
+   if(v.duration) progress[id].dur = v.duration;
+   // Resume from where the student left off, if partway through
+   const saved = progress[id].pos || 0;
+   if(saved >5 && v.duration && saved < v.duration - 5){ try{ v.currentTime = saved; }catch(e){} }
+   paintProgress();
   });
+  v.addEventListener('timeupdate', ()=>{
+   if(!v.duration) return;
+   const cur = progress[id] || {pos:0, dur:v.duration};
+   cur.dur = v.duration;
+   if(v.currentTime >cur.pos) cur.pos = v.currentTime;
+   progress[id] = cur;
+   paintProgress();
+   saveProgress();
+  });
+  v.addEventListener('ended', ()=>{
+   if(v.duration){ progress[id] = {pos:v.duration, dur:v.duration}; paintProgress(); saveProgress(); }
+  });
+ });
 }
 function renderUpcoming(){
-  const wrap = document.getElementById('lessons');
-  wrap.innerHTML = '';
-  UPCOMING.forEach(c=>{
-    const div = document.createElement('div');
-    div.className = 'lesson';
-    div.innerHTML = '<h3>' + c[0] + ' <span class="pill wait">Coming Soon</span></h3><p>' + c[1] + '</p>';
-    wrap.appendChild(div);
-  });
+ const wrap = document.getElementById('lessons');
+ wrap.innerHTML = '';
+ UPCOMING.forEach(c=>{
+  const div = document.createElement('div');
+  div.className = 'lesson';
+  div.innerHTML = '<h3>' + c[0] + ' <span class="pill wait">Coming Soon</span></h3><p>' + c[1] + '</p>';
+  wrap.appendChild(div);
+ });
 }
 
 /* ---------- Referral / earning / withdrawal ---------- */
 function setRef(){ const el=document.getElementById('refLink'); if(el&&currentUser) el.value=location.origin+location.pathname.replace('login.html','index.html')+'?ref='+currentUser.uid; }
-document.getElementById('copyRef').onclick=()=>{const el=document.getElementById('refLink');el.select();if(navigator.clipboard) navigator.clipboard.writeText(el.value);alert('Referral link copied! A confirmed ₹300 commission on every approved sale 💰');};
+document.getElementById('copyRef').onclick=()=>{const el=document.getElementById('refLink');el.select();if(navigator.clipboard) navigator.clipboard.writeText(el.value);alert('Referral link copied. You will earn ₹300 on every approved sale.');};
 async function loadEarning(){
-  if(!currentUser) return;
-  const code = currentUser.uid.slice(0,8); const fullCode = currentUser.uid;
-  let refs = 0;
-  try{
-    const snap = await getDocs(query(collection(db,'students'), where('referredBy','==',fullCode)));
-    snap.forEach(d=>{ const s=d.data(); if((s.referredBy===code || s.referredBy===fullCode) && s.status==='approved' && d.id!==currentUser.uid) refs++; });
-  }catch(e){}
-  let paid=0, pending=0; const hist=[];
-  try{
-    const q = query(collection(db,'withdrawals'), where('uid','==',currentUser.uid));
-    const ws = await getDocs(q);
-    ws.forEach(d=>{ const w=d.data(); hist.push(w); if(w.status==='paid') paid += (+w.amount||0); else if(w.status!=='rejected') pending += (+w.amount||0); });
-  }catch(e){}
-  const total = refs * 300;
-  earn = { refs, total, paid, pending, avail: Math.max(0, total - paid - pending) };
-  document.getElementById('dashEarn').textContent = '₹' + total;
-  document.getElementById('dashRefs').textContent = refs;
-  document.getElementById('earnRefs').textContent = refs;
-  document.getElementById('earnTotal').textContent = '₹' + total;
-  document.getElementById('earnAvail').textContent = '₹' + earn.avail;
-  document.getElementById('wdAvail').textContent = '₹' + earn.avail;
-  document.getElementById('wdPaid').textContent = '₹' + paid;
-  document.getElementById('wdPending').textContent = '₹' + pending;
-  const amt = document.getElementById('wdAmount');
-  if(earn.avail > 0 && !amt.value) amt.value = earn.avail;
-  const box = document.getElementById('wdHistory');
-  if(!hist.length){ box.innerHTML = '<p>No requests yet.</p>'; return; }
-  hist.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  box.innerHTML = hist.map(w=>{
-    const st = w.status==='paid' ? '<span class="pill">Paid ✅</span>' : w.status==='rejected' ? '<span class="pill wait">Rejected</span>' : '<span class="pill wait">Pending ⏳</span>';
-    const dt = w.createdAt ? new Date(w.createdAt).toLocaleDateString('en-IN') : '';
-    return '<div><b>₹' + (+w.amount||0) + '</b> — ' + (w.upi||'') + ' ' + st + '<br><small style="color:var(--muted)">' + dt + '</small></div>';
-  }).join('');
+ if(!currentUser) return;
+ const code = currentUser.uid.slice(0,8); const fullCode = currentUser.uid;
+ let refs = 0;
+ try{
+  const snap = await getDocs(query(collection(db,'students'), where('referredBy','==',fullCode)));
+  snap.forEach(d=>{ const s=d.data(); if((s.referredBy===code || s.referredBy===fullCode) && s.status==='approved' && d.id!==currentUser.uid) refs++; });
+ }catch(e){}
+ let paid=0, pending=0; const hist=[];
+ try{
+  const q = query(collection(db,'withdrawals'), where('uid','==',currentUser.uid));
+  const ws = await getDocs(q);
+  ws.forEach(d=>{ const w=d.data(); hist.push(w); if(w.status==='paid') paid += (+w.amount||0); else if(w.status!=='rejected') pending += (+w.amount||0); });
+ }catch(e){}
+ const total = refs * 300;
+ earn = { refs, total, paid, pending, avail: Math.max(0, total - paid - pending) };
+ document.getElementById('dashEarn').textContent = '₹' + total;
+ document.getElementById('dashRefs').textContent = refs;
+ document.getElementById('earnRefs').textContent = refs;
+ document.getElementById('earnTotal').textContent = '₹' + total;
+ document.getElementById('earnAvail').textContent = '₹' + earn.avail;
+ document.getElementById('wdAvail').textContent = '₹' + earn.avail;
+ document.getElementById('wdPaid').textContent = '₹' + paid;
+ document.getElementById('wdPending').textContent = '₹' + pending;
+ const amt = document.getElementById('wdAmount');
+ if(earn.avail >0 &&!amt.value) amt.value = earn.avail;
+ const box = document.getElementById('wdHistory');
+ if(!hist.length){ box.innerHTML = '<p>No requests yet.</p>'; return; }
+ hist.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ box.innerHTML = hist.map(w=>{
+  const st = w.status==='paid'? '<span class="pill">Paid</span>' : w.status==='rejected'? '<span class="pill wait">Rejected</span>' : '<span class="pill wait">Pending</span>';
+  const dt = w.createdAt? new Date(w.createdAt).toLocaleDateString('en-IN') : '';
+  return '<div><b>₹' + (+w.amount||0) + '</b>, ' + (w.upi||'') + ' ' + st + '<br><small style="color:var(--muted)">' + dt + '</small></div>';
+ }).join('');
 }
-document.getElementById('wdBtn').onclick = async () => {
-  const m = document.getElementById('wdMsg');
-  const name = document.getElementById('wdName').value.trim();
-  const upi = document.getElementById('wdUpi').value.trim();
-  const amount = parseInt(document.getElementById('wdAmount').value, 10);
-  const fail = t => { m.textContent=t; m.className='msg err'; };
-  if(!currentUser) return fail('Please sign in first.');
-  if(!name || !upi) return fail('Please enter both your name and UPI ID / mobile number.');
-  if(!amount || amount <= 0) return fail('Please enter a valid amount.');
-  if(amount > earn.avail) return fail('Your available balance is only ₹' + earn.avail + '. You earn a ₹300 commission on every approved sale.');
-  try{
-    await addDoc(collection(db,'withdrawals'), { uid:currentUser.uid, email:currentUser.email, name, upi, amount, status:'pending', createdAt:Date.now() });
-    m.textContent = 'Withdrawal request submitted ✅ Our team will transfer the payment to your UPI after your request.';
-    m.className = 'msg ok';
-    loadEarning();
-  }catch(e){
-    m.innerHTML = 'Request could not be submitted right now. Send it on WhatsApp: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Hi Samir, I would like to request a withdrawal. Name: '+name+', UPI: '+upi+', Amount: ₹'+amount+', Email: '+currentUser.email) + '" target="_blank">Send request on WhatsApp</a>';
-    m.className = 'msg err';
-  }
+document.getElementById('wdBtn').onclick = async () =>{
+ const m = document.getElementById('wdMsg');
+ const name = document.getElementById('wdName').value.trim();
+ const upi = document.getElementById('wdUpi').value.trim();
+ const amount = parseInt(document.getElementById('wdAmount').value, 10);
+ const fail = t =>{ m.textContent=t; m.className='msg err'; };
+ if(!currentUser) return fail('Please sign in first.');
+ if(!name ||!upi) return fail('Please enter your name and UPI ID or mobile number.');
+ if(!amount || amount <= 0) return fail('Please enter a valid amount.');
+ if(amount >earn.avail) return fail('Your available balance is only ₹' + earn.avail + '. You earn ₹300 commission on every approved sale.');
+ try{
+  await addDoc(collection(db,'withdrawals'), { uid:currentUser.uid, email:currentUser.email, name, upi, amount, status:'pending', createdAt:Date.now() });
+  m.textContent = 'Your withdrawal request is sent. Our team will send the payment to your UPI.';
+  m.className = 'msg ok';
+  loadEarning();
+ }catch(e){
+  m.innerHTML = 'We could not send your request right now. Please send it on WhatsApp: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Hi Samir, I would like to request a withdrawal. Name: '+name+', UPI: '+upi+', Amount: ₹'+amount+', Email: '+currentUser.email) + '" target="_blank">Send on WhatsApp</a>';
+  m.className = 'msg err';
+ }
 };
 
 /* ---------- Review ---------- */
@@ -476,265 +293,263 @@ let myRating = 5;
 function paintStars(){ document.querySelectorAll('#starRow button').forEach(b=>b.classList.toggle('on', +b.dataset.star <= myRating)); }
 document.querySelectorAll('#starRow button').forEach(b=>b.onclick=()=>{ myRating=+b.dataset.star; paintStars(); });
 paintStars();
-document.getElementById('reviewBtn').onclick = async () => {
-  const m = document.getElementById('reviewMsg');
-  const name = document.getElementById('reviewName').value.trim();
-  const text = document.getElementById('reviewText').value.trim();
-  if(!name || text.length < 5){ m.textContent='Please enter your name and review.'; m.className='msg err'; return; }
-  try{
-    await addDoc(collection(db,'reviews'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', name, rating:myRating, text, hidden:false, createdAt:Date.now() });
-    m.textContent = 'Thank you! ⭐ Your review will now appear on the website.';
-    m.className = 'msg ok';
-    document.getElementById('reviewText').value='';
-  }catch(e){
-    m.innerHTML = 'Review could not be submitted right now. Send it on WhatsApp and we will add it to the website: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('My academy review ('+myRating+' stars): '+text+' — '+name) + '" target="_blank">Send review on WhatsApp</a>';
-    m.className = 'msg err';
-  }
+document.getElementById('reviewBtn').onclick = async () =>{
+ const m = document.getElementById('reviewMsg');
+ const name = document.getElementById('reviewName').value.trim();
+ const text = document.getElementById('reviewText').value.trim();
+ if(!name || text.length < 5){ m.textContent='Please enter your name and review.'; m.className='msg err'; return; }
+ try{
+  await addDoc(collection(db,'reviews'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', name, rating:myRating, text, hidden:false, createdAt:Date.now() });
+  m.textContent = 'Thank you. Your review will now show on our website.';
+  m.className = 'msg ok';
+  document.getElementById('reviewText').value='';
+ }catch(e){
+  m.innerHTML = 'We could not send your review right now. Please send it on WhatsApp. We will add it to the website. <a href="https://wa.me/919138006121?text=' + encodeURIComponent('My academy review ('+myRating+' stars): '+text+', '+name) + '" target="_blank">Send on WhatsApp</a>';
+  m.className = 'msg err';
+ }
 };
 
 /* ---------- Helpline / support ---------- */
-document.getElementById('supBtn').onclick = async () => {
-  const m = document.getElementById('supMsg');
-  const subject = document.getElementById('supSubject').value.trim();
-  const text = document.getElementById('supText').value.trim();
-  if(!subject || text.length < 5){ m.textContent='Please enter both a subject and a description of the problem.'; m.className='msg err'; return; }
-  try{
-    await addDoc(collection(db,'support'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', subject, message:text, status:'open', createdAt:Date.now() });
-    m.textContent = 'We have received your problem ✅ Our team will contact you soon. If it is urgent, message us on WhatsApp.';
-    m.className = 'msg ok';
-    document.getElementById('supSubject').value=''; document.getElementById('supText').value='';
-  }catch(e){
-    m.innerHTML = 'Could not submit. Send your problem on WhatsApp: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Academy problem: '+subject+' — '+text) + '" target="_blank">Send on WhatsApp</a>';
-    m.className = 'msg err';
-  }
+document.getElementById('supBtn').onclick = async () =>{
+ const m = document.getElementById('supMsg');
+ const subject = document.getElementById('supSubject').value.trim();
+ const text = document.getElementById('supText').value.trim();
+ if(!subject || text.length < 5){ m.textContent='Please write the problem title and details.'; m.className='msg err'; return; }
+ try{
+  await addDoc(collection(db,'support'), { uid:currentUser?currentUser.uid:'', email:currentUser?currentUser.email:'', subject, message:text, status:'open', createdAt:Date.now() });
+  m.textContent = 'We have received your problem. Our team will contact you soon. If it is urgent, please message us on WhatsApp.';
+  m.className = 'msg ok';
+  document.getElementById('supSubject').value=''; document.getElementById('supText').value='';
+ }catch(e){
+  m.innerHTML = 'We could not send your problem. Please send it on WhatsApp: <a href="https://wa.me/919138006121?text=' + encodeURIComponent('Academy problem: '+subject+', '+text) + '" target="_blank">Send on WhatsApp</a>';
+  m.className = 'msg err';
+ }
 };
 
-/* ---------- Premium certificate ---------- */
+/* ---------- Certificate ---------- */
 function certName(){
-  if(myProfile && myProfile.name) return myProfile.name;
-  const v = document.getElementById('certNameInput').value.trim();
-  if(v) return v;
-  return '';
+ if(myProfile && myProfile.name) return myProfile.name;
+ const v = document.getElementById('certNameInput').value.trim();
+ if(v) return v;
+ return '';
 }
 function drawCertificate(){
-  const c = document.getElementById('certCanvas');
-  const x = c.getContext('2d');
-  const W=1600,H=1131,cx=W/2;
-  const NAVY='#01153e', ORANGE='#f97316', DARKORANGE='#c2410c', GRAY='#475569', LIGHT='#94a3b8';
-  // soft warm-white background
-  const g = x.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,'#ffffff'); g.addColorStop(.6,'#fdfcfa'); g.addColorStop(1,'#fff7ed');
-  x.fillStyle=g; x.fillRect(0,0,W,H);
-  // thin elegant double border
-  x.strokeStyle=NAVY; x.lineWidth=3; x.strokeRect(36,36,W-72,H-72);
-  x.strokeStyle=ORANGE; x.lineWidth=1.5; x.strokeRect(50,50,W-100,H-100);
-  x.textAlign='center'; x.textBaseline='alphabetic';
+ const c = document.getElementById('certCanvas');
+ const x = c.getContext('2d');
+ const W=1600,H=1131,cx=W/2;
+ const NAVY='#01153e', ORANGE='#f97316', DARKORANGE='#c2410c', GRAY='#475569', LIGHT='#94a3b8';
+ // soft warm-white background
+ const g = x.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,'#ffffff'); g.addColorStop(.6,'#fdfcfa'); g.addColorStop(1,'#fff7ed');
+ x.fillStyle=g; x.fillRect(0,0,W,H);
+ // thin elegant double border
+ x.strokeStyle=NAVY; x.lineWidth=3; x.strokeRect(36,36,W-72,H-72);
+ x.strokeStyle=ORANGE; x.lineWidth=1.5; x.strokeRect(50,50,W-100,H-100);
+ x.textAlign='center'; x.textBaseline='alphabetic';
 
-  // academy word under logo
-  x.fillStyle=ORANGE; x.font='bold 25px Arial';
-  try{ x.letterSpacing='14px'; }catch(e){}
-  x.fillText('A C A D E M Y', cx+7, 322);
-  try{ x.letterSpacing='0px'; }catch(e){}
+ // academy word under logo
+ x.fillStyle=ORANGE; x.font='bold 25px Arial';
+ try{ x.letterSpacing='14px'; }catch(e){}
+ x.fillText('A C A D E M Y', cx+7, 322);
+ try{ x.letterSpacing='0px'; }catch(e){}
 
-  // title
-  x.fillStyle=NAVY; x.font='bold 66px Georgia';
-  x.fillText('Certificate of Completion', cx, 408);
-  // divider with centre diamond
-  x.strokeStyle=ORANGE; x.lineWidth=2;
-  x.beginPath(); x.moveTo(cx-210,438); x.lineTo(cx-22,438); x.moveTo(cx+22,438); x.lineTo(cx+210,438); x.stroke();
-  x.save(); x.translate(cx,438); x.rotate(Math.PI/4); x.fillStyle=ORANGE; x.fillRect(-7,-7,14,14); x.restore();
+ // title
+ x.fillStyle=NAVY; x.font='bold 66px Georgia';
+ x.fillText('Certificate of Completion', cx, 408);
+ // divider with centre diamond
+ x.strokeStyle=ORANGE; x.lineWidth=2;
+ x.beginPath(); x.moveTo(cx-210,438); x.lineTo(cx-22,438); x.moveTo(cx+22,438); x.lineTo(cx+210,438); x.stroke();
+ x.save(); x.translate(cx,438); x.rotate(Math.PI/4); x.fillStyle=ORANGE; x.fillRect(-7,-7,14,14); x.restore();
 
-  x.fillStyle=GRAY; x.font='28px Arial';
-  x.fillText('This is to proudly certify that', cx, 502);
+ x.fillStyle=GRAY; x.font='28px Arial';
+ x.fillText('This certificate is proudly given to', cx, 502);
 
-  // student name — biggest element, auto-shrink for long names
-  const name = certName();
-  let nameSize = 86;
-  x.font='italic bold '+nameSize+'px Georgia';
-  while(x.measureText(name).width > 1080 && nameSize > 40){
-    nameSize -= 4; x.font='italic bold '+nameSize+'px Georgia';
-  }
-  x.fillStyle=DARKORANGE;
-  x.fillText(name, cx, 592);
-  const ruleW = Math.max(360, Math.min(760, x.measureText(name).width + 120));
-  x.strokeStyle='#fdba74'; x.lineWidth=2;
-  x.beginPath(); x.moveTo(cx-ruleW/2,622); x.lineTo(cx+ruleW/2,622); x.stroke();
+ // student name, biggest element, auto-shrink for long names
+ const name = certName();
+ let nameSize = 86;
+ x.font='italic bold '+nameSize+'px Georgia';
+ while(x.measureText(name).width >1080 && nameSize >40){
+  nameSize -= 4; x.font='italic bold '+nameSize+'px Georgia';
+ }
+ x.fillStyle=DARKORANGE;
+ x.fillText(name, cx, 592);
+ const ruleW = Math.max(360, Math.min(760, x.measureText(name).width + 120));
+ x.strokeStyle='#fdba74'; x.lineWidth=2;
+ x.beginPath(); x.moveTo(cx-ruleW/2,622); x.lineTo(cx+ruleW/2,622); x.stroke();
 
-  x.fillStyle='#334155'; x.font='30px Arial';
-  x.fillText('has successfully completed the courses at D-Growth Mantra Academy.', cx, 682);
-  x.fillStyle=GRAY; x.font='25px Arial';
-  x.fillText('Meta Ads  •  Instagram Mastery  •  Social Media Marketing', cx, 730);
-  x.fillText('Dropshipping  •  Facebook Ads  •  Retailing Products  •  Network Marketing', cx, 768);
+ x.fillStyle='#334155'; x.font='30px Arial';
+ x.fillText('for successfully completing the courses at D-Growth Mantra Academy.', cx, 682);
+ x.fillStyle=GRAY; x.font='25px Arial';
+ x.fillText('Meta Ads • Instagram Mastery • Social Media Marketing', cx, 730);
+ x.fillText('Dropshipping • Facebook Ads • Retailing Products • Network Marketing', cx, 768);
 
-  // footer: date (left)
-  x.textAlign='left';
-  x.fillStyle=ORANGE; x.font='bold 20px Arial';
-  try{ x.letterSpacing='4px'; }catch(e){}
-  x.fillText('DATE', 170, 918);
-  try{ x.letterSpacing='0px'; }catch(e){}
-  x.fillStyle=NAVY; x.font='bold 29px Arial';
-  x.fillText(new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}), 170, 956);
-  const cid = 'DGM-' + (currentUser ? currentUser.uid.slice(0,6).toUpperCase() : 'STUDENT') + '-' + new Date().getFullYear();
-  x.fillStyle=LIGHT; x.font='22px Arial';
-  x.fillText('Certificate ID: ' + cid, 170, 992);
+ // footer: date (left)
+ x.textAlign='left';
+ x.fillStyle=ORANGE; x.font='bold 20px Arial';
+ try{ x.letterSpacing='4px'; }catch(e){}
+ x.fillText('DATE', 170, 918);
+ try{ x.letterSpacing='0px'; }catch(e){}
+ x.fillStyle=NAVY; x.font='bold 29px Arial';
+ x.fillText(new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}), 170, 956);
+ const cid = 'DGM-' + (currentUser? currentUser.uid.slice(0,6).toUpperCase() : 'STUDENT') + '-' + new Date().getFullYear();
+ x.fillStyle=LIGHT; x.font='22px Arial';
+ x.fillText('Certificate ID: ' + cid, 170, 992);
 
-  // seal (centre)
-  const sx=cx, sy=938;
-  x.beginPath(); x.arc(sx,sy,54,0,7); x.fillStyle=NAVY; x.fill();
-  x.beginPath(); x.arc(sx,sy,54,0,7); x.strokeStyle=ORANGE; x.lineWidth=3; x.stroke();
-  x.beginPath(); x.arc(sx,sy,43,0,7); x.strokeStyle='#fb923c'; x.lineWidth=1.5; x.stroke();
-  x.fillStyle=ORANGE; x.textAlign='center';
-  x.beginPath();
-  for(let i=0;i<10;i++){
-    const r=i%2?8:19, a=-Math.PI/2+i*Math.PI/5;
-    const px=sx+r*Math.cos(a), py=sy-12+r*Math.sin(a);
-    i?x.lineTo(px,py):x.moveTo(px,py);
-  }
-  x.closePath(); x.fill();
-  x.fillStyle='#ffffff'; x.font='bold 17px Arial';
-  x.fillText('DGM', sx, sy+28);
+ // seal (centre)
+ const sx=cx, sy=938;
+ x.beginPath(); x.arc(sx,sy,54,0,7); x.fillStyle=NAVY; x.fill();
+ x.beginPath(); x.arc(sx,sy,54,0,7); x.strokeStyle=ORANGE; x.lineWidth=3; x.stroke();
+ x.beginPath(); x.arc(sx,sy,43,0,7); x.strokeStyle='#fb923c'; x.lineWidth=1.5; x.stroke();
+ x.fillStyle=ORANGE; x.textAlign='center';
+ x.beginPath();
+ for(let i=0;i<10;i++){
+  const r=i%2?8:19, a=-Math.PI/2+i*Math.PI/5;
+  const px=sx+r*Math.cos(a), py=sy-12+r*Math.sin(a);
+  i?x.lineTo(px,py):x.moveTo(px,py);
+ }
+ x.closePath(); x.fill();
+ x.fillStyle='#ffffff'; x.font='bold 17px Arial';
+ x.fillText('DGM', sx, sy+28);
 
-  // logo — small, wide, centred at top (source cropped tight so no big navy block)
-  const logoImg = new Image();
-  logoImg.onload = () => {
-    const lw=460, lh=lw*790/1750;
-    x.drawImage(logoImg, 70, 210, 1750, 790, cx-lw/2, 74, lw, lh);
-    drawSig();
+ // logo, small, wide, centred at top (source cropped tight so no big navy block)
+ const logoImg = new Image();
+ logoImg.onload = () =>{
+  const lw=460, lh=lw*790/1750;
+  x.drawImage(logoImg, 70, 210, 1750, 790, cx-lw/2, 74, lw, lh);
+  drawSig();
+ };
+ logoImg.onerror = () =>drawSig();
+ logoImg.src = 'images/logo.png';
+ function drawSig(){
+  const sigImg = new Image();
+  sigImg.onload = () =>{
+   const sw=340, sh=sw*sigImg.height/sigImg.width;
+   x.drawImage(sigImg, 1230-sw/2, 946-sh, sw, sh);
+   finish();
   };
-  logoImg.onerror = () => drawSig();
-  logoImg.src = 'images/logo.png';
-  function drawSig(){
-    const sigImg = new Image();
-    sigImg.onload = () => {
-      const sw=340, sh=sw*sigImg.height/sigImg.width;
-      x.drawImage(sigImg, 1230-sw/2, 946-sh, sw, sh);
-      finish();
-    };
-    sigImg.onerror = () => finish();
-    sigImg.src = 'images/signature.png';
-  }
-  function finish(){
-    x.strokeStyle=ORANGE; x.lineWidth=2;
-    x.beginPath(); x.moveTo(1060,956); x.lineTo(1400,956); x.stroke();
-    x.textAlign='center'; x.fillStyle=NAVY; x.font='bold 33px Arial';
-    x.fillText('Samir Thakur', 1230, 998);
-    x.fillStyle=GRAY; x.font='23px Arial';
-    x.fillText('Founder, D-Growth Mantra Academy', 1230, 1032);
-  }
-  c.style.display='block';
-  return c;
+  sigImg.onerror = () =>finish();
+  sigImg.src = 'images/signature.png';
+ }
+ function finish(){
+  x.strokeStyle=ORANGE; x.lineWidth=2;
+  x.beginPath(); x.moveTo(1060,956); x.lineTo(1400,956); x.stroke();
+  x.textAlign='center'; x.fillStyle=NAVY; x.font='bold 33px Arial';
+  x.fillText('Samir Thakur', 1230, 998);
+  x.fillStyle=GRAY; x.font='23px Arial';
+  x.fillText('Founder, D-Growth Mantra Academy', 1230, 1032);
+ }
+ c.style.display='block';
+ return c;
 }
-document.getElementById('certPreviewBtn').onclick = () => {
-  if(!certName()){ const m=document.getElementById('certMsg'); m.textContent='Please first save your full name in Edit Profile, or enter it above — that name will appear on the certificate.'; m.className='msg err'; return; }
-  drawCertificate();
-  const m=document.getElementById('certMsg');
-  const pct=overallPct();
-  m.textContent = pct>=100 ? 'Certificate is ready 🎉 You can download it now.' : 'This is a preview. Download will unlock at 100% completion — you are currently at ' + pct + '%.';
-  m.className = 'msg ' + (pct>=100?'ok':'err');
+document.getElementById('certPreviewBtn').onclick = () =>{
+ if(!certName()){ const m=document.getElementById('certMsg'); m.textContent='Please save your full name in Edit Profile, or write it above. This name will come on your certificate.'; m.className='msg err'; return; }
+ drawCertificate();
+ const m=document.getElementById('certMsg');
+ const pct=overallPct();
+ m.textContent = pct>=100? 'Your certificate is ready. You can download it now.' : 'This is only a preview. Download will open at 100%. Your current progress is ' + pct + '%.';
+ m.className = 'msg ' + (pct>=100?'ok':'err');
 };
-document.getElementById('certDownloadBtn').onclick = () => {
-  const pct = overallPct();
-  const m=document.getElementById('certMsg');
-  if(pct < 100){
-    m.textContent = 'The certificate can be downloaded only after you complete 100% of the course. Your current progress is ' + pct + '% — please watch the remaining videos too! 💪';
-    m.className='msg err';
-    drawCertificate();
-    return;
-  }
-  if(!certName()){ m.textContent='Please first save your full name in Edit Profile — that name will appear on the certificate.'; m.className='msg err'; return; }
-  const c = drawCertificate();
-  setTimeout(()=>{
-    const a=document.createElement('a');
-    a.download='D-Growth-Mantra-Academy-Certificate.png';
-    a.href=c.toDataURL('image/png');
-    a.click();
-  }, 600);
+document.getElementById('certDownloadBtn').onclick = () =>{
+ const pct = overallPct();
+ const m=document.getElementById('certMsg');
+ if(pct < 100){
+  m.textContent = 'You can download the certificate only after 100% completion. Your current progress is ' + pct + '%. Please watch the remaining videos.';
+  m.className='msg err';
+  drawCertificate();
+  return;
+ }
+ if(!certName()){ m.textContent='Please save your full name in Edit Profile. This name will come on your certificate.'; m.className='msg err'; return; }
+ const c = drawCertificate();
+ setTimeout(()=>{
+  const a=document.createElement('a');
+  a.download='D-Growth-Mantra-Academy-Certificate.png';
+  a.href=c.toDataURL('image/png');
+  a.click();
+ }, 600);
 };
 
 /* ---------- Profile ---------- */
 let myProfile = {};
 function fillProfile(){
-  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v||'';};
-  set('pfName', myProfile.name); set('pfMobile', myProfile.mobile); set('pfAddress', myProfile.address);
-  set('pfCity', myProfile.city); set('pfState', myProfile.state); set('pfPin', myProfile.pincode);
-  set('pfEmail', currentUser ? currentUser.email : '');
-  if(myProfile.name){
-    const cn=document.getElementById('certNameInput'); if(cn && !cn.value) cn.value=myProfile.name;
-    const rn=document.getElementById('reviewName'); if(rn) rn.value=myProfile.name;
-    const wn=document.getElementById('wdName'); if(wn && !wn.value) wn.value=myProfile.name;
-  }
+ const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v||'';};
+ set('pfName', myProfile.name); set('pfMobile', myProfile.mobile); set('pfAddress', myProfile.address);
+ set('pfCity', myProfile.city); set('pfState', myProfile.state); set('pfPin', myProfile.pincode);
+ set('pfEmail', currentUser? currentUser.email : '');
+ if(myProfile.name){
+  const cn=document.getElementById('certNameInput'); if(cn &&!cn.value) cn.value=myProfile.name;
+  const rn=document.getElementById('reviewName'); if(rn) rn.value=myProfile.name;
+  const wn=document.getElementById('wdName'); if(wn &&!wn.value) wn.value=myProfile.name;
+ }
 }
-document.getElementById('pfSaveBtn').onclick = async () => {
-  const m=document.getElementById('pfMsg');
-  const name=document.getElementById('pfName').value.trim();
-  const mobile=document.getElementById('pfMobile').value.replace(/\D/g,'').slice(-10);
-  const address=document.getElementById('pfAddress').value.trim();
-  const city=document.getElementById('pfCity').value.trim();
-  const state=document.getElementById('pfState').value.trim();
-  const pincode=document.getElementById('pfPin').value.trim();
-  const fail=t=>{m.textContent=t;m.className='msg err';};
-  if(name.length<3) return fail('Please enter your full name.');
-  if(mobile.length!==10) return fail('Please enter a 10-digit mobile number.');
-  if(!address||!city||!state) return fail('Please complete Address, City and State.');
-  if(!/^\d{6}$/.test(pincode)) return fail('Please enter a 6-digit PIN code.');
-  try{
-    await setDoc(doc(db,'students',currentUser.uid), { name, mobile, address, city, state, pincode, profileUpdatedAt:Date.now() }, { merge:true });
-    myProfile = Object.assign({}, myProfile, { name, mobile, address, city, state, pincode });
-    fillProfile();
-    m.textContent='Profile saved ✅ This name will now appear on your certificate.';
-    m.className='msg ok';
-  }catch(e){ fail('Profile could not be saved — please try again shortly.'); }
+document.getElementById('pfSaveBtn').onclick = async () =>{
+ const m=document.getElementById('pfMsg');
+ const name=document.getElementById('pfName').value.trim();
+ const mobile=document.getElementById('pfMobile').value.replace(/\D/g,'').slice(-10);
+ const address=document.getElementById('pfAddress').value.trim();
+ const city=document.getElementById('pfCity').value.trim();
+ const state=document.getElementById('pfState').value.trim();
+ const pincode=document.getElementById('pfPin').value.trim();
+ const fail=t=>{m.textContent=t;m.className='msg err';};
+ if(name.length<3) return fail('Please enter your full name.');
+ if(mobile.length!==10) return fail('Please enter a 10-digit mobile number.');
+ if(!address||!city||!state) return fail('Please fill Address, City and State.');
+ if(!/^\d{6}$/.test(pincode)) return fail('Please enter a 6-digit PIN code.');
+ try{
+  await setDoc(doc(db,'students',currentUser.uid), { name, mobile, address, city, state, pincode, profileUpdatedAt:Date.now() }, { merge:true });
+  myProfile = Object.assign({}, myProfile, { name, mobile, address, city, state, pincode });
+  fillProfile();
+  m.textContent='Profile saved. This name will now come on your certificate.';
+  m.className='msg ok';
+ }catch(e){ fail('Profile could not be saved. Please try again after some time.'); }
 };
 
 /* ---------- Auth state ---------- */
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
-  if(!user){
-    document.getElementById('authBox').style.display = 'grid';
-    document.getElementById('dashboard').style.display = 'none';
-    return;
-  }
-  let status = 'pending', remoteProgress = null; myProfile = {};
-  try {
-    const ref = doc(db, 'students', user.uid);
-    const snap = await getDoc(ref);
-    if(!snap.exists()){
-      const base = { email: user.email, status: 'pending', createdAt: Date.now(), referredBy: localStorage.getItem('aa-ref') || '' };
-      if(pendingSignup) Object.assign(base, pendingSignup);
-      await setDoc(ref, base);
-      myProfile = base;
-    } else {
-      status = snap.data().status || 'pending';
-      remoteProgress = snap.data().progress || null;
-      myProfile = snap.data() || {};
-      if(pendingSignup && !myProfile.name){
-        await setDoc(ref, pendingSignup, { merge:true });
-        myProfile = Object.assign({}, myProfile, pendingSignup);
-      }
-    }
-  } catch(e){ status = 'approved'; }
-  const isAdmin = user.email && ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
-  if(status === 'approved' || isAdmin){
-    document.getElementById('authBox').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'grid';
-    document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' 🙏';
-    loadLocal();
-    if(remoteProgress){
-      Object.keys(remoteProgress).forEach(id=>{
-        const r = remoteProgress[id], l = progress[id];
-        if(!l || (r.pos||0) > (l.pos||0)) progress[id] = r;
-      });
-    }
-    renderUpcoming(); bindVideos(); paintProgress(); setRef(); loadEarning(); fillProfile();
-    const rn=document.getElementById('reviewName'); if(rn && !rn.value) rn.value=myProfile.name || user.email.split('@')[0];
+onAuthStateChanged(auth, async user =>{
+ currentUser = user;
+ if(!user){
+  document.getElementById('authBox').style.display = 'grid';
+  document.getElementById('dashboard').style.display = 'none';
+  return;
+ }
+ let status = 'pending', remoteProgress = null; myProfile = {};
+ try {
+  const ref = doc(db, 'students', user.uid);
+  const snap = await getDoc(ref);
+  if(!snap.exists()){
+   const base = { email: user.email, status: 'pending', createdAt: Date.now(), referredBy: localStorage.getItem('aa-ref') || '' };
+   if(pendingSignup) Object.assign(base, pendingSignup);
+   await setDoc(ref, base);
+   myProfile = base;
   } else {
-    document.getElementById('authBox').style.display = 'grid';
-    document.getElementById('dashboard').style.display = 'none';
-    show(status === 'rejected'
-      ? 'Your access is currently disabled. Please contact Samir on WhatsApp: +91 91380 06121'
-      : 'Your account has been created ✅ To get access, pay ₹999 and send the screenshot on WhatsApp: +91 91380 06121 — your courses will open as soon as Samir approves your account.', status !== 'rejected');
+   status = snap.data().status || 'pending';
+   remoteProgress = snap.data().progress || null;
+   myProfile = snap.data() || {};
+   if(pendingSignup &&!myProfile.name){
+    await setDoc(ref, pendingSignup, { merge:true });
+    myProfile = Object.assign({}, myProfile, pendingSignup);
+   }
   }
+ } catch(e){ status = 'approved'; }
+ const isAdmin = user.email && ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
+ if(status === 'approved' || isAdmin){
+  document.getElementById('authBox').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'grid';
+  document.getElementById('welcome').textContent = 'Welcome, ' + user.email + ' ';
+  loadLocal();
+  if(remoteProgress){
+   Object.keys(remoteProgress).forEach(id=>{
+    const r = remoteProgress[id], l = progress[id];
+    if(!l || (r.pos||0) >(l.pos||0)) progress[id] = r;
+   });
+  }
+  renderUpcoming(); bindVideos(); paintProgress(); setRef(); loadEarning(); fillProfile();
+  const rn=document.getElementById('reviewName'); if(rn &&!rn.value) rn.value=myProfile.name || user.email.split('@')[0];
+ } else {
+  document.getElementById('authBox').style.display = 'grid';
+  document.getElementById('dashboard').style.display = 'none';
+  show(status === 'rejected'
+? 'Your access is stopped right now. Please contact Samir on WhatsApp: +91 91380 06121.'
+   : 'Your account is created. To get access, pay ₹999 and send the screenshot on WhatsApp: +91 91380 06121. Your courses will open after Samir approves your account.', status!== 'rejected');
+ }
 });
-</script>
-</body>
-</html>
+</script></body></html>
