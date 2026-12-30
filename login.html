@@ -1,18 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Student Login, D-Growth Mantra Academy</title><meta name="description" content="Student login for D-Growth Mantra Academy. Get all courses with one lifetime membership."><style>:root{--navy:#01153e;--navy2:#0d2a5c;--orange:#f97316;--orange2:#ea580c;--bg:#f4f6f9;--card:#ffffff;--text:#12294f;--muted:#5b6b82;--line:#dde4ee;--green:#1e8e5a;--red:#c0392b}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;width:100%;overflow-x:hidden}img{max-width:100%;height:auto}
 a{color:var(--orange2);text-decoration:none}
-#authBox{display:grid;grid-template-columns:1.1fr.9fr;min-height:100vh;background:#fff}
+#authBox{display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh;background:#fff}
 .left{background:linear-gradient(150deg,var(--navy2),var(--navy) 75%);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
-.left img.logo{width:min(340px,90%);height:auto;display:block}
+.left img.logo{width:min(340px,90vw);height:auto;display:block}
 .left h1{font-size:44px;line-height:1.15;margin:24px 0 14px}.left h1 span{color:#fb923c}
-.left.sub{color:#cdd9ec;font-size:17px;line-height:1.7;max-width:520px}
+.left .sub{color:#cdd9ec;font-size:17px;line-height:1.7;max-width:520px}
 .feats{margin-top:32px;display:grid;gap:14px}
 .feat{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;max-width:540px}
-.feat.ic{font-size:25px}.feat b{display:block;font-size:16px;margin-bottom:3px}.feat p{color:#b9c8de;font-size:14px;line-height:1.55}
+.feat .ic{font-size:25px}.feat b{display:block;font-size:16px;margin-bottom:3px}.feat p{color:#b9c8de;font-size:14px;line-height:1.55}
 .right{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:var(--bg)}
 .formcard{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 32px;box-shadow:0 16px 44px rgba(13,21,38,.10)}
 .badge{display:inline-block;background:#ffedd5;color:#9a3412;font-weight:bold;padding:7px 16px;border-radius:30px;font-size:13px;margin-bottom:18px}
-.formcard h2{font-size:29px;margin-bottom:6px}.formcard.tag{color:var(--muted);line-height:1.65;margin-bottom:20px}
+.formcard h2{font-size:29px;margin-bottom:6px}.formcard .tag{color:var(--muted);line-height:1.65;margin-bottom:20px}
 input,textarea,select{width:100%;padding:14px 15px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:16px;font-family:inherit}
 input:focus,textarea:focus{outline:2px solid #fdba74;border-color:var(--orange)}
 button{padding:14px 22px;border:none;border-radius:12px;background:var(--orange);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
@@ -25,25 +25,25 @@ button.link{background:none;color:var(--orange2);padding:8px;font-size:15px;text
 #dashboard{display:none;grid-template-columns:258px 1fr;min-height:100vh}
 .side{background:var(--navy);color:#fff;padding:28px 18px;position:sticky;top:0;height:100vh;overflow:auto}
 .side img{width:205px;max-width:100%;height:auto;display:block}.side h3{margin:12px 0 4px;font-size:18px}.side h3 span{color:#fb923c}
-.side.wel{color:#a9bcd6;font-size:13px;word-break:break-all;margin-bottom:22px;line-height:1.5}
+.side .wel{color:#a9bcd6;font-size:13px;word-break:break-all;margin-bottom:22px;line-height:1.5}
 .navbtn{display:block;width:100%;text-align:left;background:transparent;color:#dbe6f6;border:1px solid transparent;padding:12px 14px;border-radius:11px;margin:4px 0;font-size:15px;font-weight:normal}
 .navbtn:hover{background:rgba(255,255,255,.07)}
 .navbtn.active{background:#fff;color:var(--navy);font-weight:bold}
 .side #logoutBtn{width:100%;margin-top:18px;background:transparent;border:1.5px solid #5b7396;color:#dbe6f6}
 .main{padding:34px 32px;max-width:1020px;width:100%;margin:0 auto}
-.main h2{font-size:28px;margin-bottom:8px;color:var(--navy)}.main.lead{color:var(--muted);line-height:1.65;margin-bottom:22px}
+.main h2{font-size:28px;margin-bottom:8px;color:var(--navy)}.main .lead{color:var(--muted);line-height:1.65;margin-bottom:22px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 6px 20px rgba(13,21,38,.05)}
-.stat.num{font-size:33px;font-weight:800;color:var(--navy)}.stat p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.5}
-.bar{background:#e6ebf2;border-radius:20px;height:13px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--green));width:0%;transition:width.5s}
+.stat .num{font-size:33px;font-weight:800;color:var(--navy)}.stat p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.5}
+.bar{background:#e6ebf2;border-radius:20px;height:13px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--green));width:0%;transition:width .5s}
 .lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 20px rgba(13,21,38,.05)}
 .lesson h3{font-size:18px;margin-bottom:5px;color:var(--navy)}.lesson p{color:var(--muted);font-size:14px;line-height:1.65}
 .lesson video{width:100%;border-radius:12px;margin-top:12px;background:#000}
 .part{margin-top:16px;color:var(--orange2);font-weight:bold;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.part.pct{color:var(--green)}
+.part .pct{color:var(--green)}
 .progline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--muted)}
 .progline b{color:var(--navy)}
-.lesson.bar{height:9px;flex:1;margin-top:0}
+.lesson .bar{height:9px;flex:1;margin-top:0}
 .sec{display:none}.sec.active{display:block}
 .pill{display:inline-block;padding:4px 13px;border-radius:20px;font-size:13px;font-weight:bold;background:#eef3ea;color:var(--green)}
 .pill.wait{background:#ffedd5;color:#9a3412}
