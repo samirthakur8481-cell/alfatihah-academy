@@ -5,7 +5,7 @@ h1{font-size:30px;text-align:center;margin-bottom:6px}
 h1 span{color:#f97316}
 .sub{text-align:center;color:#c3d2e8;margin-bottom:26px;line-height:1.6}
 .card{background:#0d2a5c;border:1px solid #f97316;border-radius:20px;padding:30px;margin-bottom:20px}
-input{width:100%;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1e3a6e;background:#01153e;color:#eef2f8;font-size:16px}
+input,textarea{width:100%;font-family:inherit;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1e3a6e;background:#01153e;color:#eef2f8;font-size:16px}
 button{padding:13px 24px;border:none;border-radius:40px;background:linear-gradient(135deg,#f97316,#ea580c);color:#01102e;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 4px}
 button.reject{background:transparent;border:2px solid #ff7b7b;color:#ff7b7b}
 button.secondary{background:transparent;border:2px solid #f97316;color:#f97316}
@@ -23,9 +23,9 @@ button.full{width:100%;margin-top:12px}
 .counts div{flex:1;background:#01153e;border:1px solid #1e3a6e;border-radius:14px;padding:16px}
 .counts b{font-size:26px;color:#f97316;display:block}
 #panel{display:none}
-</style></head><body><div class="wrap"><h1>Admin <span>Panel</span></h1><p class="sub">Grant or stop student access from here.<br>Click <b>Approve</b> only after you receive the payment.</p><div class="card" id="loginCard"><input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)"><input type="password" id="password" placeholder="Password"><button class="full" id="loginBtn">Admin Login</button><button class="full secondary" id="signupBtn">Create Admin Account</button><hr style="border-color:#1e3a6e;margin:22px 0"><p style="text-align:center;color:#c3d2e8">Forgot your password? Log in with a mobile OTP.</p><input type="tel" id="phone" placeholder="Mobile number (admin only)"><div id="recaptcha"></div><button class="full" id="otpBtn">Send OTP</button><input type="text" id="otp" placeholder="Enter OTP" style="display:none"><button class="full" id="verifyBtn" style="display:none">Verify OTP and Login</button><div class="msg" id="msg"></div></div><div id="panel"><div class="card"><div class="counts"><div><b id="cTotal">0</b>Total Students</div><div><b id="cPending">0</b>Pending</div><div><b id="cApproved">0</b>Approved</div></div><h2 style="text-align:center;margin:18px 0 10px">Commission Summary</h2><div class="counts"><div><b id="cCommDue">₹0</b>To Pay</div><div><b id="cCommPaid">₹0</b>Commission Paid</div><div><b id="cCollection">₹0</b>Total Collection</div></div><p style="text-align:center;color:#c3d2e8;font-size:14px">The referrer receives ₹300 for every approved student. After making the payment, click “Mark as Paid” on the student card.</p><button class="full secondary" id="refreshBtn">Refresh List</button><div id="list"></div><h2 style="text-align:center;margin:26px 0 10px">Withdrawal Requests</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Send the UPI payment first, then click “Mark as Paid”.</p><div id="wdList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Support Messages</h2><div id="supList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Student Reviews</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">These are reviews submitted by students. Hide any inappropriate review.</p><div id="revList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><input type="password" id="newPassword" placeholder="New password (keep it long and strong)"><button class="full" id="changeBtn">Change Password</button><div class="msg" id="msg2"></div><button class="full secondary" id="logoutBtn">Logout</button></div></div></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+</style></head><body><div class="wrap"><h1>Admin <span>Panel</span></h1><p class="sub">Grant or stop student access from here.<br>Click <b>Approve</b> only after you receive the payment.</p><div class="card" id="loginCard"><input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)"><input type="password" id="password" placeholder="Password"><button class="full" id="loginBtn">Admin Login</button><button class="full secondary" id="signupBtn">Create Admin Account</button><hr style="border-color:#1e3a6e;margin:22px 0"><p style="text-align:center;color:#c3d2e8">Forgot your password? Log in with a mobile OTP.</p><input type="tel" id="phone" placeholder="Mobile number (admin only)"><div id="recaptcha"></div><button class="full" id="otpBtn">Send OTP</button><input type="text" id="otp" placeholder="Enter OTP" style="display:none"><button class="full" id="verifyBtn" style="display:none">Verify OTP and Login</button><div class="msg" id="msg"></div></div><div id="panel"><div class="card"><div class="counts"><div><b id="cTotal">0</b>Total Students</div><div><b id="cPending">0</b>Pending</div><div><b id="cApproved">0</b>Approved</div></div><h2 style="text-align:center;margin:18px 0 10px">Commission Summary</h2><div class="counts"><div><b id="cCommDue">₹0</b>To Pay</div><div><b id="cCommPaid">₹0</b>Commission Paid</div><div><b id="cCollection">₹0</b>Total Collection</div></div><p style="text-align:center;color:#c3d2e8;font-size:14px">The referrer receives ₹300 for every approved student. After making the payment, click “Mark as Paid” on the student card.</p><button class="full secondary" id="refreshBtn">Refresh List</button><div id="list"></div><h2 style="text-align:center;margin:26px 0 10px">🔔 Send Notification</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Write an important update here. After you publish it, every student will see it in the Notifications section of the dashboard.</p><input id="notifTitle" placeholder="Notification title. For example: New course is live"><textarea id="notifMessage" rows="4" placeholder="Write your message for students..."></textarea><button class="full" id="notifPublishBtn">Publish Notification</button><div class="msg" id="notifMsg"></div><div id="notifList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Withdrawal Requests</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Send the UPI payment first, then click “Mark as Paid”.</p><div id="wdList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Support Messages</h2><div id="supList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Student Reviews</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">These are reviews submitted by students. Hide any inappropriate review.</p><div id="revList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><input type="password" id="newPassword" placeholder="New password (keep it long and strong)"><button class="full" id="changeBtn">Change Password</button><div class="msg" id="msg2"></div><button class="full secondary" id="logoutBtn">Logout</button></div></div></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
  apiKey: "AIzaSyDvoFOzp1eGd8uYUrY8-mpODgqSX6XNpPQ",
  authDomain: "alfatihah-academy-1c760.firebaseapp.com",
@@ -221,7 +221,40 @@ async function loadReviews(){
   });
  }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The reviews could not be loaded. Please check the Firestore rules.</p>'; }
 }
-function loadAll(){ loadStudents(); loadWithdrawals(); loadSupport(); loadReviews(); }
+
+async function loadNotifications(){
+ const box=document.getElementById('notifList'); if(!box) return;
+ try{
+  const snap=await getDocs(collection(db,'notifications'));
+  const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+  rows.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
+  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No notifications yet. Publish your first notification above.</p>'; return; }
+  box.innerHTML='';
+  rows.forEach(n=>{
+   const div=document.createElement('div'); div.className='student';
+   div.innerHTML='<div class="email">🔔 '+escA(n.title||'Important Update')+'</div><div class="meta">'+escA(n.message||'')+'<br>'+(n.createdAt?new Date(n.createdAt).toLocaleString('en-IN'):'')+'</div>';
+   const b=document.createElement('button'); b.className='reject'; b.textContent='Delete Notification';
+   b.onclick=async()=>{ if(!confirm('Delete this notification? Students will no longer see it.')) return; await deleteDoc(doc(db,'notifications',n.id)); loadNotifications(); };
+   div.appendChild(b);
+   box.appendChild(div);
+  });
+ }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The notifications could not be loaded. Please check the Firestore rules.</p>'; }
+}
+document.getElementById('notifPublishBtn').onclick = async () =>{
+ const m=document.getElementById('notifMsg');
+ const title=document.getElementById('notifTitle').value.trim();
+ const message=document.getElementById('notifMessage').value.trim();
+ if(!title || message.length < 3){ m.textContent='Please write a title and a message.'; m.className='msg err'; return; }
+ try{
+  await addDoc(collection(db,'notifications'), { title, message, createdAt: Date.now() });
+  document.getElementById('notifTitle').value='';
+  document.getElementById('notifMessage').value='';
+  m.textContent='Notification published. Students will now see it in their dashboard.';
+  m.className='msg ok';
+  loadNotifications();
+ }catch(e){ m.textContent='Notification could not be published. Please check the Firestore rules and try again.'; m.className='msg err'; }
+};
+function loadAll(){ loadStudents(); loadNotifications(); loadWithdrawals(); loadSupport(); loadReviews(); }
 
 onAuthStateChanged(auth, user =>{
  const isAdmin = user && ((user.email && ADMINS.includes(user.email.toLowerCase())) || user.phoneNumber === '+917988084581');
