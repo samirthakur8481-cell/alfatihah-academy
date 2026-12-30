@@ -3,47 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel — Samisha Skills Academy</title>
+<title>Admin Panel — D-Growth Mantra Academy</title>
 <meta name="robots" content="noindex">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#101f38;color:#eef2f8;min-height:100vh;padding:26px 18px}
+body{font-family:Arial,Helvetica,sans-serif;background:#01153e;color:#eef2f8;min-height:100vh;padding:26px 18px}
 .wrap{max-width:880px;margin:0 auto}
 h1{font-size:30px;text-align:center;margin-bottom:6px}
-h1 span{color:#c9a227}
+h1 span{color:#f97316}
 .sub{text-align:center;color:#c3d2e8;margin-bottom:26px;line-height:1.6}
-.card{background:#182c4c;border:1px solid #c9a227;border-radius:20px;padding:30px;margin-bottom:20px}
-input{width:100%;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #2a4470;background:#101f38;color:#eef2f8;font-size:16px}
-button{padding:13px 24px;border:none;border-radius:40px;background:linear-gradient(135deg,#c9a227,#a9821f);color:#0a1628;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 4px}
+.card{background:#0d2a5c;border:1px solid #f97316;border-radius:20px;padding:30px;margin-bottom:20px}
+input{width:100%;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1e3a6e;background:#01153e;color:#eef2f8;font-size:16px}
+button{padding:13px 24px;border:none;border-radius:40px;background:linear-gradient(135deg,#f97316,#ea580c);color:#01102e;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 4px}
 button.reject{background:transparent;border:2px solid #ff7b7b;color:#ff7b7b}
-button.secondary{background:transparent;border:2px solid #c9a227;color:#c9a227}
+button.secondary{background:transparent;border:2px solid #f97316;color:#f97316}
 button.full{width:100%;margin-top:12px}
 .msg{text-align:center;margin-top:14px;min-height:24px}
 .msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
-.student{background:#101f38;border:1px solid #2a4470;border-radius:16px;padding:20px;margin:14px 0}
+.student{background:#01153e;border:1px solid #1e3a6e;border-radius:16px;padding:20px;margin:14px 0}
 .student .email{font-size:18px;font-weight:bold;word-break:break-all}
 .student .meta{color:#c3d2e8;font-size:14px;margin:6px 0 12px;line-height:1.6}
 .status{display:inline-block;padding:5px 16px;border-radius:20px;font-size:14px;font-weight:bold}
-.status.pending{background:#5a4a12;color:#ffd75e}
+.status.pending{background:#7c2d12;color:#fb923c}
 .status.approved{background:#123f28;color:#3ddc84}
 .status.rejected{background:#4a1616;color:#ff9b9b}
 .counts{display:flex;gap:12px;text-align:center;margin-bottom:8px}
-.counts div{flex:1;background:#101f38;border:1px solid #2a4470;border-radius:14px;padding:16px}
-.counts b{font-size:26px;color:#c9a227;display:block}
+.counts div{flex:1;background:#01153e;border:1px solid #1e3a6e;border-radius:14px;padding:16px}
+.counts b{font-size:26px;color:#f97316;display:block}
 #panel{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>👑 Admin <span>Panel</span></h1>
-  <p class="sub">Samisha Skills Academy — yahan se students ko access do ya roko.<br>Payment milne ke baad hi <b>Approve</b> dabana.</p>
+  <p class="sub">D-Growth Mantra Academy — yahan se students ko access do ya roko.<br>Payment milne ke baad hi <b>Approve</b> dabana.</p>
 
   <div class="card" id="loginCard">
     <input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)">
     <input type="password" id="password" placeholder="Password">
     <button class="full" id="loginBtn">🔐 Admin Login</button>
     <button class="full secondary" id="signupBtn">Pehli Baar? Admin Account Banao</button>
-    <hr style="border-color:#2a4470;margin:22px 0">
+    <hr style="border-color:#1e3a6e;margin:22px 0">
     <p style="text-align:center;color:#c3d2e8">📱 Password bhool gaye? Mobile OTP se login karo</p>
     <input type="tel" id="phone" placeholder="Mobile number (sirf admin number chalega)">
     <div id="recaptcha"></div>

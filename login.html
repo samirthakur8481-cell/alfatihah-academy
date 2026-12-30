@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Login — Samisha Skills Academy</title>
-<meta name="description" content="Samisha Skills Academy student login. Ek baar ₹999, saare courses lifetime free.">
+<title>Student Login — D-Growth Mantra Academy</title>
+<meta name="description" content="D-Growth Mantra Academy student login. Ek baar ₹999, saare courses lifetime free.">
 <style>
-:root{--navy:#12233f;--navy2:#1b3358;--gold:#c39a2b;--gold2:#a9821f;--bg:#f4f6f9;--card:#ffffff;--text:#17233a;--muted:#5b6b82;--line:#dde4ee;--green:#1e8e5a;--red:#c0392b}
+:root{--navy:#01153e;--navy2:#0d2a5c;--orange:#f97316;--orange2:#ea580c;--bg:#f4f6f9;--card:#ffffff;--text:#12294f;--muted:#5b6b82;--line:#dde4ee;--green:#1e8e5a;--red:#c0392b}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-a{color:var(--gold2);text-decoration:none}
+a{color:var(--orange2);text-decoration:none}
 #authBox{display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh;background:#fff}
 .left{background:linear-gradient(150deg,var(--navy2),var(--navy) 75%);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
-.left img.logo{width:104px;height:104px;border-radius:50%;box-shadow:0 10px 34px rgba(0,0,0,.35)}
-.left h1{font-size:44px;line-height:1.15;margin:24px 0 14px}.left h1 span{color:#e3c15c}
+.left img.logo{width:min(340px,90%);height:auto;display:block}
+.left h1{font-size:44px;line-height:1.15;margin:24px 0 14px}.left h1 span{color:#fb923c}
 .left .sub{color:#cdd9ec;font-size:17px;line-height:1.7;max-width:520px}
 .feats{margin-top:32px;display:grid;gap:14px}
 .feat{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;max-width:540px}
 .feat .ic{font-size:25px}.feat b{display:block;font-size:16px;margin-bottom:3px}.feat p{color:#b9c8de;font-size:14px;line-height:1.55}
 .right{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:var(--bg)}
-.formcard{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 32px;box-shadow:0 16px 44px rgba(18,35,63,.10)}
-.badge{display:inline-block;background:#f7ecd2;color:#7a5c10;font-weight:bold;padding:7px 16px;border-radius:30px;font-size:13px;margin-bottom:18px}
+.formcard{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 32px;box-shadow:0 16px 44px rgba(13,21,38,.10)}
+.badge{display:inline-block;background:#ffedd5;color:#9a3412;font-weight:bold;padding:7px 16px;border-radius:30px;font-size:13px;margin-bottom:18px}
 .formcard h2{font-size:29px;margin-bottom:6px}.formcard .tag{color:var(--muted);line-height:1.65;margin-bottom:20px}
 input,textarea,select{width:100%;padding:14px 15px;margin:8px 0;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:16px;font-family:inherit}
-input:focus,textarea:focus{outline:2px solid #e8d49a;border-color:var(--gold)}
-button{padding:14px 22px;border:none;border-radius:12px;background:var(--gold);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-button:hover{background:var(--gold2)}
+input:focus,textarea:focus{outline:2px solid #fdba74;border-color:var(--orange)}
+button{padding:14px 22px;border:none;border-radius:12px;background:var(--orange);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:var(--orange2)}
 button.full{width:100%;margin-top:12px}
-button.secondary{background:#fff;border:2px solid var(--gold);color:var(--gold2)}
-button.link{background:none;color:var(--gold2);padding:8px;font-size:15px;text-decoration:underline;width:100%}
+button.secondary{background:#fff;border:2px solid var(--orange);color:var(--orange2)}
+button.link{background:none;color:var(--orange2);padding:8px;font-size:15px;text-decoration:underline;width:100%}
 .msg{margin-top:14px;font-size:15px;line-height:1.6;min-height:22px}.msg.ok{color:var(--green)}.msg.err{color:var(--red)}
 .formcard h3{font-size:24px;margin-bottom:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.grid2{grid-template-columns:1fr}}.small{margin-top:18px;color:var(--muted);font-size:14px;line-height:1.8;text-align:center}
 #dashboard{display:none;grid-template-columns:258px 1fr;min-height:100vh}
 .side{background:var(--navy);color:#fff;padding:28px 18px;position:sticky;top:0;height:100vh;overflow:auto}
-.side img{width:68px;height:68px;border-radius:50%}.side h3{margin:12px 0 4px;font-size:18px}.side h3 span{color:#e3c15c}
+.side img{width:205px;max-width:100%;height:auto;display:block}.side h3{margin:12px 0 4px;font-size:18px}.side h3 span{color:#fb923c}
 .side .wel{color:#a9bcd6;font-size:13px;word-break:break-all;margin-bottom:22px;line-height:1.5}
 .navbtn{display:block;width:100%;text-align:left;background:transparent;color:#dbe6f6;border:1px solid transparent;padding:12px 14px;border-radius:11px;margin:4px 0;font-size:15px;font-weight:normal}
 .navbtn:hover{background:rgba(255,255,255,.07)}
@@ -38,33 +38,33 @@ button.link{background:none;color:var(--gold2);padding:8px;font-size:15px;text-d
 .main{padding:34px 32px;max-width:1020px;width:100%;margin:0 auto}
 .main h2{font-size:28px;margin-bottom:8px;color:var(--navy)}.main .lead{color:var(--muted);line-height:1.65;margin-bottom:22px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 6px 20px rgba(18,35,63,.05)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 6px 20px rgba(13,21,38,.05)}
 .stat .num{font-size:33px;font-weight:800;color:var(--navy)}.stat p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.5}
-.bar{background:#e6ebf2;border-radius:20px;height:13px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));width:0%;transition:width .5s}
-.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 20px rgba(18,35,63,.05)}
+.bar{background:#e6ebf2;border-radius:20px;height:13px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--green));width:0%;transition:width .5s}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 20px rgba(13,21,38,.05)}
 .lesson h3{font-size:18px;margin-bottom:5px;color:var(--navy)}.lesson p{color:var(--muted);font-size:14px;line-height:1.65}
 .lesson video{width:100%;border-radius:12px;margin-top:12px;background:#000}
-.part{margin-top:16px;color:var(--gold2);font-weight:bold;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.part{margin-top:16px;color:var(--orange2);font-weight:bold;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .part .pct{color:var(--green)}
 .progline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--muted)}
 .progline b{color:var(--navy)}
 .lesson .bar{height:9px;flex:1;margin-top:0}
 .sec{display:none}.sec.active{display:block}
 .pill{display:inline-block;padding:4px 13px;border-radius:20px;font-size:13px;font-weight:bold;background:#eef3ea;color:var(--green)}
-.pill.wait{background:#f7ecd2;color:#7a5c10}
+.pill.wait{background:#ffedd5;color:#9a3412}
 .stars{display:flex;gap:6px;margin:10px 0}
 .stars button{background:none;font-size:34px;padding:2px;color:#cbd5e1}
-.stars button.on{color:#e8a90c}
-#certCanvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 36px rgba(18,35,63,.14);margin:16px 0;background:#fffdf4}
+.stars button.on{color:#f97316}
+#certCanvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 36px rgba(13,21,38,.14);margin:16px 0;background:#fff7ed}
 .hist div{border-top:1px solid var(--line);padding:13px 2px;font-size:15px;line-height:1.6}
-.support a.btn{display:inline-block;padding:13px 26px;border-radius:12px;background:var(--gold);color:#fff;font-weight:bold;margin:8px 8px 8px 0}
+.support a.btn{display:inline-block;padding:13px 26px;border-radius:12px;background:var(--orange);color:#fff;font-weight:bold;margin:8px 8px 8px 0}
 @media(max-width:820px){#authBox{grid-template-columns:1fr}.left{padding:36px 24px}.left h1{font-size:33px}#dashboard{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:24px 16px}}
 </style></head><body>
 <div id="authBox">
  <div class="left">
-  <img class="logo" src="images/logo.png" alt="Samisha Skills Academy Logo">
+  <img class="logo" src="images/logo.png" alt="D-Growth Mantra Academy Logo">
   <h1>Seekho. Badho.<br><span>Apna business banao.</span></h1>
-  <p class="sub">Samisha Skills Academy — practical digital marketing courses, ek hi lifetime access mein. Zero se pehle client tak, step-by-step.</p>
+  <p class="sub">D-Growth Mantra Academy — practical digital marketing courses, ek hi lifetime access mein. Zero se pehle client tak, step-by-step.</p>
   <div class="feats">
    <div class="feat"><div class="ic">🎓</div><div><b>Practical Courses</b><p>Meta Ads, Instagram, Retailing Products aur Network Marketing — real kaam par based lessons.</p></div></div>
    <div class="feat"><div class="ic">📊</div><div><b>Automatic Progress</b><p>Video dekhte hi percentage khud badhega — kitna dekha, kitna baaki, sab dashboard mein.</p></div></div>
@@ -109,12 +109,12 @@ button.link{background:none;color:var(--gold2);padding:8px;font-size:15px;text-d
    <button id="backLogin2" class="link">Wapas Login par jao</button>
    <div class="msg" id="resetMsg"></div>
   </div>
-  <p class="small">Access lene ke liye WhatsApp karo:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20mujhe%20Samisha%20Skills%20Academy%20join%20karni%20hai" target="_blank">+91 91380 06121</a> • <a href="index.html">Website par wapas</a></p>
+  <p class="small">Access lene ke liye WhatsApp karo:<br><a href="https://wa.me/919138006121?text=Hi%20Samir%2C%20mujhe%20D-Growth%20Mantra%20Academy%20join%20karni%20hai" target="_blank">+91 91380 06121</a> • <a href="index.html">Website par wapas</a></p>
  </div></div>
 </div>
 <div id="dashboard">
  <aside class="side">
-  <img src="images/logo.png" alt="Logo"><h3>Samisha <span>Skills Academy</span></h3>
+  <img src="images/logo.png" alt="D-Growth Mantra Academy">
   <p class="wel" id="welcome"></p>
   <button class="navbtn active" data-sec="secDash">🏠 Dashboard</button>
   <button class="navbtn" data-sec="secCourses">🎓 My Courses</button>
@@ -519,76 +519,107 @@ function certName(){
 function drawCertificate(){
   const c = document.getElementById('certCanvas');
   const x = c.getContext('2d');
-  const W=1600,H=1131;
+  const W=1600,H=1131,cx=W/2;
+  const NAVY='#01153e', ORANGE='#f97316', DARKORANGE='#c2410c', GRAY='#475569', LIGHT='#94a3b8';
+  // soft warm-white background
   const g = x.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,'#fffdf4'); g.addColorStop(.55,'#fdf6dd'); g.addColorStop(1,'#f6e7bb');
+  g.addColorStop(0,'#ffffff'); g.addColorStop(.6,'#fdfcfa'); g.addColorStop(1,'#fff7ed');
   x.fillStyle=g; x.fillRect(0,0,W,H);
-  // navy side band
-  x.fillStyle='#12233f'; x.fillRect(0,0,120,H);
-  x.fillStyle='#c39a2b'; x.fillRect(120,0,8,H);
-  x.save(); x.translate(62,H/2); x.rotate(-Math.PI/2);
-  x.fillStyle='#e3c15c'; x.font='bold 34px Georgia'; x.textAlign='center';
-  x.fillText('S A M I S H A   S K I L L S   A C A D E M Y',0,12); x.restore();
-  // borders
-  x.strokeStyle='#a9821f'; x.lineWidth=6; x.strokeRect(160,42,W-202,H-84);
-  x.lineWidth=2; x.strokeRect(182,64,W-246,H-128);
-  // corner ornaments
-  x.fillStyle='#c39a2b';
-  [[182,64],[W-64,64],[182,H-64],[W-64,H-64]].forEach(p=>{ x.beginPath(); x.arc(p[0],p[1],13,0,7); x.fill(); });
-  const cx = 860;
-  x.textAlign='center';
-  x.fillStyle='#a9821f'; x.font='bold 40px Georgia';
-  x.fillText('SAMISHA SKILLS ACADEMY', cx, 330);
-  x.fillStyle='#5b6b82'; x.font='26px Arial';
-  x.fillText('Learn  •  Grow  •  Achieve', cx, 368);
-  x.fillStyle='#12233f'; x.font='bold 76px Georgia';
-  x.fillText('Certificate of Completion', cx, 462);
-  x.strokeStyle='#c39a2b'; x.lineWidth=3;
-  x.beginPath(); x.moveTo(cx-260,492); x.lineTo(cx+260,492); x.stroke();
-  x.fillStyle='#444'; x.font='34px Arial';
-  x.fillText('This is to proudly certify that', cx, 556);
-  x.fillStyle='#8a6508'; x.font='italic bold 88px Georgia';
-  x.fillText(certName(), cx, 656);
-  x.strokeStyle='#d9c27a'; x.lineWidth=2;
-  x.beginPath(); x.moveTo(cx-330,682); x.lineTo(cx+330,682); x.stroke();
-  x.fillStyle='#444'; x.font='33px Arial';
-  x.fillText('has successfully completed the courses at Samisha Skills Academy.', cx, 738);
-  x.fillStyle='#5b6b82'; x.font='29px Arial';
-  x.fillText('Meta Ads  •  Instagram Mastery  •  Social Media Marketing', cx, 788);
-  x.fillText('Dropshipping  •  Facebook Ads  •  Retailing Products  •  Network Marketing', cx, 828);
-  // date + cert id left
-  x.textAlign='left'; x.fillStyle='#12233f'; x.font='bold 30px Arial';
-  x.fillText('Date: ' + new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}), 250, 985);
-  x.fillStyle='#5b6b82'; x.font='24px Arial';
-  const cid = 'SSA-' + (currentUser ? currentUser.uid.slice(0,6).toUpperCase() : 'STUDENT') + '-' + new Date().getFullYear();
-  x.fillText('Certificate ID: ' + cid, 250, 1025);
-  // seal
-  const sx=560, sy=975;
-  x.beginPath(); x.arc(sx,sy,58,0,7); x.fillStyle='#c39a2b'; x.fill();
-  x.beginPath(); x.arc(sx,sy,46,0,7); x.fillStyle='#e3c15c'; x.fill();
-  x.fillStyle='#12233f'; x.font='bold 30px Georgia'; x.textAlign='center';
-  x.fillText('★', sx, sy+11);
+  // thin elegant double border
+  x.strokeStyle=NAVY; x.lineWidth=3; x.strokeRect(36,36,W-72,H-72);
+  x.strokeStyle=ORANGE; x.lineWidth=1.5; x.strokeRect(50,50,W-100,H-100);
+  x.textAlign='center'; x.textBaseline='alphabetic';
+
+  // academy word under logo
+  x.fillStyle=ORANGE; x.font='bold 25px Arial';
+  try{ x.letterSpacing='14px'; }catch(e){}
+  x.fillText('A C A D E M Y', cx+7, 322);
+  try{ x.letterSpacing='0px'; }catch(e){}
+
+  // title
+  x.fillStyle=NAVY; x.font='bold 66px Georgia';
+  x.fillText('Certificate of Completion', cx, 408);
+  // divider with centre diamond
+  x.strokeStyle=ORANGE; x.lineWidth=2;
+  x.beginPath(); x.moveTo(cx-210,438); x.lineTo(cx-22,438); x.moveTo(cx+22,438); x.lineTo(cx+210,438); x.stroke();
+  x.save(); x.translate(cx,438); x.rotate(Math.PI/4); x.fillStyle=ORANGE; x.fillRect(-7,-7,14,14); x.restore();
+
+  x.fillStyle=GRAY; x.font='28px Arial';
+  x.fillText('This is to proudly certify that', cx, 502);
+
+  // student name — biggest element, auto-shrink for long names
+  const name = certName();
+  let nameSize = 86;
+  x.font='italic bold '+nameSize+'px Georgia';
+  while(x.measureText(name).width > 1080 && nameSize > 40){
+    nameSize -= 4; x.font='italic bold '+nameSize+'px Georgia';
+  }
+  x.fillStyle=DARKORANGE;
+  x.fillText(name, cx, 592);
+  const ruleW = Math.max(360, Math.min(760, x.measureText(name).width + 120));
+  x.strokeStyle='#fdba74'; x.lineWidth=2;
+  x.beginPath(); x.moveTo(cx-ruleW/2,622); x.lineTo(cx+ruleW/2,622); x.stroke();
+
+  x.fillStyle='#334155'; x.font='30px Arial';
+  x.fillText('has successfully completed the courses at D-Growth Mantra Academy.', cx, 682);
+  x.fillStyle=GRAY; x.font='25px Arial';
+  x.fillText('Meta Ads  •  Instagram Mastery  •  Social Media Marketing', cx, 730);
+  x.fillText('Dropshipping  •  Facebook Ads  •  Retailing Products  •  Network Marketing', cx, 768);
+
+  // footer: date (left)
+  x.textAlign='left';
+  x.fillStyle=ORANGE; x.font='bold 20px Arial';
+  try{ x.letterSpacing='4px'; }catch(e){}
+  x.fillText('DATE', 170, 918);
+  try{ x.letterSpacing='0px'; }catch(e){}
+  x.fillStyle=NAVY; x.font='bold 29px Arial';
+  x.fillText(new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}), 170, 956);
+  const cid = 'DGM-' + (currentUser ? currentUser.uid.slice(0,6).toUpperCase() : 'STUDENT') + '-' + new Date().getFullYear();
+  x.fillStyle=LIGHT; x.font='22px Arial';
+  x.fillText('Certificate ID: ' + cid, 170, 992);
+
+  // seal (centre)
+  const sx=cx, sy=938;
+  x.beginPath(); x.arc(sx,sy,54,0,7); x.fillStyle=NAVY; x.fill();
+  x.beginPath(); x.arc(sx,sy,54,0,7); x.strokeStyle=ORANGE; x.lineWidth=3; x.stroke();
+  x.beginPath(); x.arc(sx,sy,43,0,7); x.strokeStyle='#fb923c'; x.lineWidth=1.5; x.stroke();
+  x.fillStyle=ORANGE; x.textAlign='center';
+  x.beginPath();
+  for(let i=0;i<10;i++){
+    const r=i%2?8:19, a=-Math.PI/2+i*Math.PI/5;
+    const px=sx+r*Math.cos(a), py=sy-12+r*Math.sin(a);
+    i?x.lineTo(px,py):x.moveTo(px,py);
+  }
+  x.closePath(); x.fill();
+  x.fillStyle='#ffffff'; x.font='bold 17px Arial';
+  x.fillText('DGM', sx, sy+28);
+
+  // logo — small, wide, centred at top (source cropped tight so no big navy block)
   const logoImg = new Image();
-  logoImg.onload = () => { x.save(); x.beginPath(); x.arc(cx,185,82,0,7); x.clip(); x.drawImage(logoImg,cx-82,103,164,164); x.restore(); drawSig(); };
+  logoImg.onload = () => {
+    const lw=460, lh=lw*790/1750;
+    x.drawImage(logoImg, 70, 210, 1750, 790, cx-lw/2, 74, lw, lh);
+    drawSig();
+  };
   logoImg.onerror = () => drawSig();
   logoImg.src = 'images/logo.png';
   function drawSig(){
     const sigImg = new Image();
     sigImg.onload = () => {
-      const sw=420, sh=sw*sigImg.height/sigImg.width;
-      x.drawImage(sigImg, 1080, 868, sw, sh);
+      const sw=340, sh=sw*sigImg.height/sigImg.width;
+      x.drawImage(sigImg, 1230-sw/2, 946-sh, sw, sh);
       finish();
     };
     sigImg.onerror = () => finish();
     sigImg.src = 'images/signature.png';
   }
   function finish(){
-    x.strokeStyle='#a9821f'; x.lineWidth=2;
-    x.beginPath(); x.moveTo(1070,985); x.lineTo(1500,985); x.stroke();
-    x.textAlign='center'; x.fillStyle='#12233f'; x.font='bold 38px Arial';
-    x.fillText('Samir Thakur', 1285, 1028);
-    x.fillStyle='#5b6b82'; x.font='27px Arial';
-    x.fillText('Founder, Samisha Skills Academy', 1285, 1064);
+    x.strokeStyle=ORANGE; x.lineWidth=2;
+    x.beginPath(); x.moveTo(1060,956); x.lineTo(1400,956); x.stroke();
+    x.textAlign='center'; x.fillStyle=NAVY; x.font='bold 33px Arial';
+    x.fillText('Samir Thakur', 1230, 998);
+    x.fillStyle=GRAY; x.font='23px Arial';
+    x.fillText('Founder, D-Growth Mantra Academy', 1230, 1032);
   }
   c.style.display='block';
   return c;
@@ -614,7 +645,7 @@ document.getElementById('certDownloadBtn').onclick = () => {
   const c = drawCertificate();
   setTimeout(()=>{
     const a=document.createElement('a');
-    a.download='Samisha-Skills-Academy-Certificate.png';
+    a.download='D-Growth-Mantra-Academy-Certificate.png';
     a.href=c.toDataURL('image/png');
     a.click();
   }, 600);
