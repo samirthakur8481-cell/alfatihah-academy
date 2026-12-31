@@ -586,7 +586,7 @@ onAuthStateChanged(auth, async user =>{
    const base = { email: user.email, status: 'pending', createdAt: Date.now(), referredBy: localStorage.getItem('aa-ref') || '' };
    if(pendingSignup) Object.assign(base, pendingSignup);
    await setDoc(ref, base);
-   myProfile = base;
+   myProfile = base; status = 'pending';
   } else {
    status = snap.data().status || 'pending';
    remoteProgress = snap.data().progress || null;
@@ -596,7 +596,16 @@ onAuthStateChanged(auth, async user =>{
     myProfile = Object.assign({}, myProfile, pendingSignup);
    }
   }
- } catch(e){ status = 'approved'; }
+ } catch(e){
+  document.getElementById('authBox').style.display = 'grid';
+  document.getElementById('dashboard').style.display = 'none';
+  showView('loginView');
+  show('We could not verify your account access. Please check your internet and try again. If the problem continues, contact Samir on WhatsApp at +91 91380 06121.', false);
+  let rb=document.getElementById('retryAccessBtn');
+  if(!rb){ rb=document.createElement('button'); rb.id='retryAccessBtn'; rb.className='full secondary'; rb.textContent='Try Again'; rb.onclick=()=>location.reload(); document.getElementById('msg').after(rb); }
+  rb.style.display='block';
+  return;
+ }
  const isAdmin = user.email && ['teamalfatihah@gmail.com','samirthakur8481@gmail.com'].includes(user.email.toLowerCase());
  if(status === 'approved' || isAdmin){
   document.getElementById('authBox').style.display = 'none';
