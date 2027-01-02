@@ -23,7 +23,7 @@ button.full{width:100%;margin-top:12px}
 .counts div{flex:1;background:#01153e;border:1px solid #1e3a6e;border-radius:14px;padding:16px}
 .counts b{font-size:26px;color:#f97316;display:block}
 #panel{display:none}
-</style></head><body><div class="wrap"><h1>Admin <span>Panel</span></h1><p class="sub">Grant or stop student access from here.<br>Click <b>Approve</b> only after you receive the payment.</p><div class="card" id="loginCard"><input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)"><input type="password" id="password" placeholder="Password"><button class="full" id="loginBtn">Admin Login</button><button class="full secondary" id="signupBtn">Create Admin Account</button><hr style="border-color:#1e3a6e;margin:22px 0"><p style="text-align:center;color:#c3d2e8">Forgot your password? Log in with a mobile OTP.</p><input type="tel" id="phone" placeholder="Mobile number (admin only)"><div id="recaptcha"></div><button class="full" id="otpBtn">Send OTP</button><input type="text" id="otp" placeholder="Enter OTP" style="display:none"><button class="full" id="verifyBtn" style="display:none">Verify OTP and Login</button><div class="msg" id="msg"></div></div><div id="panel"><div class="card"><div class="counts"><div><b id="cTotal">0</b>Total Students</div><div><b id="cPending">0</b>Pending</div><div><b id="cApproved">0</b>Approved</div></div><h2 style="text-align:center;margin:18px 0 10px">Commission Summary</h2><div class="counts"><div><b id="cCommDue">₹0</b>To Pay</div><div><b id="cCommPaid">₹0</b>Commission Paid</div><div><b id="cCollection">₹0</b>Total Collection</div></div><p style="text-align:center;color:#c3d2e8;font-size:14px">The referrer receives ₹300 for every approved student. After making the payment, click “Mark as Paid” on the student card.</p><button class="full secondary" id="refreshBtn">Refresh List</button><div id="list"></div><h2 style="text-align:center;margin:26px 0 10px">🔔 Send Notification</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Write an important update here. After you publish it, every student will see it in the Notifications section of the dashboard.</p><input id="notifTitle" placeholder="Notification title. For example: New course is live"><textarea id="notifMessage" rows="4" placeholder="Write your message for students..."></textarea><button class="full" id="notifPublishBtn">Publish Notification</button><div class="msg" id="notifMsg"></div><div id="notifList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Withdrawal Requests</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Send the UPI payment first, then click “Mark as Paid”.</p><div id="wdList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Support Messages</h2><div id="supList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Student Reviews</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">These are reviews submitted by students. Hide any inappropriate review.</p><div id="revList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><input type="password" id="newPassword" placeholder="New password (keep it long and strong)"><button class="full" id="changeBtn">Change Password</button><div class="msg" id="msg2"></div><button class="full secondary" id="logoutBtn">Logout</button></div></div></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+</style></head><body><div class="wrap"><h1>Admin <span>Panel</span></h1><p class="sub">Grant or stop student access from here.<br>Click <b>Approve</b> only after you receive the payment.</p><div class="card" id="loginCard"><input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)"><input type="password" id="password" placeholder="Password"><button class="full" id="loginBtn">Admin Login</button><button class="full secondary" id="signupBtn">Create Admin Account</button><hr style="border-color:#1e3a6e;margin:22px 0"><p style="text-align:center;color:#c3d2e8">Forgot your password? Log in with a mobile OTP.</p><input type="tel" id="phone" placeholder="Mobile number (admin only)"><div id="recaptcha"></div><button class="full" id="otpBtn">Send OTP</button><input type="text" id="otp" placeholder="Enter OTP" style="display:none"><button class="full" id="verifyBtn" style="display:none">Verify OTP and Login</button><div class="msg" id="msg"></div></div><div id="panel"><div class="card"><div class="counts"><div><b id="cTotal">0</b>Total Students</div><div><b id="cPending">0</b>Pending</div><div><b id="cApproved">0</b>Approved</div></div><h2 style="text-align:center;margin:18px 0 10px">Commission Summary</h2><div class="counts"><div><b id="cCommDue">₹0</b>To Pay</div><div><b id="cCommPaid">₹0</b>Commission Paid</div><div><b id="cCollection">₹0</b>Total Collection</div></div><p style="text-align:center;color:#c3d2e8;font-size:14px">The referrer receives ₹300 for every approved student. If the referrer is an Other (Outside India) student, the commission is 1000 for every approved student. After making the payment, click “Mark as Paid” on the student card.</p><button class="full secondary" id="refreshBtn">Refresh List</button><div id="list"></div><h2 style="text-align:center;margin:26px 0 10px">🔔 Send Notification</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Write an important update here. After you publish it, every student will see it in the Notifications section of the dashboard.</p><input id="notifTitle" placeholder="Notification title. For example: New course is live"><textarea id="notifMessage" rows="4" placeholder="Write your message for students..."></textarea><button class="full" id="notifPublishBtn">Publish Notification</button><div class="msg" id="notifMsg"></div><div id="notifList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Withdrawal Requests</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Send the payment first, then click “Mark as Paid”. For Other students, coordinate on WhatsApp.</p><div id="wdList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Support Messages</h2><div id="supList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Student Reviews</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">These are reviews submitted by students. Hide any inappropriate review.</p><div id="revList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><input type="password" id="newPassword" placeholder="New password (keep it long and strong)"><button class="full" id="changeBtn">Change Password</button><div class="msg" id="msg2"></div><button class="full secondary" id="logoutBtn">Logout</button></div></div></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
@@ -88,8 +88,8 @@ async function loadStudents(){
  list.innerHTML = '<p style="text-align:center;color:#c3d2e8">Loading...</p>';
  try {
   const snap = await getDocs(collection(db, 'students'));
-  let total = 0, pending = 0, approved = 0, commDue = 0, commPaid = 0;
-  const byCode = {}; snap.forEach(d2 =>{ const em=(d2.data().email || d2.id.slice(0,8)); byCode[d2.id.slice(0,8)] = em; byCode[d2.id] = em; });
+  let total = 0, pending = 0, approved = 0, commDue = 0, commPaid = 0, commDueOther = 0, commPaidOther = 0;
+  const byCode = {}; const byData = {}; snap.forEach(d2 =>{ const em=(d2.data().email || d2.id.slice(0,8)); byCode[d2.id.slice(0,8)] = em; byCode[d2.id] = em; byData[d2.id.slice(0,8)] = d2.data(); byData[d2.id] = d2.data(); });
   list.innerHTML = '';
   snap.forEach(d =>{
    const s = d.data();
@@ -101,16 +101,22 @@ async function loadStudents(){
    const statusText = s.status === 'approved'? 'Approved. Access is open.' : s.status === 'rejected'? 'Rejected. No access.' : 'Pending. Please check payment.';
    const refEmail = s.referredBy? (byCode[s.referredBy] || s.referredBy) : '';
    const hasComm = s.status === 'approved' &&!!s.referredBy;
-   if(hasComm && s.commissionPaid) commPaid += 300; else if(hasComm) commDue += 300;
+   const refData = s.referredBy ? (byData[s.referredBy] || {}) : {};
+   const refOther = refData.country === 'Other';
+   const commAmt = refOther ? 1000 : 300;
+   const commLabel = refOther ? '1000' : '₹300';
+   if(hasComm && s.commissionPaid){ if(refOther) commPaidOther += commAmt; else commPaid += commAmt; }
+   else if(hasComm){ if(refOther) commDueOther += commAmt; else commDue += commAmt; }
    const pct = s.progress? Math.round(Object.values(s.progress).reduce((a,v)=>a+Math.min(v.pos||0,v.dur||0),0) / Math.max(1,Object.values(s.progress).reduce((a,v)=>a+(v.dur||0),0)) * 100) : 0;
    div.innerHTML = '<div class="email">' + (s.name? s.name + ', ' : '') + (s.email || '') + '</div>' +
     '<div class="meta">' +
     (s.mobile? ' Mobile: <b>' + s.mobile + '</b><br>' : '') +
     ((s.city || s.state)? ' ' + [s.city, s.state, s.pincode].filter(Boolean).join(', ') + '<br>' : '') +
     (s.address? ' ' + s.address + '<br>' : '') +
+    'Country: <b>' + (s.country === 'Other' ? 'Other (Outside India)' : 'India') + '</b><br>' +
     'Course progress: <b>' + pct + '%</b><br>' +
     'Account created: ' + (s.createdAt? new Date(s.createdAt).toLocaleString('en-IN') : '-') +
-    (refEmail? '<br>Referred by: <b>' + refEmail + '</b>' + (hasComm? (s.commissionPaid? '. ₹300 commission paid.' : '. ₹300 commission to pay.') : '. ₹300 will be earned after approval.') : '<br>Referral: Direct admission') + '</div>' +
+    (refEmail? '<br>Referred by: <b>' + refEmail + '</b> (' + (refOther ? 'Other' : 'India') + ')' + (hasComm? (s.commissionPaid? '. ' + commLabel + ' commission paid.' : '. ' + commLabel + ' commission to pay.') : '. ' + commLabel + ' will be earned after approval.') : '<br>Referral: Direct admission') + '</div>' +
     '<span class="status ' + (s.status || 'pending') + '">' + statusText + '</span><br>';
    const okBtn = document.createElement('button');
    okBtn.textContent = 'Approve and Open Access';
@@ -149,8 +155,9 @@ async function loadStudents(){
   document.getElementById('cTotal').textContent = total;
   document.getElementById('cPending').textContent = pending;
   document.getElementById('cApproved').textContent = approved;
-  document.getElementById('cCommDue').textContent = '₹' + commDue;
-  document.getElementById('cCommPaid').textContent = '₹' + commPaid;
+  const fmtComm = (india, other) => other ? ('₹' + india + ' + ' + other) : ('₹' + india);
+  document.getElementById('cCommDue').textContent = fmtComm(commDue, commDueOther);
+  document.getElementById('cCommPaid').textContent = fmtComm(commPaid, commPaidOther);
   document.getElementById('cCollection').textContent = '₹' + (approved * 999);
  } catch(e){
   list.innerHTML = '<p style="text-align:center;color:#ff7b7b">The list could not be loaded. Please refresh the page after some time.</p>';
@@ -169,7 +176,7 @@ async function loadWithdrawals(){
   rows.forEach(w=>{
    const div=document.createElement('div'); div.className='student';
    const st=w.status==='paid'?'Paid':w.status==='rejected'?'Rejected':'Pending. Payment is due.';
-   div.innerHTML='<div class="email">₹'+(+w.amount||0)+', '+escA(w.name||'')+'</div><div class="meta">UPI/Mobile: <b>'+escA(w.upi||'')+'</b><br>Email: '+escA(w.email||'')+'<br>'+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='paid'?'approved':w.status==='rejected'?'rejected':'pending')+'">'+st+'</span><br>';
+   const wOther=w.country==='Other'; div.innerHTML='<div class="email">'+(wOther?'':'₹')+(+w.amount||0)+', '+escA(w.name||'')+'</div><div class="meta">'+(wOther?'Country: <b>Other (Outside India)</b><br>Payment: <b>Coordinate on WhatsApp</b>':'UPI/Mobile: <b>'+escA(w.upi||'')+'</b>')+'<br>Email: '+escA(w.email||'')+'<br>'+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='paid'?'approved':w.status==='rejected'?'rejected':'pending')+'">'+st+'</span><br>';
    if(w.status!=='paid'){
     const b=document.createElement('button'); b.textContent='Mark as Paid';
     b.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'paid',paidAt:Date.now()}); loadWithdrawals(); };
