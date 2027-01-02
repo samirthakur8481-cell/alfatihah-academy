@@ -1,29 +1,123 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Panel, D-Growth Mantra Academy</title><meta name="robots" content="noindex"><style>*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#01153e;color:#eef2f8;min-height:100vh;padding:26px 18px;width:100%;overflow-x:hidden}img{max-width:100%;height:auto}
-.wrap{max-width:880px;width:100%;margin:0 auto}
-h1{font-size:30px;text-align:center;margin-bottom:6px}
-h1 span{color:#f97316}
-.sub{text-align:center;color:#c3d2e8;margin-bottom:26px;line-height:1.6}
-.card{background:#0d2a5c;border:1px solid #f97316;border-radius:20px;padding:30px;margin-bottom:20px}
-input,textarea{width:100%;font-family:inherit;padding:15px 16px;margin:8px 0;border-radius:12px;border:1px solid #1e3a6e;background:#01153e;color:#eef2f8;font-size:16px}
-button{padding:13px 24px;border:none;border-radius:40px;background:linear-gradient(135deg,#f97316,#ea580c);color:#01102e;font-size:16px;font-weight:bold;cursor:pointer;margin:6px 4px}
-button.reject{background:transparent;border:2px solid #ff7b7b;color:#ff7b7b}
-button.secondary{background:transparent;border:2px solid #f97316;color:#f97316}
-button.full{width:100%;margin-top:12px}
-.msg{text-align:center;margin-top:14px;min-height:24px}
-.msg.ok{color:#3ddc84}.msg.err{color:#ff7b7b}
-.student{background:#01153e;border:1px solid #1e3a6e;border-radius:16px;padding:20px;margin:14px 0}
-.student .email{font-size:18px;font-weight:bold;word-break:break-all}
-.student .meta{color:#c3d2e8;font-size:14px;margin:6px 0 12px;line-height:1.6}
-.status{display:inline-block;padding:5px 16px;border-radius:20px;font-size:14px;font-weight:bold}
-.status.pending{background:#7c2d12;color:#fb923c}
-.status.approved{background:#123f28;color:#3ddc84}
-.status.rejected{background:#4a1616;color:#ff9b9b}
-.counts{display:flex;gap:12px;text-align:center;margin-bottom:8px}
-.counts div{flex:1;background:#01153e;border:1px solid #1e3a6e;border-radius:14px;padding:16px}
-.counts b{font-size:26px;color:#f97316;display:block}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Panel, D-Growth Mantra Academy</title><meta name="robots" content="noindex"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f8;color:#12233f;min-height:100vh;width:100%;overflow-x:hidden;font-size:14px}
+img{max-width:100%;height:auto}
+.topbar{position:sticky;top:0;z-index:50;background:#01153e;color:#fff;display:flex;align-items:center;gap:12px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.burger{background:transparent;border:none;color:#fff;font-size:24px;cursor:pointer;padding:2px 8px;line-height:1}
+.topbar h1{font-size:18px;font-weight:bold}
+.topbar h1 span{color:#f97316}
+.topbar .spacer{flex:1}
+.topbar button.small{background:#f97316;color:#01102e;border:none;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:bold;cursor:pointer}
+.drawer{position:fixed;top:0;left:-280px;width:260px;height:100%;background:#01153e;color:#fff;z-index:100;transition:left .25s;padding:18px 0;overflow-y:auto}
+.drawer.open{left:0}
+.drawer h2{font-size:16px;padding:0 20px 14px;border-bottom:1px solid #1e3a6e}
+.drawer h2 span{color:#f97316}
+.navitem{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent;border:none;color:#dbe6f5;font-size:14px;padding:13px 20px;cursor:pointer}
+.navitem:hover,.navitem.active{background:#0d2a5c;color:#fff;border-left:4px solid #f97316}
+.navitem .cnt{background:#f97316;color:#01102e;border-radius:12px;padding:1px 9px;font-size:12px;font-weight:bold}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none}
+.overlay.show{display:block}
+.wrap{max-width:980px;width:100%;margin:0 auto;padding:18px 14px 40px}
+.sub{text-align:center;color:#5b6b82;margin-bottom:18px;line-height:1.5;font-size:13px}
+.card{background:#fff;border:1px solid #d7e0ee;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(1,21,62,.06)}
+.card h2{font-size:16px;color:#01153e;margin-bottom:4px}
+.card .hint{color:#5b6b82;font-size:12px;margin-bottom:12px;line-height:1.5}
+input,textarea,select{width:100%;font-family:inherit;padding:11px 12px;margin:6px 0;border-radius:9px;border:1px solid #c4d0e2;background:#fff;color:#12233f;font-size:14px}
+button{padding:9px 16px;border:none;border-radius:22px;background:linear-gradient(135deg,#f97316,#ea580c);color:#01102e;font-size:13px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
+button.reject{background:#fff;border:1.5px solid #e05252;color:#c0392b}
+button.secondary{background:#fff;border:1.5px solid #f97316;color:#ea580c}
+button.full{width:100%;margin-top:10px}
+.msg{text-align:center;margin-top:12px;min-height:20px;font-size:13px}
+.msg.ok{color:#1e9e57}.msg.err{color:#c0392b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#01153e;border-radius:12px;padding:14px 12px;text-align:center;color:#c3d2e8;font-size:12px}
+.stat b{display:block;font-size:20px;color:#f97316;margin-bottom:3px;word-break:break-word}
+.stat.light{background:#fff7ef;border:1px solid #f5c48d;color:#7c4a12}
+.stat.light b{color:#ea580c}
+.sec{display:none}
+.sec.active{display:block}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:2;min-width:180px;margin:0}
+.tools select{flex:1;min-width:130px;margin:0}
+.row{background:#fff;border:1px solid #d7e0ee;border-left:4px solid #c4d0e2;border-radius:10px;padding:12px 14px;margin:8px 0}
+.row.pending{border-left-color:#f97316}
+.row.approved{border-left-color:#1e9e57}
+.row.rejected{border-left-color:#e05252}
+.row .name{font-size:15px;font-weight:bold;color:#01153e}
+.row .meta{color:#5b6b82;font-size:12.5px;line-height:1.65;margin:4px 0 8px;word-break:break-word}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:bold;margin-left:6px;vertical-align:middle}
+.tag.pending{background:#fff1e2;color:#c25e10}
+.tag.approved{background:#e2f6ea;color:#157347}
+.tag.rejected{background:#fde8e8;color:#b02a2a}
+.tag.other{background:#e8e2fd;color:#5b3df0}
+.tag.india{background:#e2ecfd;color:#1d4fa1}
+.tag.direct{background:#eef2f8;color:#5b6b82}
+.tag.ref{background:#fff7ef;color:#c25e10}
+.empty{text-align:center;color:#5b6b82;padding:22px 10px;font-size:13px}
 #panel{display:none}
-</style></head><body><div class="wrap"><h1>Admin <span>Panel</span></h1><p class="sub">Grant or stop student access from here.<br>Click <b>Approve</b> only after you receive the payment.</p><div class="card" id="loginCard"><input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)"><input type="password" id="password" placeholder="Password"><button class="full" id="loginBtn">Admin Login</button><button class="full secondary" id="signupBtn">Create Admin Account</button><hr style="border-color:#1e3a6e;margin:22px 0"><p style="text-align:center;color:#c3d2e8">Forgot your password? Log in with a mobile OTP.</p><input type="tel" id="phone" placeholder="Mobile number (admin only)"><div id="recaptcha"></div><button class="full" id="otpBtn">Send OTP</button><input type="text" id="otp" placeholder="Enter OTP" style="display:none"><button class="full" id="verifyBtn" style="display:none">Verify OTP and Login</button><div class="msg" id="msg"></div></div><div id="panel"><div class="card"><div class="counts"><div><b id="cTotal">0</b>Total Students</div><div><b id="cPending">0</b>Pending</div><div><b id="cApproved">0</b>Approved</div></div><h2 style="text-align:center;margin:18px 0 10px">Commission Summary</h2><div class="counts"><div><b id="cCommDue">₹0</b>To Pay</div><div><b id="cCommPaid">₹0</b>Commission Paid</div><div><b id="cCollection">₹0</b>Total Collection</div></div><p style="text-align:center;color:#c3d2e8;font-size:14px">The referrer receives ₹300 for every approved student. If the referrer is an Other (Outside India) student, the commission is 1000 for every approved student. After making the payment, click “Mark as Paid” on the student card.</p><button class="full secondary" id="refreshBtn">Refresh List</button><div id="list"></div><h2 style="text-align:center;margin:26px 0 10px">🔔 Send Notification</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Write an important update here. After you publish it, every student will see it in the Notifications section of the dashboard.</p><input id="notifTitle" placeholder="Notification title. For example: New course is live"><textarea id="notifMessage" rows="4" placeholder="Write your message for students..."></textarea><button class="full" id="notifPublishBtn">Publish Notification</button><div class="msg" id="notifMsg"></div><div id="notifList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Withdrawal Requests</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">Send the payment first, then click “Mark as Paid”. For Other students, coordinate on WhatsApp.</p><div id="wdList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Support Messages</h2><div id="supList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><h2 style="text-align:center;margin:26px 0 10px">Student Reviews</h2><p style="text-align:center;color:#c3d2e8;font-size:14px">These are reviews submitted by students. Hide any inappropriate review.</p><div id="revList"><p style="text-align:center;color:#c3d2e8">Loading...</p></div><input type="password" id="newPassword" placeholder="New password (keep it long and strong)"><button class="full" id="changeBtn">Change Password</button><div class="msg" id="msg2"></div><button class="full secondary" id="logoutBtn">Logout</button></div></div></div><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+.loginwrap{max-width:440px;margin:0 auto}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.topbar h1{font-size:16px}}
+</style></head><body>
+<div class="topbar"><button class="burger" id="burgerBtn" aria-label="Menu">☰</button><h1>D-Growth Mantra <span>Admin</span></h1><div class="spacer"></div><button class="small" id="refreshBtn">Refresh</button></div>
+<div class="overlay" id="overlay"></div>
+<nav class="drawer" id="drawer"><h2>Admin <span>Panel</span></h2>
+<button class="navitem active" data-sec="secDash">Dashboard</button>
+<button class="navitem" data-sec="secAll">All Students <span class="cnt" id="cntAll">0</span></button>
+<button class="navitem" data-sec="secDirect">Direct Students <span class="cnt" id="cntDirect">0</span></button>
+<button class="navitem" data-sec="secIndirect">Indirect (Referral) <span class="cnt" id="cntIndirect">0</span></button>
+<button class="navitem" data-sec="secOther">Other (Outside India) <span class="cnt" id="cntOther">0</span></button>
+<button class="navitem" data-sec="secWdIndia">Withdrawals – India <span class="cnt" id="cntWdIndia">0</span></button>
+<button class="navitem" data-sec="secWdOther">Withdrawals – Other <span class="cnt" id="cntWdOther">0</span></button>
+<button class="navitem" data-sec="secReviews">Student Reviews</button>
+<button class="navitem" data-sec="secSupport">Support Messages</button>
+<button class="navitem" data-sec="secNotif">Send Notification</button>
+<button class="navitem" data-sec="secSettings">Settings / Password</button>
+</nav>
+<div class="wrap">
+<div class="loginwrap"><div class="card" id="loginCard"><h2>Admin Login</h2><p class="hint">Click <b>Approve</b> only after you receive the payment.</p><input type="email" id="email" placeholder="Admin email (teamalfatihah@gmail.com)"><input type="password" id="password" placeholder="Password"><button class="full" id="loginBtn">Admin Login</button><button class="full secondary" id="signupBtn">Create Admin Account</button><hr style="border-color:#d7e0ee;margin:18px 0"><p class="hint" style="text-align:center">Forgot your password? Log in with a mobile OTP.</p><input type="tel" id="phone" placeholder="Mobile number (admin only)"><div id="recaptcha"></div><button class="full" id="otpBtn">Send OTP</button><input type="text" id="otp" placeholder="Enter OTP" style="display:none"><button class="full" id="verifyBtn" style="display:none">Verify OTP and Login</button><div class="msg" id="msg"></div></div></div>
+<div id="panel">
+<section class="sec active" id="secDash"><div class="card"><h2>Dashboard – Total Hisaab</h2><p class="hint">Sab kuch ek nazar mein. Menu (☰) se alag-alag list kholo.</p>
+<div class="grid">
+<div class="stat"><b id="cTotal">0</b>Total Students</div>
+<div class="stat light"><b id="cPending">0</b>Pending Approval</div>
+<div class="stat"><b id="cApproved">0</b>Approved</div>
+<div class="stat"><b id="cCollection">₹0</b>Total Collection</div>
+<div class="stat light"><b id="cCommDueIndia">₹0</b>Commission Due – India</div>
+<div class="stat light"><b id="cCommDueOther">0</b>Commission Due – Other</div>
+<div class="stat"><b id="cCommPaid">₹0</b>Commission Paid</div>
+<div class="stat light"><b id="cWdPending">0</b>Pending Withdrawals</div>
+</div>
+<p class="hint" style="margin-top:12px">Referrer ko har approved student par ₹300 commission milta hai. Referrer Other (Outside India) ho to commission 1000 hai. Payment karne ke baad student card par “Mark Commission as Paid” dabao.</p>
+<div class="grid">
+<div class="stat"><b id="dDirect">0</b>Direct Students</div>
+<div class="stat"><b id="dIndirect">0</b>Indirect (Referral)</div>
+<div class="stat"><b id="dOther">0</b>Other (Outside India)</div>
+</div></div></section>
+<section class="sec" id="secAll"><div class="card"><h2>All Students</h2><p class="hint">Saare students ek list mein.</p><div class="tools"><input id="searchAll" placeholder="Search naam ya email..."><select id="filterAll"><option value="">All Status</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div><div id="listAll"></div></div></section>
+<section class="sec" id="secDirect"><div class="card"><h2>Direct Students</h2><p class="hint">Bina referral ke seedha join hue India students.</p><div class="tools"><input id="searchDirect" placeholder="Search naam ya email..."><select id="filterDirect"><option value="">All Status</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div><div id="listDirect"></div></div></section>
+<section class="sec" id="secIndirect"><div class="card"><h2>Indirect Students (Referral)</h2><p class="hint">Referral link se aaye India students. Commission yahin se banta hai.</p><div class="tools"><input id="searchIndirect" placeholder="Search naam ya email..."><select id="filterIndirect"><option value="">All Status</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div><div id="listIndirect"></div></div></section>
+<section class="sec" id="secOther"><div class="card"><h2>Other Students (Outside India)</h2><p class="hint">Country Other choose karke join hue students, direct ho ya referral.</p><div class="tools"><input id="searchOther" placeholder="Search naam ya email..."><select id="filterOther"><option value="">All Status</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div><div id="listOther"></div></div></section>
+<section class="sec" id="secWdIndia"><div class="card"><h2>Withdrawal Requests – India</h2><p class="hint">Payment pehle bhejo, phir “Mark as Paid” dabao.</p><div id="wdListIndia"><p class="empty">Loading...</p></div></div></section>
+<section class="sec" id="secWdOther"><div class="card"><h2>Withdrawal Requests – Other</h2><p class="hint">Other students ke saath WhatsApp par coordinate karo.</p><div id="wdListOther"><p class="empty">Loading...</p></div></div></section>
+<section class="sec" id="secReviews"><div class="card"><h2>Student Reviews</h2><p class="hint">Galat review ho to hide kar do.</p><div id="revList"><p class="empty">Loading...</p></div></div></section>
+<section class="sec" id="secSupport"><div class="card"><h2>Support Messages</h2><div id="supList"><p class="empty">Loading...</p></div></div></section>
+<section class="sec" id="secNotif"><div class="card"><h2>🔔 Send Notification</h2><p class="hint">Publish karte hi har student ko dashboard mein dikhega.</p><input id="notifTitle" placeholder="Notification title. For example: New course is live"><textarea id="notifMessage" rows="4" placeholder="Write your message for students..."></textarea><button class="full" id="notifPublishBtn">Publish Notification</button><div class="msg" id="notifMsg"></div><div id="notifList"><p class="empty">Loading...</p></div></div></section>
+<section class="sec" id="secSettings"><div class="card"><h2>Settings</h2><p class="hint">Admin password badlo.</p><input type="password" id="newPassword" placeholder="New password (keep it long and strong)"><button class="full" id="changeBtn">Change Password</button><div class="msg" id="msg2"></div><button class="full secondary" id="logoutBtn">Logout</button></div></section>
+</div></div>
+<script>
+var drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('show');}
+document.getElementById('burgerBtn').onclick=function(){drawer.classList.add('open');overlay.classList.add('show');};
+overlay.onclick=closeDrawer;
+document.querySelectorAll('.navitem').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.navitem').forEach(function(x){x.classList.remove('active');});
+ b.classList.add('active');
+ document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('active');});
+ document.getElementById(b.dataset.sec).classList.add('active');
+ closeDrawer();window.scrollTo(0,0);
+};});
+</script>
+<script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, sendPasswordResetEmail, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, getDocs, doc, updateDoc, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
@@ -40,6 +134,7 @@ const db = getFirestore(app);
 const ADMINS = ["teamalfatihah@gmail.com", "samirthakur8481@gmail.com"];
 const msg = document.getElementById('msg');
 function show(t, ok){ msg.textContent = t; msg.className = 'msg ' + (ok? 'ok' : 'err'); }
+function escA(t){ const d=document.createElement('div'); d.textContent=t||''; return d.innerHTML; }
 document.getElementById('loginBtn').onclick = async () =>{
  try { await signInWithEmailAndPassword(auth, document.getElementById('email').value.trim(), document.getElementById('password').value); }
  catch(e){ show('Login failed. Please check your email and password.', false); }
@@ -83,22 +178,89 @@ document.getElementById('changeBtn').onclick = async () =>{
  }
 };
 document.getElementById('refreshBtn').onclick = () =>{ if(typeof loadAll==='function') loadAll(); else loadStudents(); };
+let ALL_STUDENTS = [];
+function studentRow(item){
+ const s=item.s, d=item;
+ const div=document.createElement('div');
+ const status=s.status||'pending';
+ div.className='row '+status;
+ const statusText=status==='approved'?'Approved':status==='rejected'?'Rejected':'Pending';
+ const isOther=s.country==='Other';
+ div.innerHTML='<div class="name">'+escA(s.name||'Student')+
+  '<span class="tag '+status+'">'+statusText+'</span>'+
+  '<span class="tag '+(isOther?'other':'india')+'">'+(isOther?'Other':'India')+'</span>'+
+  '<span class="tag '+(s.referredBy?'ref':'direct')+'">'+(s.referredBy?'Referral':'Direct')+'</span></div>'+
+  '<div class="meta">'+escA(s.email||'')+
+  (s.mobile?' • Mobile: <b>'+escA(s.mobile)+'</b>':'')+
+  ((s.city||s.state)?'<br>'+escA([s.city,s.state,s.pincode].filter(Boolean).join(', ')):'')+
+  (s.address?'<br>'+escA(s.address):'')+
+  '<br>Progress: <b>'+item.pct+'%</b> • Joined: '+(s.createdAt?new Date(s.createdAt).toLocaleDateString('en-IN'):'-')+
+  (item.refEmail?'<br>Referred by: <b>'+escA(item.refEmail)+'</b> ('+(item.refOther?'Other':'India')+')'+(item.hasComm?(s.commissionPaid?' • '+item.commLabel+' commission paid.':' • '+item.commLabel+' commission to pay.'):' • '+item.commLabel+' after approval.'):'')+
+  '</div>';
+ const okBtn=document.createElement('button'); okBtn.textContent='Approve';
+ okBtn.onclick=async()=>{ await updateDoc(doc(db,'students',d.id),{status:'approved'}); loadStudents(); };
+ const noBtn=document.createElement('button'); noBtn.className='reject'; noBtn.textContent='Reject';
+ noBtn.onclick=async()=>{ await updateDoc(doc(db,'students',d.id),{status:'rejected'}); loadStudents(); };
+ div.appendChild(okBtn); div.appendChild(noBtn);
+ if(s.email){
+  const resetBtn=document.createElement('button'); resetBtn.className='secondary'; resetBtn.textContent='Password Reset Link';
+  resetBtn.onclick=async()=>{
+   resetBtn.disabled=true;
+   try{ await sendPasswordResetEmail(auth,s.email); resetBtn.textContent='Reset link sent (inbox/spam check karo)'; }
+   catch(e){ resetBtn.textContent='Link nahi gaya, dobara try karo'; resetBtn.disabled=false; }
+  };
+  div.appendChild(resetBtn);
+ }
+ if(item.hasComm){
+  const payBtn=document.createElement('button');
+  payBtn.className=s.commissionPaid?'reject':'secondary';
+  payBtn.textContent=s.commissionPaid?'Mark Commission Not Paid':'Mark Commission Paid ('+item.commLabel+')';
+  payBtn.onclick=async()=>{ await updateDoc(doc(db,'students',d.id),{commissionPaid:!s.commissionPaid}); loadStudents(); };
+  div.appendChild(payBtn);
+ }
+ return div;
+}
+function renderList(boxId, items, searchId, filterId){
+ const box=document.getElementById(boxId); if(!box) return;
+ const q=(document.getElementById(searchId).value||'').toLowerCase();
+ const f=document.getElementById(filterId).value;
+ const shown=items.filter(function(it){
+  const st=it.s.status||'pending';
+  if(f && st!==f) return false;
+  if(q && !((it.s.name||'').toLowerCase().includes(q)||(it.s.email||'').toLowerCase().includes(q))) return false;
+  return true;
+ });
+ box.innerHTML='';
+ if(!shown.length){ box.innerHTML='<p class="empty">Is list mein koi student nahi hai.</p>'; return; }
+ shown.forEach(function(it){ box.appendChild(studentRow(it)); });
+}
+function renderAllLists(){
+ const direct=ALL_STUDENTS.filter(it=>it.s.country!=='Other' && !it.s.referredBy);
+ const indirect=ALL_STUDENTS.filter(it=>it.s.country!=='Other' && !!it.s.referredBy);
+ const other=ALL_STUDENTS.filter(it=>it.s.country==='Other');
+ renderList('listAll',ALL_STUDENTS,'searchAll','filterAll');
+ renderList('listDirect',direct,'searchDirect','filterDirect');
+ renderList('listIndirect',indirect,'searchIndirect','filterIndirect');
+ renderList('listOther',other,'searchOther','filterOther');
+ const setT=(id,v)=>{const e=document.getElementById(id); if(e)e.textContent=v;};
+ setT('cntAll',ALL_STUDENTS.length); setT('cntDirect',direct.length);
+ setT('cntIndirect',indirect.length); setT('cntOther',other.length);
+ setT('dDirect',direct.length); setT('dIndirect',indirect.length); setT('dOther',other.length);
+}
+['searchAll','filterAll','searchDirect','filterDirect','searchIndirect','filterIndirect','searchOther','filterOther'].forEach(function(id){
+ const e=document.getElementById(id); if(e){ e.oninput=renderAllLists; e.onchange=renderAllLists; }
+});
 async function loadStudents(){
- const list = document.getElementById('list');
- list.innerHTML = '<p style="text-align:center;color:#c3d2e8">Loading...</p>';
  try {
   const snap = await getDocs(collection(db, 'students'));
   let total = 0, pending = 0, approved = 0, commDue = 0, commPaid = 0, commDueOther = 0, commPaidOther = 0;
   const byCode = {}; const byData = {}; snap.forEach(d2 =>{ const em=(d2.data().email || d2.id.slice(0,8)); byCode[d2.id.slice(0,8)] = em; byCode[d2.id] = em; byData[d2.id.slice(0,8)] = d2.data(); byData[d2.id] = d2.data(); });
-  list.innerHTML = '';
+  ALL_STUDENTS=[];
   snap.forEach(d =>{
    const s = d.data();
    if(ADMINS.includes((s.email || '').toLowerCase())) return;
    total++;
    if(s.status === 'approved') approved++; else if(s.status!== 'rejected') pending++;
-   const div = document.createElement('div');
-   div.className = 'student';
-   const statusText = s.status === 'approved'? 'Approved. Access is open.' : s.status === 'rejected'? 'Rejected. No access.' : 'Pending. Please check payment.';
    const refEmail = s.referredBy? (byCode[s.referredBy] || s.referredBy) : '';
    const hasComm = s.status === 'approved' &&!!s.referredBy;
    const refData = s.referredBy ? (byData[s.referredBy] || {}) : {};
@@ -108,86 +270,56 @@ async function loadStudents(){
    if(hasComm && s.commissionPaid){ if(refOther) commPaidOther += commAmt; else commPaid += commAmt; }
    else if(hasComm){ if(refOther) commDueOther += commAmt; else commDue += commAmt; }
    const pct = s.progress? Math.round(Object.values(s.progress).reduce((a,v)=>a+Math.min(v.pos||0,v.dur||0),0) / Math.max(1,Object.values(s.progress).reduce((a,v)=>a+(v.dur||0),0)) * 100) : 0;
-   div.innerHTML = '<div class="email">' + (s.name? s.name + ', ' : '') + (s.email || '') + '</div>' +
-    '<div class="meta">' +
-    (s.mobile? ' Mobile: <b>' + s.mobile + '</b><br>' : '') +
-    ((s.city || s.state)? ' ' + [s.city, s.state, s.pincode].filter(Boolean).join(', ') + '<br>' : '') +
-    (s.address? ' ' + s.address + '<br>' : '') +
-    'Country: <b>' + (s.country === 'Other' ? 'Other (Outside India)' : 'India') + '</b><br>' +
-    'Course progress: <b>' + pct + '%</b><br>' +
-    'Account created: ' + (s.createdAt? new Date(s.createdAt).toLocaleString('en-IN') : '-') +
-    (refEmail? '<br>Referred by: <b>' + refEmail + '</b> (' + (refOther ? 'Other' : 'India') + ')' + (hasComm? (s.commissionPaid? '. ' + commLabel + ' commission paid.' : '. ' + commLabel + ' commission to pay.') : '. ' + commLabel + ' will be earned after approval.') : '<br>Referral: Direct admission') + '</div>' +
-    '<span class="status ' + (s.status || 'pending') + '">' + statusText + '</span><br>';
-   const okBtn = document.createElement('button');
-   okBtn.textContent = 'Approve and Open Access';
-   okBtn.onclick = async () =>{ await updateDoc(doc(db, 'students', d.id), { status: 'approved' }); loadStudents(); };
-   const noBtn = document.createElement('button');
-   noBtn.className = 'reject';
-   noBtn.textContent = 'Reject and Stop Access';
-   noBtn.onclick = async () =>{ await updateDoc(doc(db, 'students', d.id), { status: 'rejected' }); loadStudents(); };
-   div.appendChild(okBtn); div.appendChild(noBtn);
-   if(s.email){
-    const resetBtn = document.createElement('button');
-    resetBtn.className = 'secondary';
-    resetBtn.textContent = 'Send Password Reset Link';
-    resetBtn.onclick = async () =>{
-     resetBtn.disabled = true;
-     try {
-      await sendPasswordResetEmail(auth, s.email);
-      resetBtn.textContent = 'The reset link has been sent. Please ask the student to check the email inbox and spam folder.';
-     } catch(e) {
-      resetBtn.textContent = 'The link could not be sent. Please try again.';
-      resetBtn.disabled = false;
-     }
-    };
-    div.appendChild(resetBtn);
-   }
-   if(hasComm){
-    const payBtn = document.createElement('button');
-    payBtn.className = s.commissionPaid? 'reject' : 'secondary';
-    payBtn.textContent = s.commissionPaid? 'Mark Commission as Not Paid' : 'Mark Commission as Paid';
-    payBtn.onclick = async () =>{ await updateDoc(doc(db, 'students', d.id), { commissionPaid:!s.commissionPaid }); loadStudents(); };
-    div.appendChild(payBtn);
-   }
-   list.appendChild(div);
+   ALL_STUDENTS.push({id:d.id,s:s,pct:pct,refEmail:refEmail,refOther:refOther,hasComm:hasComm,commLabel:commLabel});
   });
-  if(total === 0) list.innerHTML = '<p style="text-align:center;color:#c3d2e8">No students yet. New student accounts will show here.</p>';
+  ALL_STUDENTS.sort((a,b)=>((a.s.status==='approved')-(b.s.status==='approved')) || ((b.s.createdAt||0)-(a.s.createdAt||0)));
+  renderAllLists();
   document.getElementById('cTotal').textContent = total;
   document.getElementById('cPending').textContent = pending;
   document.getElementById('cApproved').textContent = approved;
+  document.getElementById('cCommDueIndia').textContent = '₹' + commDue;
+  document.getElementById('cCommDueOther').textContent = commDueOther;
   const fmtComm = (india, other) => other ? ('₹' + india + ' + ' + other) : ('₹' + india);
-  document.getElementById('cCommDue').textContent = fmtComm(commDue, commDueOther);
   document.getElementById('cCommPaid').textContent = fmtComm(commPaid, commPaidOther);
   document.getElementById('cCollection').textContent = '₹' + (approved * 999);
  } catch(e){
-  list.innerHTML = '<p style="text-align:center;color:#ff7b7b">The list could not be loaded. Please refresh the page after some time.</p>';
+  document.getElementById('listAll').innerHTML = '<p class="empty">List load nahi hui. Thodi der baad Refresh dabao.</p>';
  }
 }
-
-function escA(t){ const d=document.createElement('div'); d.textContent=t||''; return d.innerHTML; }
 async function loadWithdrawals(){
- const box=document.getElementById('wdList'); if(!box) return;
+ const indiaBox=document.getElementById('wdListIndia'), otherBox=document.getElementById('wdListOther');
  try{
   const snap=await getDocs(collection(db,'withdrawals'));
   const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
   rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No withdrawal requests yet.</p>'; return; }
-  box.innerHTML='';
-  rows.forEach(w=>{
-   const div=document.createElement('div'); div.className='student';
-   const st=w.status==='paid'?'Paid':w.status==='rejected'?'Rejected':'Pending. Payment is due.';
-   const wOther=w.country==='Other'; div.innerHTML='<div class="email">'+(wOther?'':'₹')+(+w.amount||0)+', '+escA(w.name||'')+'</div><div class="meta">'+(wOther?'Country: <b>Other (Outside India)</b><br>Payment: <b>Coordinate on WhatsApp</b>':'UPI/Mobile: <b>'+escA(w.upi||'')+'</b>')+'<br>Email: '+escA(w.email||'')+'<br>'+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='paid'?'approved':w.status==='rejected'?'rejected':'pending')+'">'+st+'</span><br>';
-   if(w.status!=='paid'){
-    const b=document.createElement('button'); b.textContent='Mark as Paid';
-    b.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'paid',paidAt:Date.now()}); loadWithdrawals(); };
-    div.appendChild(b);
-    const r=document.createElement('button'); r.className='reject'; r.textContent='Reject';
-    r.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'rejected'}); loadWithdrawals(); };
-    div.appendChild(r);
-   }
-   box.appendChild(div);
-  });
- }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The withdrawal list could not be loaded. Please check the Firestore rules.</p>'; }
+  const india=rows.filter(w=>w.country!=='Other'), other=rows.filter(w=>w.country==='Other');
+  const pend=rows.filter(w=>w.status!=='paid'&&w.status!=='rejected').length;
+  document.getElementById('cWdPending').textContent=pend;
+  document.getElementById('cntWdIndia').textContent=india.filter(w=>w.status!=='paid'&&w.status!=='rejected').length;
+  document.getElementById('cntWdOther').textContent=other.filter(w=>w.status!=='paid'&&w.status!=='rejected').length;
+  function fill(box,list,emptyText){
+   if(!list.length){ box.innerHTML='<p class="empty">'+emptyText+'</p>'; return; }
+   box.innerHTML='';
+   list.forEach(w=>{
+    const div=document.createElement('div');
+    const st=w.status==='paid'?'approved':w.status==='rejected'?'rejected':'pending';
+    div.className='row '+st;
+    const wOther=w.country==='Other';
+    div.innerHTML='<div class="name">'+(wOther?'':'₹')+(+w.amount||0)+' — '+escA(w.name||'')+'<span class="tag '+st+'">'+(w.status==='paid'?'Paid':w.status==='rejected'?'Rejected':'Pending')+'</span></div><div class="meta">'+(wOther?'Country: <b>Other (Outside India)</b> • Payment: <b>Coordinate on WhatsApp</b>':'UPI/Mobile: <b>'+escA(w.upi||'')+'</b>')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div>';
+    if(w.status!=='paid'){
+     const b=document.createElement('button'); b.textContent='Mark as Paid';
+     b.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'paid',paidAt:Date.now()}); loadWithdrawals(); };
+     div.appendChild(b);
+     const r=document.createElement('button'); r.className='reject'; r.textContent='Reject';
+     r.onclick=async()=>{ await updateDoc(doc(db,'withdrawals',w.id),{status:'rejected'}); loadWithdrawals(); };
+     div.appendChild(r);
+    }
+    box.appendChild(div);
+   });
+  }
+  fill(indiaBox,india,'India se koi withdrawal request nahi hai.');
+  fill(otherBox,other,'Other se koi withdrawal request nahi hai.');
+ }catch(e){ indiaBox.innerHTML='<p class="empty">Withdrawal list load nahi hui.</p>'; otherBox.innerHTML='<p class="empty">Withdrawal list load nahi hui.</p>'; }
 }
 async function loadSupport(){
  const box=document.getElementById('supList'); if(!box) return;
@@ -195,11 +327,11 @@ async function loadSupport(){
   const snap=await getDocs(collection(db,'support'));
   const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
   rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No support messages yet.</p>'; return; }
+  if(!rows.length){ box.innerHTML='<p class="empty">No support messages yet.</p>'; return; }
   box.innerHTML='';
   rows.forEach(w=>{
-   const div=document.createElement('div'); div.className='student';
-   div.innerHTML='<div class="email">'+escA(w.subject||'Support Request')+'</div><div class="meta">'+escA(w.message||'')+'<br>, '+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.status==='resolved'?'approved':'pending')+'">'+(w.status==='resolved'?'Solved':'Open')+'</span><br>';
+   const div=document.createElement('div'); div.className='row '+(w.status==='resolved'?'approved':'pending');
+   div.innerHTML='<div class="name">'+escA(w.subject||'Support Request')+'<span class="tag '+(w.status==='resolved'?'approved':'pending')+'">'+(w.status==='resolved'?'Solved':'Open')+'</span></div><div class="meta">'+escA(w.message||'')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div>';
    if(w.status!=='resolved'){
     const b=document.createElement('button'); b.textContent='Mark as Solved';
     b.onclick=async()=>{ await updateDoc(doc(db,'support',w.id),{status:'resolved',resolvedAt:Date.now()}); loadSupport(); };
@@ -207,7 +339,7 @@ async function loadSupport(){
    }
    box.appendChild(div);
   });
- }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The support list could not be loaded. Please check the Firestore rules.</p>'; }
+ }catch(e){ box.innerHTML='<p class="empty">Support list load nahi hui.</p>'; }
 }
 async function loadReviews(){
  const box=document.getElementById('revList'); if(!box) return;
@@ -215,37 +347,36 @@ async function loadReviews(){
   const snap=await getDocs(collection(db,'reviews'));
   const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
   rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No student reviews yet.</p>'; return; }
+  if(!rows.length){ box.innerHTML='<p class="empty">No student reviews yet.</p>'; return; }
   box.innerHTML='';
   rows.forEach(w=>{
-   const div=document.createElement('div'); div.className='student';
-   div.innerHTML='<div class="email">'+'★'.repeat(Math.max(1,Math.min(5,+w.rating||5)))+', '+escA(w.name||'Student')+'</div><div class="meta">'+escA(w.text||'')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div><span class="status '+(w.hidden?'rejected':'approved')+'">'+(w.hidden?'Hidden. Not showing on homepage.':'Visible to students.')+'</span><br>';
+   const div=document.createElement('div'); div.className='row '+(w.hidden?'rejected':'approved');
+   div.innerHTML='<div class="name">'+'★'.repeat(Math.max(1,Math.min(5,+w.rating||5)))+' '+escA(w.name||'Student')+'<span class="tag '+(w.hidden?'rejected':'approved')+'">'+(w.hidden?'Hidden':'Visible')+'</span></div><div class="meta">'+escA(w.text||'')+'<br>'+escA(w.email||'')+' • '+(w.createdAt?new Date(w.createdAt).toLocaleString('en-IN'):'')+'</div>';
    const b=document.createElement('button'); b.className=w.hidden?'secondary':'reject';
    b.textContent=w.hidden?'Show Again':'Hide Review';
    b.onclick=async()=>{ await updateDoc(doc(db,'reviews',w.id),{hidden:!w.hidden}); loadReviews(); };
    div.appendChild(b);
    box.appendChild(div);
   });
- }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The reviews could not be loaded. Please check the Firestore rules.</p>'; }
+ }catch(e){ box.innerHTML='<p class="empty">Reviews load nahi hue.</p>'; }
 }
-
 async function loadNotifications(){
  const box=document.getElementById('notifList'); if(!box) return;
  try{
   const snap=await getDocs(collection(db,'notifications'));
   const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
   rows.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
-  if(!rows.length){ box.innerHTML='<p style="text-align:center;color:#c3d2e8">No notifications yet. Publish your first notification above.</p>'; return; }
+  if(!rows.length){ box.innerHTML='<p class="empty">No notifications yet. Publish your first notification above.</p>'; return; }
   box.innerHTML='';
   rows.forEach(n=>{
-   const div=document.createElement('div'); div.className='student';
-   div.innerHTML='<div class="email">🔔 '+escA(n.title||'Important Update')+'</div><div class="meta">'+escA(n.message||'')+'<br>'+(n.createdAt?new Date(n.createdAt).toLocaleString('en-IN'):'')+'</div>';
+   const div=document.createElement('div'); div.className='row';
+   div.innerHTML='<div class="name">🔔 '+escA(n.title||'Important Update')+'</div><div class="meta">'+escA(n.message||'')+'<br>'+(n.createdAt?new Date(n.createdAt).toLocaleString('en-IN'):'')+'</div>';
    const b=document.createElement('button'); b.className='reject'; b.textContent='Delete Notification';
    b.onclick=async()=>{ if(!confirm('Delete this notification? Students will no longer see it.')) return; await deleteDoc(doc(db,'notifications',n.id)); loadNotifications(); };
    div.appendChild(b);
    box.appendChild(div);
   });
- }catch(e){ box.innerHTML='<p style="text-align:center;color:#ff9b9b">The notifications could not be loaded. Please check the Firestore rules.</p>'; }
+ }catch(e){ box.innerHTML='<p class="empty">Notifications load nahi hue.</p>'; }
 }
 document.getElementById('notifPublishBtn').onclick = async () =>{
  const m=document.getElementById('notifMsg');
@@ -262,7 +393,6 @@ document.getElementById('notifPublishBtn').onclick = async () =>{
  }catch(e){ m.textContent='Notification could not be published. Please check the Firestore rules and try again.'; m.className='msg err'; }
 };
 function loadAll(){ loadStudents(); loadNotifications(); loadWithdrawals(); loadSupport(); loadReviews(); }
-
 onAuthStateChanged(auth, user =>{
  const isAdmin = user && ((user.email && ADMINS.includes(user.email.toLowerCase())) || user.phoneNumber === '+917988084581');
  document.getElementById('loginCard').style.display = isAdmin? 'none' : 'block';
